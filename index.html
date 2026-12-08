@@ -2093,7 +2093,7 @@ function lakeside(){const S=S3,scene=S.scene,W0=-19,WL=-.55;
   const firA=new THREE.InstancedMesh(crossed,firMat(ftA),600),firB=new THREE.InstancedMesh(crossed,firMat(ftB),600),d=new THREE.Object3D();let n=0,nA=0,nB=0;
   const putFir=(x,y,z,h)=>{d.position.set(x,y,z);d.rotation.set(0,Math.random()*3.14,0);d.scale.set(h*.5*rnd(.85,1.1),h,h*.5);d.updateMatrix();if(Math.random()<.5){if(nA<600){firTint(firA,nA);firA.setMatrixAt(nA++,d.matrix)}}else if(nB<600){firTint(firB,nB);firB.setMatrixAt(nB++,d.matrix)}n++};
   
-  for(const [fx,fz,fh] of[[-16.6,-60.8,10.5],[-17.2,-65.2,7.5],[-16.6,-99.2,11],[-17.2,-94.6,8]]){putFir(fx,0,fz,fh);OBST.push({x:fx,z:fz,r:1.6})}firA.count=nA;firB.count=nB;scene.add(firA,firB);S.putFir=putFir;
+  for(const [fx,fz,fh] of[[-16.6,-60.8,10.5],[-17.2,-65.2,7.5],[-16.6,-99.2,11],[-17.2,-94.6,8]]){putFir(fx,0,fz,fh);OBST.push({x:fx,z:fz,r:1.6})}firA.count=nA;firB.count=nB;scene.add(firA,firB);S.putFir=putFir;pfInst([firA,firB],S.sea.snow?'pine-snow':'tall-pine-tree-ab4108');/* Polyfork copy: Polyfork pines on the hills */
   lakeTerrain();try{rdPrep()}catch(e){console.error('road',e)}lakeShore({crossed,firMat,ftA,ftB,mirror});tourBuild();
   /* the mountain: a painted Mt. Hood (asymmetric peak, glacier gullies, snow tongues, forested foothills), riding with the sky */
   {const W=2048,H=740,c=cvs(W,H),q=c.getContext('2d'),top=150,bot=H-150;
@@ -2593,7 +2593,7 @@ function lakeShore(o){const S=S3,WL=LK.WL,scene=S.scene,P=LAKE_POLY,mirror=o.mir
   const toW=(x,y,z)=>V.set(x,y,z).applyMatrix4(H).clone();
   const taken=new Map(),key=(x,z)=>Math.round(x/22)+','+Math.round(z/22),near=(x,z,r)=>{const kx=Math.round(x/22),kz=Math.round(z/22);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const LL=taken.get((kx+a)+','+(kz+b));if(LL)for(const [px,pz,pr] of LL)if(Math.hypot(px-x,pz-z)<r+pr)return true}return false},mark=(x,z,r)=>{const k=key(x,z);if(!taken.has(k))taken.set(k,[]);taken.get(k).push([x,z,r])};
   S.lakeHomes=[];const NH=QL<1?420:800;let nh=0;
-  const home=(hx,hz,rot,gy,sdH,front)=>{const st=pick3(STYK),[w0,w1]=STYW[st],w=rnd(w0,w1);H.makeRotationY(rot).setPosition(hx,gy,hz);const r=STY[st](w);
+  const home=(hx,hz,rot,gy,sdH,front)=>{const st=pick3(STYK),[w0,w1]=STYW[st],w=rnd(w0,w1);H.makeRotationY(rot).setPosition(hx,gy,hz);const r=pfHome(hx,hz,rot,gy,w);/* Polyfork copy: a Polyfork house instead of STY[st](w) */
     /* lakeside: seawall, lawn lights, dock with lamp, boathouse or boat */
     if(front){const wl=WL-gy,sh=sdH;bx(pStone,-w*.6,w*.6,wl-1,wl+.75,sh-.5,sh+.3,'#8a857c');const dx=rnd(-w*.3,w*.3),dl=rnd(9,15);bx(pWood,dx-1,dx+1,wl+.35,wl+.52,sh-1,sh+dl,'#5a4432');for(let z=sh+1;z<sh+dl;z+=3)for(const s2 of[-1,1])bx(pWood,dx+s2*.95-.1,dx+s2*.95+.1,wl-1.2,wl+.6,z-.1,z+.1,'#3a2c20');
       const lw=toW(dx+.8,wl+1.4,sh+dl-.2);light(lw.x,lw.y,lw.z,0xffe2b0);bx(pTrim,dx+.75,dx+.85,wl+.5,wl+1.3,sh+dl-.25,sh+dl-.15,'#1a1a1a');
@@ -17378,6 +17378,31 @@ seaLampExtras=function(){};
   put('camp-canoe-c65d2a',-16.6,-74,0,.5);put('lake-kayak-930d0b',-16.6,-77,0,.45);if(c.season==='summer')put('stand-up-paddleboard-92874f',-16.4,-79.5,0,.4);
   put('heavy-timber-picnic-table-1ac060',-14,-84,Math.PI/2,1.1);put('wooden-bench-02e2c8',-16,-66,-Math.PI/2,.8);
   if(c.snow)put('snowman-18c02d',11,-66,-.6,.5);if(c.xmas)put('reindeer-20ef93',1,-70,.8,.9)}catch(e){console.error('pf town',e)}return r}}
+/* Polyfork buildings: each builder still runs (doors, counters, seats, lights and collisions stay), its meshes are hidden before the town is baked, and a Polyfork building fitted to the same footprint goes in their place */
+const PF_SHOP=['corner-shop-5aec8c','french-quarter-townhouse-fd109f'],PF_ROW=['two-storey-family-house-c63c4a','townhouse-row-unit-b9544b','french-quarter-townhouse-fd109f','gabled-farmhouse-c7534f','lighthouse-keeper-s-cottage-4f6d33'],
+  PF_HOME=['porch-front-cottage-620c29','two-storey-family-house-c63c4a','split-level-house-40fe1a','gabled-farmhouse-c7534f','lighthouse-keeper-s-cottage-4f6d33'],
+  /* real sizes [x, y, z] from polyfork.dev, so the lake homes know their depth and height before the model loads */
+  PF_LAKE={'modern-gable-house-ea0247':[6.3,6.72,10.3],'split-level-house-40fe1a':[12,7.3,8],'single-storey-ranch-house-3880ea':[12,5.9,8],'porch-front-cottage-620c29':[8,7.7,8],'two-storey-family-house-c63c4a':[8,11.2,8],'lighthouse-keeper-s-cottage-4f6d33':[6.62,7.74,6.09]};
+const pfPick=(L,x,z)=>L[Math.abs(Math.round(x*7+z*13))%L.length];
+function pfHide(g){g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!(o.material&&o.material.blending===THREE.AdditiveBlending))o.visible=false})}
+function pfFit(n,parent,size,z,ry){const w=new THREE.Group();w.position.z=z||0;w.rotation.y=ry||0;parent.add(w);propLoad('pf/'+n).then(s=>{if(!s)return;const o=s.clone();propFit(o,size);o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});w.add(o)});return w}
+/* the 3D storefront details (window frames, glass, awnings, signs) belong to the old facades */
+sfAdd=function(){};
+{const hs=house;house=function(lib,f,x,z,rot,depth){const n=S3.scene.children.length,r=hs.apply(this,arguments),gp=S3.scene.children[n];if(gp&&gp.isGroup){pfHide(gp);pfFit(pfPick(f.shop?PF_SHOP:PF_ROW,x,z),gp,[f.w-.02,null,depth],-depth/2)}return r}}
+{const ch=church;church=function(){const S=S3,old=propOld(S.scene,()=>ch());for(const o of old)if(o.isGroup)pfHide(o);else if(o.isMesh&&o.material.blending!==THREE.AdditiveBlending)o.visible=false;
+  const g=new THREE.Group();g.position.set(0,0,-189);S.scene.add(g);pfFit('brick-church-322885',g,[16,null,30])}}
+{const ph=plHouse;plHouse=function(d){const g=ph.apply(this,arguments);pfHide(g);pfFit(pfPick(PF_HOME,d.cx,d.hz0),g,[d.hw,null,d.hz1-d.hz0]);return g}}
+{const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);pfHide(g);pfFit(pfPick(['two-storey-family-house-c63c4a','split-level-house-40fe1a','porch-front-cottage-620c29'],d.cx,d.hz0),g,[13,null,10]);return g}}
+{const c0=chalet0;chalet0=function(x,z,rot,name,kind){const gp=c0.apply(this,arguments);if(gp&&gp.isGroup){pfHide(gp);pfFit((kind==='drink'?'hot-cocoa-stand':'christmas-market-stall')+(S3.sea.snow?(kind==='drink'?'-884f36':'-e0ebe9'):'-clear'),gp,[3.8,null,3],-1.2)}return gp}}
+/* the instanced hill firs keep their spots and sizes (scale h/2, h, h/2 of a 1×1×1 tree), only the tree changes */
+function pfInst(ims,n){propLoad('pf/'+n).then(s=>{if(!s)return;const {geo,mesh}=propUnit(s),m=mesh.material.clone();for(const im of ims){im.geometry=geo;im.material=m;im.instanceColor=null}})}
+/* the carousel: the old one still turns underneath (ride, lights), hidden; Polyfork's carousel stands in its place */
+{const cr=carousel;carousel=function(){const n=S3.scene.children.length,r=cr.apply(this,arguments),g=S3.scene.children[n];if(g&&g.isGroup){pfHide(g);pfFit('carousel-39cbc8',g,[11.6,null,null])}return r}}
+/* parked and passing cars and the small boats: Polyfork vehicles, turned so their front matches the old models' (+x for cars, -x for boats) */
+{const pl=propLoad,PF={car_fairsw84:['station-wagon-70s-11d67b',Math.PI/2],car_fairlt80:['boxy-sedan-70s-7d55f7',Math.PI/2],car_sialia68:['compact-hatchback-386417',Math.PI/2],boat_cruiser:['bay-fishing-boat-16e9df',-Math.PI/2]};
+  propLoad=function(n){const m=PF[n];if(!m)return pl(n);return PROPS.c['pf>'+n]||(PROPS.c['pf>'+n]=pl('pf/'+m[0]).then(s=>{if(!s)return s;const w=new THREE.Group(),o=s.clone();o.rotation.y=m[1];w.add(o);w.animations=[];return w}))}}
+function pfHome(hx,hz,rot,gy,w){const ks=Object.keys(PF_LAKE),n=pfPick(ks,hx,hz),[sx,sy,sz]=PF_LAKE[n],k=Math.min(1.3,Math.max(.9,w/sx));
+  const g=new THREE.Group();g.position.set(hx,gy,hz);g.rotation.y=rot;S3.scene.add(g);propLoad('pf/'+n).then(s=>{if(!s)return;const o=s.clone();o.scale.setScalar(k);g.add(o)});return {d:sz*k,h:sy*k}}
 /* wildlife in the woods, on the woods' own ground */
 {const wb=wdBuild;wdBuild=function(){const had=WD.built,r=wb.apply(this,arguments);if(!had&&WD.built)try{const c=S3.sea||{};for(const [n,x,z,ry] of[['forest-deer-fe648d',1060,45,1],['forest-deer-fe648d',1066,49,2.4],['red-fox-5c3bc0',1125,-40,-.7],['forest-rabbit-ea2da0',1082,-62,.4],['forest-rabbit-ea2da0',1180,70,2]].concat(c.season==='winter'||c.snow?[['snowy-owl-9e83d6',1150,58,3]]:[]))pfPut(n,[x,wdGround(x,z),z],ry)}catch(e){console.error('pf woods',e)}return r}}
 /* v178 winter gear: a knit beanie with a bobble and a wrapped scarf follow the head and neck bones whenever it's cold enough for chimney smoke */
