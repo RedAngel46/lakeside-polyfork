@@ -18036,10 +18036,17 @@ function pfCoat(root,hex,pa,sh,sc,hk){const ms=[];root.updateMatrixWorld(true);r
 function pfMe(v){v=v.replace(/^c[0-9a-f]{18}[0-9a-f-]{12}-/,'');if(v.startsWith('pf_'))return v.slice(3);return v[0]==='m'?(v.endsWith('_swim')?PF_ME.mBare:PF_ME.m):v.endsWith('_b')?PF_ME.fBare:v.endsWith('_c')?PF_ME.f:PF_ME.fIn}
 {const rl=rigLibs;rigLibs=window.rigLibs=function(){const r=rl.apply(this,arguments),P=GLTFLoader.prototype;if(P.pfMe)return r;P.pfMe=1;const ld=P.load;
   P.load=function(url,onLoad,...rest){const m=/rig\/rb(.+)\.glb$/.exec(url);if(!m)return ld.call(this,url,onLoad,...rest);
-    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.animations.push(pfSit(G));const cc=/^c([0-9a-f]{6})([0-9a-f]{6})([0-9a-f]{6})([0-9a-f-]{6})([0-9a-f-]{6})-/.exec(m[1]),X=h=>h[0]==='-'?'':'#'+h;if(cc)pfCoat(G.scene,'#'+cc[1],'#'+cc[2],'#'+cc[3],X(cc[4]),pfMe(m[1])===PF_ME.f?X(cc[5]):undefined);
+    const cc=/^c([0-9a-f]{6})([0-9a-f]{6})([0-9a-f]{6})([0-9a-f-]{6})([0-9a-f-]{6})-/.exec(m[1]),X=h=>h[0]==='-'?'':'#'+h,he=pfMe(m[1])===PF_ME.m&&cc&&(X(cc[4])||X(cc[5]));
+    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{const go=()=>{G.animations.push(pfSit(G));if(cc)pfCoat(G.scene,'#'+cc[1],'#'+cc[2],'#'+cc[3],X(cc[4]),pfMe(m[1])===PF_ME.f||he?X(cc[5]):undefined);
       G.scene.traverse(o=>{if(o.isBone&&PF_RIG[o.name])o.name=PF_RIG[o.name];if(o.isMesh)o.material.userData.pf=1});
       for(const c of G.animations)for(const t of c.tracks){const i=t.name.indexOf('.'),b=t.name.slice(0,i);if(PF_RIG[b])t.name=PF_RIG[b]+t.name.slice(i)}
-      onLoad(G)},...rest)};return r}}
+      onLoad(G)};if(!he)return go();
+      /* he has no scarf or hat: borrow hers, bound to his bones and scaled to his height; with a hat his hair hides */
+      ld.call(this,'props/pf/people/'+PF_ME.f+'.glb',W=>{const bm={},hb=o=>{let h;o.traverse(b=>{if(b.isBone&&/Head$/.test(b.name))h=b});return h.getWorldPosition(new THREE.Vector3()).y};let par;
+        G.scene.traverse(o=>{if(o.isBone)bm[o.name]=o;if(o.isSkinnedMesh)par=par||o.parent});G.scene.updateMatrixWorld(true);W.scene.updateMatrixWorld(true);const k=hb(G.scene)/hb(W.scene);
+        for(const nm of['attach-neck-mesh','attach-hat-mesh']){let w;W.scene.getObjectByName(nm).traverse(o=>{if(o.isSkinnedMesh)w=w||o});const g=new THREE.SkinnedMesh(w.geometry,w.material);g.name=nm;par.add(g);
+          g.bind(new THREE.Skeleton(w.skeleton.bones.map(b=>bm[b.name]),w.skeleton.boneInverses.map(i=>new THREE.Matrix4().makeScale(k,k,k).multiply(i))),w.bindMatrix)}
+        if(X(cc[5]))G.scene.getObjectByName('attach-hair-mesh').traverse(o=>{o.visible=false});go()},undefined,go)},...rest)};return r}}
 /* Rocketbox material tweaks (no vertex colours, hair cards) would undo Polyfork's colours */
 {const rm=rbMat;rbMat=function(o){if(o.material.userData.pf){o.frustumCulled=false;o.castShadow=true;return}return rm.apply(this,arguments)}}
 /* sellers get their person here, in season clothes (vendRig would otherwise fetch a Rocketbox file); everyone stands at real height */
