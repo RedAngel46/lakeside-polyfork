@@ -4400,7 +4400,7 @@ function lkTabs(){const T=document.querySelector('#lob .lkTabs');if(!T)return;T.
   T.querySelectorAll('button').forEach(b=>b.onclick=()=>{LKE.tab=+b.dataset.t;lkTabs();lkRows()})}
 function lkRows(){const S=document.querySelector('#lob .lkS');if(!S)return;const d=LKE.d;let h='';
   for(const [k,lab] of LK_T[LKE.tab][1]){if(k==='rp'?d.g==='m':(k==='rm'||k==='ro'||k==='ts')&&d.g!=='m')continue/* v142: woman rows for women, man rows for men */;if(RG.rb&&(k==='bd'||k==='ey'||k==='gs'||d.g==='m'&&(k==='hs'||k==='hc')))continue/* v145: Rocketbox has no beards, eye colours or glasses, and the men's hair comes with the man you pick */;h+='<div class="lkRow"><label>'+lab+'</label><div class="lkCh">';
-    for(const x of LK_O[k]){const v=Array.isArray(x)?x[0]:x,on=RG.rb&&k==='hs'?(v==='waves')===(d.rp==='15'):String(d[k])===String(v);if(RG.rb&&(k==='hs'&&v!=='long'&&v!=='waves'||k==='hc'&&!['#1a1a1a','#2a1a10','#6b4423','#8a3a1a','#c9a46a'].includes(v)))continue/* v145: only the styles and colours rbVar has a Rocketbox hair for (long = #8, loose curls = #15) */;
+    for(const x of LK_O[k]){const v=Array.isArray(x)?x[0]:x,on=RG.rb&&k==='hs'?(v==='waves')===(d.rp==='15'):String(d[k])===String(v);if(RG.rb&&(k==='hs'&&v!=='long'&&v!=='waves'||k==='hc'&&!['#1a1a1a','#2a1a10','#6b4423','#8a3a1a','#c9a46a'].includes(v)))continue/* v145: only the styles and colours rbVar has a Rocketbox hair for (long = #8, loose curls = #15) */;if(k==='fit'&&v!=='out'&&!(PF_FIT[v]&&PF_FIT[v][0]===(d.g==='m'?'m':'f')))continue/* the character screen offers the coat and the new looks */;
       if(Array.isArray(x))h+='<button type="button" class="ch'+(on?' on':'')+'" data-k="'+k+'" data-v="'+v+'">'+x[1]+'</button>';
       else h+='<button type="button" class="sw'+(on?' on':'')+(v===''?' no':'')+'" data-k="'+k+'" data-v="'+v+'" title="'+(v===''?(k==='gl'?'Bare hands':'None'):v)+'" style="background:'+(v===''?(k==='gl'?d.sk:'transparent'):v)+'"></button>'}
     h+='</div></div>'}
@@ -18006,7 +18006,15 @@ crowdLook=function(v){const i=PF_PPL.s.indexOf(v);return i>=0&&S3.sea?.season!==
 const PF_ME={f:'spectator-d086fe',fIn:'diner-waitress-60f6a1',fBare:'pool-guest-78b655',m:'touchline-manager-13a94b',mBare:'slot-tourist-08b37d'};
 const PF_RIG={Hips:'Bip01_Pelvis',Spine:'Bip01_Spine',Spine1:'Bip01_Spine1',Spine2:'Bip01_Spine2',Neck:'Bip01_Neck',Head:'Bip01_Head'};
 for(const[sd,S]of[['Left','L'],['Right','R']])Object.assign(PF_RIG,{[sd+'Shoulder']:'Bip01_'+S+'_Clavicle',[sd+'Arm']:'Bip01_'+S+'_UpperArm',[sd+'ForeArm']:'Bip01_'+S+'_Forearm',[sd+'Hand']:'Bip01_'+S+'_Hand',[sd+'UpLeg']:'Bip01_'+S+'_Thigh',[sd+'Leg']:'Bip01_'+S+'_Calf',[sd+'Foot']:'Bip01_'+S+'_Foot',[sd+'ToeBase']:'Bip01_'+S+'_Toe0'});
-function pfMe(v){return v[0]==='m'?(v.endsWith('_swim')?PF_ME.mBare:PF_ME.m):v.endsWith('_b')?PF_ME.fBare:v.endsWith('_c')?PF_ME.f:PF_ME.fIn}
+/* new outfits: each is its own Polyfork person (clothes are baked in), worn from the wardrobe or picked on the character screen */
+const PF_FIT={hike:['f','hiker-visitor-d10aa5','🥾','Hiking shirt & sun hat','Sage shirt, shorts and a backpack'],travel:['f','family-traveller-9af47e','🧥','Green field jacket','Field jacket and olive cargo pants'],
+  road:['f','family-road-tripper-247570','🕶️','Plaid shirt & capris','Bandana, sunglasses and a camera'],duster:['f','graduate-student-945ef0','🥼','Long white coat','A white duster over jeans'],
+  trucker:['m','trucker-9266a8','🧢','Flannel, cap & jeans','Red check shirt and sunglasses'],apron:['m','shopkeeper-be5547','🧺','Shop apron & cap','Light blue shirt under a dark apron']};
+for(const[k,[g,,e,n,d]]of Object.entries(PF_FIT)){LK_O.fit.push([k,n]);(HX_W.find(x=>x[0]==='New looks')||HX_W[HX_W.push(['New looks',[]])-1])[1].push([k,e,n,d,g])}
+LK_T[2][1].unshift(['fit','Outfit']);
+if(LOOK)try{const j=JSON.parse(localStorage.getItem('lakeTreeLook'));if(j&&PF_FIT[j.fit])LOOK.fit=j.fit}catch(_){}/* the earlier reload dropped fits it didn't know yet */
+{const rv=rbVar;rbVar=function(L){const p=L&&PF_FIT[L.fit];return p&&RG.rb&&p[0]===(L.g==='m'?'m':'f')?'pf_'+p[1]:rv.apply(this,arguments)}}
+function pfMe(v){if(v.startsWith('pf_'))return v.slice(3);return v[0]==='m'?(v.endsWith('_swim')?PF_ME.mBare:PF_ME.m):v.endsWith('_b')?PF_ME.fBare:v.endsWith('_c')?PF_ME.f:PF_ME.fIn}
 {const rl=rigLibs;rigLibs=window.rigLibs=function(){const r=rl.apply(this,arguments),P=GLTFLoader.prototype;if(P.pfMe)return r;P.pfMe=1;const ld=P.load;
   P.load=function(url,onLoad,...rest){const m=/rig\/rb(.+)\.glb$/.exec(url);if(!m)return ld.call(this,url,onLoad,...rest);
     return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.animations.push(pfSit(G));
