@@ -3017,8 +3017,8 @@ function v3Frame(now){if(!V3.on)return;requestAnimationFrame(v3Frame);const S=S3
   /* player */
   const P=V3.pos,k=V3.keys;let moving=false;
   if(V3.mode==='walk'){const J=V3.joy;if(V3.pose&&(k.f||k.b||k.sl||k.sr||J))hsStand();const f=V3.pose?0:J?-J.y:(k.f?1:0)-(k.b?1:0),st=V3.pose?0:J?J.x:(k.sr?1:0)-(k.sl?1:0);V3.yaw+=((k.l?1:0)-(k.r?1:0))*1.9*dt;if(V3LK.edge)V3.yaw-=V3LK.edge*2.2*dt;
-    if(f||st){V3.tgt=null;V3.pend=null;V3.path=null;const sp=(k.run||(J&&Math.hypot(J.x,J.y)>.92)?4.7:2.1)*dt;P.x+=(-Math.sin(V3.yaw)*f+Math.cos(V3.yaw)*st)*sp;P.z+=(-Math.cos(V3.yaw)*f-Math.sin(V3.yaw)*st)*sp;moving=true}
-    else if(V3.tgt){const dx=V3.tgt.x-P.x,dz=V3.tgt.z-P.z,d=Math.hypot(dx,dz);if(d>.15){const sp=Math.min(d,1.9*dt);P.x+=dx/d*sp;P.z+=dz/d*sp;moving=true;let want=Math.atan2(-dx,-dz),dy=((want-V3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;if(d>1.2)V3.yaw+=dy*Math.min(1,dt*3)}
+    if(f||st){V3.tgt=null;V3.pend=null;V3.path=null;const sp=(k.run||(J&&Math.hypot(J.x,J.y)>.92)?4.7:2.1)*dt;P.x+=(-Math.sin(V3.yaw)*f+Math.cos(V3.yaw)*st)*sp;P.z+=(-Math.cos(V3.yaw)*f-Math.sin(V3.yaw)*st)*sp;moving=true;V3.wd=Math.atan2(Math.sin(V3.yaw)*f-Math.cos(V3.yaw)*st,Math.cos(V3.yaw)*f+Math.sin(V3.yaw)*st)}
+    else if(V3.tgt){const dx=V3.tgt.x-P.x,dz=V3.tgt.z-P.z,d=Math.hypot(dx,dz);if(d>.15){const sp=Math.min(d,1.9*dt);P.x+=dx/d*sp;P.z+=dz/d*sp;moving=true;V3.wd=Math.atan2(-dx,-dz);let want=Math.atan2(-dx,-dz),dy=((want-V3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;if(d>1.2)V3.yaw+=dy*Math.min(1,dt*3)}
       else if(V3.path&&V3.path.length){V3.tgt=V3.path.shift()}else{V3.tgt=null;V3.path=null;if(V3.pend){const a=V3.pend;V3.pend=null;if(a.face){const fx=a.face.x-P.x,fz=a.face.z-P.z;V3.yawT=Math.atan2(-fx,-fz)}a.go(a)}}}
     if(V3.yawT!=null){const dy=((V3.yawT-V3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;V3.yaw+=dy*Math.min(1,dt*4);if(Math.abs(dy)<.01)V3.yawT=null}
     if(!V3.pose)walkClamp(P);if(V3.tgt&&moving&&!(f||st)){const mv=Math.hypot(P.x-(V3.lx??P.x),P.z-(V3.lz??P.z));V3.stk=mv<.25*1.9*dt?(V3.stk||0)+dt:0;if(V3.stk>.6){V3.tgt=null;V3.path=null;V3.pend=null;V3.stk=0}}V3.lx=P.x;V3.lz=P.z;if(moving){const rn=k.run&&(k.f||k.b||k.sl||k.sr);V3.bob+=dt*(rn?13:9);V3.step+=dt;if(V3.step>(rn?.3:.5)){V3.step=0;ambStep(rn)}}}
@@ -3558,7 +3558,7 @@ function meFrame(dt,T,moving){const S=S3,P=V3.pos,cam=S.cam;if(!P)return;const h
   else if(V3.boat&&V3.seat&&TOUR.B){const deck=TOUR.B.RB.position.y+(V3.lv===1?TOUR.B.UY:1.3);a.g.position.set(P.x,deck+.46-.9*a.k,P.z);a.g.rotation.y=V3.yaw+Math.PI;poseApply(a,'sit',dt,T,0);ty=deck+1.1;base=deck}
   else{const jy=V3.jy||0,o=V3.bp||(V3.bp={x:P.x,z:P.z}),dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz);o.x=P.x;o.z=P.z;
     /* the body faces where you walk, not where the camera looks; a jump (teleport, sitting down, a door) snaps it to the camera */
-    if(V3.by==null||d>1)V3.by=V3.yaw;else if(d>.002){const w=Math.atan2(-dx,-dz);V3.by+=(((w-V3.by+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*10)}
+    if(V3.by==null||d>1)V3.by=V3.yaw;/* face the way you are trying to walk, not the way walls and furniture nudge you */else if(moving&&V3.wd!=null){const w=V3.wd;V3.by+=(((w-V3.by+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*10)}
     a.g.position.set(P.x,base+jy,P.z);a.g.rotation.y=V3.by+Math.PI;a.g.rotation.x*=1-Math.min(1,dt*8);const run=!!(V3.keys.run&&moving);a.sp=run?1.9:1.2;animPerson(a,dt,moving,T);
     if(jy>.02)jumpPose(a,jy);ty=base+jy+1.52+(a._lift||0)}
   const pt=Math.max(-1.05,Math.min(.6,V3.pitch)),cp=Math.cos(pt),fx=-Math.sin(V3.yaw)*cp,fy=Math.sin(pt),fz=-Math.cos(V3.yaw)*cp,rx=Math.cos(V3.yaw),rz=-Math.sin(V3.yaw);if(V3.pitch!==pt){V3.pitch=pt;cam.rotation.x=pt}
