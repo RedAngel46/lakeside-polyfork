@@ -5667,7 +5667,8 @@ function srBuild(){const S=S3;if(!S||!PL.built)return;const T=plTexs(),snow=!!S.
   const n=Math.ceil((xE-SR.x0)/SR_W)*2;SR.lots=[];
   for(let k=0;k<n;k++){const d=srLot(k);if(d.x1>xE)continue;SR.lots.push(d);const north=d.side==='n';
     /* the front path from the porch steps to the sidewalk */
-    flat(pav,d.dx-.55,north?d.hz1+3.1:24.2,d.dx+.55,north?20.3:d.hz0-3.1,.016);
+    const path=flat(pav,d.dx-.55,north?d.hz1+1.05:24.2,d.dx+.55,north?20.3:d.hz0-1.05,.016);
+    path.userData.nobake=1;path.userData.srPath=d.slot;path.userData.srPathX=d.dx;
     /* low hedges: along the back and between the back gardens; the front lawns are open */
     const hb=north?[d.z0,d.hz1]:[d.hz0,d.z1],bz=north?d.z0-.1:d.z1+.1;hedgeRow(d.x1-.25,hb[0],d.x1-.25,hb[1]);hedgeRow(d.x0,bz,d.x1,bz);
     /* mailbox by the path */
@@ -5682,12 +5683,13 @@ function srHouses(){if(!SR.root)return;const want=new Map();for(const r of SR.li
 /* the front doors: yours lets you in; a friend's rings their doorbell */
 function srActs(){for(const a of SR.acts){const i=ACTS.indexOf(a);if(i>=0)ACTS.splice(i,1)}SR.acts=[];
   for(const [slot,h] of SR.hs){const d=h.d,r=h.r,mine=srOwn(r),nm=String(r.name||'A neighbour').slice(0,24);
-    const a=mine?{id:'srHome',p:new THREE.Vector3(d.fx,0,d.fz),r:1.6,lab:'🏠 Go inside',go:()=>srEnter()}
-      :{id:'srDoor',p:new THREE.Vector3(d.fx,0,d.fz),r:1.6,get lab(){return srOn(r.player)?'🔔 Ring '+poss(nm)+' doorbell':'🏠 '+poss(nm)+' home · nobody’s in'},go:()=>srRing(r)};
+    const step=srDoorX(d);
+    const a=mine?{id:'srHome',slot,p:new THREE.Vector3(step,0,d.fz),r:1.6,lab:'🏠 Go inside',go:()=>srEnter()}
+      :{id:'srDoor',slot,p:new THREE.Vector3(step,0,d.fz),r:1.6,get lab(){return srOn(r.player)?'🔔 Ring '+poss(nm)+' doorbell':'🏠 '+poss(nm)+' home · nobody’s in'},go:()=>srRing(r)};
     ACTS.push(a);SR.acts.push(a)}
   V3.near=undefined;
   /* your own front door replaces the shared house on Main Street */
-  if(SR.mine!=null){const i=ACTS.findIndex(a=>a.id==='home');if(i>=0){SR.oldHome=ACTS[i];ACTS.splice(i,1)}const d=srLot(SR.mine);S3.homeOut=new THREE.Vector3(d.fx,0,d.fz)}}
+  if(SR.mine!=null){const i=ACTS.findIndex(a=>a.id==='home');if(i>=0){SR.oldHome=ACTS[i];ACTS.splice(i,1)}const d=srLot(SR.mine);S3.homeOut=new THREE.Vector3(srDoorX(d),0,d.fz)}}
 function srOn(pid){return !!(pid&&typeof MP!=='undefined'&&MP.ok&&MP.peers&&MP.peers.has(pid))}
 function srEnter(){HS.plot=null;HS.owner=null;HS.ownerN=null;hsEnter()}
 function srRing(r){if(!srOn(r.player)){v3Msg('🏠 '+poss(r.name||'Their')+' home · nobody’s in right now',2600);return}SR.rang=r.player;mpSend('srring',{id:LB.id,n:who,to:r.player});v3Msg('🔔 Ding-dong · waiting for '+(r.name||'them')+' to open the door',3200);if(AC&&AC.state==='running')vChime([79,76])}
@@ -5700,7 +5702,7 @@ function srRung(p){const n=String(p.n||'A friend').slice(0,24);let el=document.g
 {const _m=mpOn;mpOn=function(ev,p){if(ev==='srring'||ev==='srlet'||ev==='srno'){if(!p||p.to!==LB.id||p.id===LB.id)return;if(ev==='srring')srRung(p);else if(ev==='srlet'){if(p.id===SR.rang)hsJoin(String(p.o),String(p.on||p.n||'').slice(0,24))/* only the door you rang can let you in */}else v3Msg('🚪 '+String(p.n||'They').slice(0,24)+' can’t open the door right now',2800);return}return _m.apply(this,arguments)}}
 /* leaving a friend's house puts you on their doorstep, your own house on yours */
 {const _l=hsLeave;hsLeave=function(quiet){const o=HS.owner,keep=S3.homeOut;if(V3.inH&&!quiet&&!HS.plot){let d=null;if(o){for(const h of SR.hs.values())if(h.r.player===o)d=h.d}else if(SR.mine!=null)d=srLot(SR.mine);
-    if(d){S3.homeOut=new THREE.Vector3(d.fx,0,d.fz);const r=_l.apply(this,arguments);setTimeout(()=>{if(!V3.inH){V3.yaw=d.side==='n'?Math.PI:0}if(!o||SR.mine==null)return;S3.homeOut=keep},1400);return r}}return _l.apply(this,arguments)}}
+    if(d){S3.homeOut=new THREE.Vector3(srDoorX(d),0,d.fz);const r=_l.apply(this,arguments);setTimeout(()=>{if(!V3.inH){V3.yaw=d.side==='n'?Math.PI:0}if(!o||SR.mine==null)return;S3.homeOut=keep},1400);return r}}return _l.apply(this,arguments)}}
 /* walking: the road, the lawns and the paths of Birchwood Lane; houses and mailboxes are solid */
 {const _w=walkClamp;walkClamp=function(p){const me=p===V3.pos;if(!SR.built||p.x<38.9||p.x>200||p.z<=-6.5||(me&&(V3.boat||V3.ovl||V3.inH)))return _w.apply(this,arguments);
   p.x=Math.min(SR.xE+(typeof MDW!=='undefined'?MDW.W+8:7.5),p.x);p.z=Math.max(-5.6,Math.min(50,p.z));if(p.x<SR.x0-.5)p.z=Math.max(19.6,Math.min(25,p.z));
@@ -5721,7 +5723,7 @@ async function srFetch(){if(SR.busy||!LB.url)return;SR.busy=1;try{
 function srTick(){if(!V3.on||!PL.built)return;if(SR.off||!SR.list.length)try{srBook()}catch(e){console.error(e)}const P=V3.pos,near=!V3.inH&&P.x>20&&P.x<200&&P.z>0;if(!SR.built&&!SR.busy&&Date.now()-SR.last>5000){srFetch();return}if(Date.now()-SR.last>(near?20000:90000))srFetch()}
 setInterval(()=>{try{srTick()}catch(e){console.error('starter',e)}},1000);
 /* the world map knows the street too: tap your home to walk there */
-function srGo(){if(SR.mine==null){v3Msg('🏠 Your starter home is being set up · try again in a moment',2600);return}if(V3.inH)hsLeave(true);const d=srLot(SR.mine);V3.pos.set(d.fx,0,d.side==='n'?21.4:23.2);V3.yaw=d.side==='n'?0:Math.PI;V3.tgt=null;V3.path=null;V3.near=undefined;if(typeof PL!=='undefined')PL.lp={x:V3.pos.x,z:V3.pos.z};v3Msg('🏡 '+d.name+' · your starter home',2600)}
+function srGo(){if(SR.mine==null){v3Msg('🏠 Your starter home is being set up · try again in a moment',2600);return}if(V3.inH)hsLeave(true);const d=srLot(SR.mine);V3.pos.set(srDoorX(d),0,d.side==='n'?21.4:23.2);V3.yaw=d.side==='n'?0:Math.PI;V3.tgt=null;V3.path=null;V3.near=undefined;if(typeof PL!=='undefined')PL.lp={x:V3.pos.x,z:V3.pos.z};v3Msg('🏡 '+d.name+' · your starter home',2600)}
 
 /* a button to walk to your own home */
 (function srBtn(){const side=document.getElementById('vSide');if(!side){setTimeout(srBtn,1000);return}if(document.getElementById('vMyHome'))return;const b=document.createElement('button');b.id='vMyHome';b.title='Go to your house on '+SR_NAME;b.textContent='🏡';b.onclick=e=>{e.stopPropagation();srGo()};side.insertBefore(b,side.firstChild)})();
@@ -5734,8 +5736,14 @@ function hsPorchY(x,z){if(x<-25||x>200||z<-8||z>52)return 0;
     else if(Math.abs(lx)<=w/2&&lz<=-fz+.05&&lz>=-fz-1.6)return .3;return 0};
   let y=0;if(typeof PL_IDS!=='undefined'&&PL.built)for(const id of PL_IDS){const d=PL_D[id],cfg=(PL.plots.get(id)||{}).house||{};y=Math.max(y,one(d,PL_STY[cfg.s]?cfg.s:d.sty))}
   if(SR.built)for(const h of SR.hs.values())y=Math.max(y,srPorchY(h.d,x,z));return y}
-function srPorchY(d,x,z){if(Math.abs(x-d.cx)>8||z<d.hz0-4||z>d.hz1+4)return 0;const m=d.side==='s'?-1:1,lx=(x-d.cx)*m,lz=(z-(d.hz0+d.hz1)/2)*m;
-  if(lx>=-6.05&&lx<=1.75&&lz>=4.9&&lz<=7.45)return .45;if(Math.abs(lx)<=.75&&lz>7.45&&lz<=7.81)return .3;if(Math.abs(lx)<=.75&&lz>7.81&&lz<=8.2)return .15;if(lx>=-4&&lx<=2&&lz<=-5&&lz>=-8.2)return .04;return 0}
+function srDoorX(d){const x=SR.step&&SR.step.get(d.slot);return x!=null?x:d.fx}
+/* the door you see is the entrance. The old porch deck is hidden under the Polyfork house, so it must not lift you off the snow. */
+function srAlignEntrance(slot){const h=SR.hs.get(slot);if(!h)return;const g=h.g;if(!g.parent){requestAnimationFrame(()=>srAlignEntrance(slot));return}
+  let leaf=null;g.traverse(o=>{if(o.name==='door-leaf')leaf=o});if(!leaf)return;g.updateWorldMatrix(true,true);
+  const b=new THREE.Box3().setFromObject(leaf),sz=b.getSize(new THREE.Vector3());if(sz.z>sz.x)return;const x=b.getCenter(new THREE.Vector3()).x;
+  SR.step=SR.step||new Map();SR.step.set(slot,x);h.d.fx=x;for(const a of SR.acts)if(a.slot===slot)a.p.x=x;if(SR.mine===slot&&S3.homeOut)S3.homeOut.x=x;
+  if(SR.root)SR.root.traverse(o=>{if(o.userData&&o.userData.srPath===slot&&o.userData.srPathX!==x){o.position.x+=x-o.userData.srPathX;o.userData.srPathX=x}})}
+function srPorchY(){return 0}
 /* ===== v88: the dinghy · up to 50 knots, an anchor on Space, a lake current, stepping ashore ===== */
 const DG_MAX=25.7;/* m/s ≈ 50 kn */
 /* the lake current: a slow, swirling flow, the same for everyone (seeded by the day, driven by the clock) */
@@ -16893,11 +16901,32 @@ function rbFitDo(root){
   function subdiv(mesh,rootPos){
     const geo=mesh.geometry,pos=geo.attributes.position,uv=geo.attributes.uv,si=geo.attributes.skinIndex,sw=geo.attributes.skinWeight,index=geo.index.array;
     const vc=pos.count,edges=[];const ek=new Map();
+    /* The swimsuit neckline is a thin rim. Split only that band, both ends, so the outline can be faired without densifying the whole suit. */
+    let lipAt=null;
+    if(mesh.material&&mesh.material.name==='g_swim'){
+      const x0=-0.11,bw=0.01,nb=23,col=new Float32Array(nb);
+      col.fill(-9);
+      for(let i=0;i<rootPos.length/3;i++){
+        const x=rootPos[i*3],y=rootPos[i*3+1],z=rootPos[i*3+2],ax=Math.abs(x);
+        if(z<0.02||y<1.18||y>1.45||ax>0.11||(ax>0.092&&y>1.36))continue;
+        const k=Math.round((x-x0)/bw);if(k<0||k>=nb)continue;
+        if(y>col[k])col[k]=y;
+      }
+      lipAt=i=>{
+        const x=rootPos[i*3],y=rootPos[i*3+1],z=rootPos[i*3+2];
+        if(z<0.02||Math.abs(x)>0.086)return false;
+        const k=(x-x0)/bw;if(k<0||k>nb-1)return false;
+        const a=k|0,b=Math.min(nb-1,a+1),t=k-a;
+        const top=col[a]<-1?col[b]:col[b]<-1?col[a]:col[a]*(1-t)+col[b]*t;
+        return top>-1&&y<=top+0.004&&y>=top-0.02;
+      };
+    }
     const mark=(a,b)=>{
       if(a>b){const t=a;a=b;b=t}
       const k=a+'|'+b;if(ek.has(k))return;
       const dx=rootPos[a*3]-rootPos[b*3],dy=rootPos[a*3+1]-rootPos[b*3+1],dz=rootPos[a*3+2]-rootPos[b*3+2],len=dx*dx+dy*dy+dz*dz;
-      if(len<=0.000225)return;
+      const fine=lipAt&&lipAt(a)&&lipAt(b);
+      if(len<=(fine?0.00000625:mesh.userData.rbEdge||0.000225))return;
       ek.set(k,edges.length/3);edges.push(a,b,len);
     };
     for(let i=0;i<index.length;i+=3){mark(index[i],index[i+1]);mark(index[i+1],index[i+2]);mark(index[i+2],index[i])}
@@ -16944,6 +16973,113 @@ function rbFitDo(root){
     g.setIndex(new THREE.BufferAttribute(nv>65535?new Uint32Array(idx):new Uint16Array(idx),1));
     return {geo:g,root:nr};
   }
+  /* The bikini's back straps are modelled short of the band, and the swimsuit neckline is a jagged crease. Close the strap gap and round that edge. */
+  function rbStrap(tgt,count){
+    let bestY=0,bestS=0;
+    for(let y0=1.08;y0<=1.38;y0+=0.008){
+      let n=0,x0=1,x1=-1;
+      for(let i=0;i<count;i++){
+        const x=tgt[i*3],y=tgt[i*3+1],z=tgt[i*3+2];
+        if(z<-0.03&&Math.abs(y-y0)<0.012&&Math.abs(x)<0.2){n++;if(x<x0)x0=x;if(x>x1)x1=x}
+      }
+      const s=n*Math.max(0,x1-x0-0.08);
+      if(s>bestS){bestS=s;bestY=y0}
+    }
+    if(!(bestS>0))return 0;
+    const band=[];
+    for(let i=0;i<count;i++){
+      const x=tgt[i*3],y=tgt[i*3+1],z=tgt[i*3+2];
+      if(z<-0.035&&Math.abs(y-bestY)<0.012&&Math.abs(x)<0.2)band.push(i);
+    }
+    if(band.length<8)return 0;
+    let moved=0;
+    for(const sign of [1,-1]){
+      const ids=[];let tipY=9;
+      for(let i=0;i<count;i++){
+        const x=tgt[i*3],y=tgt[i*3+1],z=tgt[i*3+2];
+        if(z<-0.03&&y>bestY+0.015&&y<bestY+0.3&&x*sign>0.045&&x*sign<0.17){ids.push(i);if(y<tipY)tipY=y}
+      }
+      if(tipY>bestY+0.1||!ids.length)continue;
+      let tx=0,ty=0,tz=0,tn=0;
+      for(const i of ids)if(tgt[i*3+1]<tipY+0.012){tx+=tgt[i*3];ty+=tgt[i*3+1];tz+=tgt[i*3+2];tn++}
+      if(!tn)continue;
+      tx/=tn;ty/=tn;tz/=tn;
+      let ax=tx,ay=bestY,az=tz,ad=1e9;
+      for(const i of band){
+        const dx=tgt[i*3]-tx,dy=tgt[i*3+1]-ty,dz=tgt[i*3+2]-tz,d=dx*dx+dy*dy+dz*dz;
+        if(d<ad){ad=d;ax=tgt[i*3];ay=tgt[i*3+1];az=tgt[i*3+2]}
+      }
+      if(ad<0.0004||ad>0.02)continue;
+      const dx=ax-tx,dy=(ay-0.003)-ty,dz=(az-tz)*0.25,win=0.08;
+      for(const i of ids){
+        const y=tgt[i*3+1];if(y>tipY+win)continue;
+        const w=1-(y-tipY)/win;if(!(w>0))continue;
+        tgt[i*3]+=dx*w;tgt[i*3+1]+=dy*w;tgt[i*3+2]+=dz*w;moved++;
+      }
+    }
+    return moved;
+  }
+  function rbCurve(tgt,count){
+    const x0=-0.10,bw=0.004,nb=51,raw=new Float32Array(nb);
+    raw.fill(-9);
+    for(let i=0;i<count;i++){
+      const x=tgt[i*3],y=tgt[i*3+1],z=tgt[i*3+2],ax=Math.abs(x);
+      if(z<0.03||y<1.18||y>1.42||ax>0.096)continue;
+      const k=Math.round((x-x0)/bw);if(k<0||k>=nb)continue;
+      if(y>raw[k])raw[k]=y;
+    }
+    let prev=-1;
+    for(let k=0;k<nb;k++){
+      if(raw[k]<-1)continue;
+      if(prev>=0&&k-prev>1&&(k-prev)*bw<0.03){for(let j=prev+1;j<k;j++){const t=(j-prev)/(k-prev);raw[j]=raw[prev]*(1-t)+raw[k]*t}}
+      prev=k;
+    }
+    const y=new Float32Array(nb);
+    for(let k=0;k<nb;k++){
+      if(raw[k]<-1){y[k]=-9;continue}
+      let sy=0,sw=0;
+      for(let d=-8;d<=8;d++){const j=k+d;if(j<0||j>=nb||raw[j]<-1)continue;const w=9-Math.abs(d);sy+=raw[j]*w;sw+=w}
+      y[k]=sw?sy/sw:raw[k];
+    }
+    const at=(arr,x)=>{const k=(x-x0)/bw;if(k<0||k>nb-1)return null;const i=k|0,t=k-i,b=Math.min(nb-1,i+1);if(arr[i]<-1||arr[b]<-1)return null;return arr[i]*(1-t)+arr[b]*t};
+    return {y:(x)=>at(y,x),raw:(x)=>at(raw,x)};
+  }
+  /* Lower the teeth of the neckline onto one curve. The band under each tooth moves with it. A narrow column is a strap: moving one opens a hole, so those vertices stay. */
+  function rbRim(mesh,tgt){
+    const count=tgt.length/3,c=rbCurve(tgt,count);
+    const y0=1.18,bw=0.008,nb=36,cols=Array.from({length:nb},()=>[]);
+    for(let i=0;i<count;i++){
+      const x=tgt[i*3],y=tgt[i*3+1],z=tgt[i*3+2];
+      if(z<0.02||y<y0||y>=y0+nb*bw)continue;
+      cols[(y-y0)/bw|0].push(x);
+    }
+    const narrow=(x,y)=>{
+      if(y<y0||y>=y0+nb*bw)return false;
+      const arr=cols[(y-y0)/bw|0];
+      let x0=1,x1=-1,n=0;
+      for(const q of arr)if(Math.abs(q-x)<0.02){n++;if(q<x0)x0=q;if(q>x1)x1=q}
+      return n>=3&&x1-x0<0.028;
+    };
+    /* A strap is a narrow strip that keeps going up and down. The little peak beside it does not, so that peak can drop. */
+    const strap=(x,y)=>{
+      if(Math.abs(x)<0.045)return false;
+      let hit=0;
+      for(let dy=-0.04;dy<=0.05;dy+=bw)if(narrow(x,y+dy))hit++;
+      return hit>=5;
+    };
+    let n=0;
+    for(let i=0;i<count;i++){
+      const x=tgt[i*3],y=tgt[i*3+1],z=tgt[i*3+2],ax=Math.abs(x);
+      if(z<-0.02||y<1.16||y>1.42||ax>0.11||strap(x,y))continue;
+      const top=c.raw(x),cy=c.y(x);
+      if(top==null||cy==null)continue;
+      let drop=top-cy;if(drop<0.001)continue;if(drop>0.014)drop=0.014;
+      const depth=top-y;if(depth<-0.003||depth>0.024)continue;
+      const w=depth<=0?1:1-depth/0.024;
+      tgt[i*3+1]=y-drop*w;n++;
+    }
+    return n;
+  }
   const gap={g_lingerie_lace:.006,g_berry_cry:.008};
   const saved=new Map(),committed=new Set();
   const seen=new Int32Array(tris.length/12);let stamp=1;
@@ -16982,7 +17118,7 @@ function rbFitDo(root){
       if(hit&&hit[6]<=0.18){
         const side=(rx-hit[0])*hit[3]+(ry-hit[1])*hit[4]+(rz-hit[2])*hit[5];
         const tang2=hit[6]*hit[6]-side*side;
-        if(side>0.001&&tang2<0.0009){tx=hit[0]+hit[3]*off;ty=hit[1]+hit[4]*off;tz=hit[2]+hit[5]*off;moved++}
+        const neck=mesh.material.name==='g_swim'&&ry>1.14&&ry<1.44&&rz>0&&Math.abs(rx)<0.17;if(side>0.001&&tang2<0.0009&&!(neck&&hit[6]>0.03)){tx=hit[0]+hit[3]*off;ty=hit[1]+hit[4]*off;tz=hit[2]+hit[5]*off;moved++}
         else held++;
       }else held++;
       tgt[i*3]=tx;tgt[i*3+1]=ty;tgt[i*3+2]=tz;
@@ -17001,9 +17137,12 @@ function rbFitDo(root){
         if(!deg[i])continue;
         const cx=acc[i*3]/deg[i],cy=acc[i*3+1]/deg[i],cz=acc[i*3+2]/deg[i];
         const dx=tgt[i*3]-cx,dy=tgt[i*3+1]-cy,dz=tgt[i*3+2]-cz;
-        if(dx*dx+dy*dy+dz*dz>0.000064){tgt[i*3]=cx;tgt[i*3+1]=cy;tgt[i*3+2]=cz}
+        if(dx*dx+dy*dy+dz*dz>0.000064){const y=tgt[i*3+1],z=tgt[i*3+2],x=tgt[i*3];if(!(mesh.material.name==='g_swim'&&z>0&&y>1.14&&y<1.44&&Math.abs(x)<0.18)){tgt[i*3]=cx;tgt[i*3+1]=cy;tgt[i*3+2]=cz}}
       }
     }
+    const nm=mesh.material.name;
+    if(nm==='g_bikini'){const n=rbStrap(tgt,count);if(n)names.push('strap:'+n)}
+    if(nm==='g_swim'){const n=rbRim(mesh,tgt);if(n)names.push('rim:'+n)}
     for(let i=0;i<count;i++){
       if(!blend(mesh,i)||Math.abs(M.determinant())<1e-10){bad++;continue}
       N.copy(M).invert();
@@ -17720,14 +17859,14 @@ const PF_SHOP=['corner-shop-5aec8c','french-quarter-townhouse-fd109f'],PF_ROW=['
   PF_LAKE={'modern-gable-house-ea0247':[6.3,6.72,10.3],'split-level-house-40fe1a':[12,7.3,8],'single-storey-ranch-house-3880ea':[12,5.9,8],'porch-front-cottage-620c29':[8,7.7,8],'two-storey-family-house-c63c4a':[8,11.2,8],'lighthouse-keeper-s-cottage-4f6d33':[6.62,7.74,6.09]};
 const pfPick=(L,x,z)=>L[Math.abs(Math.round(x*7+z*13))%L.length];
 function pfHide(g){g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!(o.material&&o.material.blending===THREE.AdditiveBlending))o.visible=false})}
-function pfFit(n,parent,size,z,ry){const w=new THREE.Group();w.position.z=z||0;w.rotation.y=ry||0;parent.add(w);propLoad('pf/'+n).then(s=>{if(!s)return;const o=s.clone();propFit(o,size);o.traverse(m=>{if(!m.isMesh)return;m.castShadow=m.receiveShadow=true;if(w.userData.moon&&m.material&&m.material.isMeshStandardMaterial){const src=m.material;m.material=new THREE.MeshLambertMaterial({color:src.color,vertexColors:!!src.vertexColors,map:src.map||null})}});w.add(o)});return w}
+function pfFit(n,parent,size,z,ry,cb){const w=new THREE.Group();w.position.z=z||0;w.rotation.y=ry||0;parent.add(w);propLoad('pf/'+n).then(s=>{if(!s)return;const o=s.clone();propFit(o,size);o.traverse(m=>{if(!m.isMesh)return;m.castShadow=m.receiveShadow=true;if(w.userData.moon&&m.material&&m.material.isMeshStandardMaterial){const src=m.material;m.material=new THREE.MeshLambertMaterial({color:src.color,vertexColors:!!src.vertexColors,map:src.map||null})}});w.add(o);if(cb)cb(o)});return w}
 /* the 3D storefront details (window frames, glass, awnings, signs) belong to the old facades */
 sfAdd=function(){};
 {const hs=house;house=function(lib,f,x,z,rot,depth){const n=S3.scene.children.length,r=hs.apply(this,arguments),gp=S3.scene.children[n];if(gp&&gp.isGroup){pfHide(gp);pfFit(pfPick(f.shop?PF_SHOP:PF_ROW,x,z),gp,[f.w-.02,null,depth],-depth/2)}return r}}
 {const ch=church;church=function(){const S=S3,old=propOld(S.scene,()=>ch());for(const o of old)if(o.isGroup)pfHide(o);else if(o.isMesh&&o.material.blending!==THREE.AdditiveBlending)o.visible=false;
   const g=new THREE.Group();g.position.set(0,0,-189);S.scene.add(g);pfFit('brick-church-322885',g,[16,null,30])}}
 {const ph=plHouse;plHouse=function(d){const g=ph.apply(this,arguments);pfHide(g);pfFit(pfPick(PF_HOME,d.cx,d.hz0),g,[d.hw,null,d.hz1-d.hz0]);return g}}
-{const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);pfHide(g);const w=pfFit(pfPick(['two-storey-family-house-c63c4a','split-level-house-40fe1a','porch-front-cottage-620c29'],d.cx,d.hz0),g,[13,null,10]);w.userData.moon=1;/* PBR vertex colours go black under the moon; this lane has no square lamps */return g}}
+{const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);pfHide(g);const w=pfFit(pfPick(['two-storey-family-house-c63c4a','split-level-house-40fe1a','porch-front-cottage-620c29'],d.cx,d.hz0),g,[13,null,10],0,0,()=>srAlignEntrance(d.slot));w.userData.moon=1;/* PBR vertex colours go black under the moon; this lane has no square lamps */return g}}
 {const c0=chalet0;chalet0=function(x,z,rot,name,kind){const gp=c0.apply(this,arguments);if(gp&&gp.isGroup){pfHide(gp);pfFit((kind==='drink'?'hot-cocoa-stand':'christmas-market-stall')+(S3.sea.snow?(kind==='drink'?'-884f36':'-e0ebe9'):'-clear'),gp,[3.8,null,3],-1.2)}return gp}}
 /* the instanced hill firs keep their spots and sizes (scale h/2, h, h/2 of a 1×1×1 tree), only the tree changes */
 function pfInst(ims,n){propLoad('pf/'+n).then(s=>{if(!s)return;const {geo,mesh}=propUnit(s),m=mesh.material.clone();for(const im of ims){const g0=im.geometry;g0.computeBoundingBox();const b=g0.boundingBox,d=b.getSize(new THREE.Vector3()),g=geo.clone();/* the Polyfork tree fills the old tree's own box, so every instance matrix still fits */g.scale(d.x,d.y,d.z);g.translate((b.min.x+b.max.x)/2,b.min.y,(b.min.z+b.max.z)/2);im.geometry=g;im.material=m;im.instanceColor=null}})}
@@ -17862,6 +18001,18 @@ function pfPerson(v){if(VEND.g[v])return;VEND.g[v]=[];rigLibs();new GLTFLoader()
 crowdG=function(v){const g=VEND.g[v];if(g&&!Array.isArray(g))return g;pfPerson(v);return null};
 crowdKid=function(p){return PF_PPL.k[crowdIx(p)%PF_PPL.k.length]};
 crowdLook=function(v){const i=PF_PPL.s.indexOf(v);return i>=0&&S3.sea?.season!=='summer'?PF_PPL.a[i]:v};
+/* players too (you, guests, the lobby preview): every rig/rb*.glb load gets a low-poly Polyfork person instead, its bones renamed to the Rocketbox names our poses use.
+   shortcut: one person per outfit kind (hair colour and outfit colours are baked into their textures), more Polyfork people per look if she wants choice */
+const PF_ME={f:'spectator-d086fe',fIn:'diner-waitress-60f6a1',fBare:'pool-guest-78b655',m:'touchline-manager-13a94b',mBare:'slot-tourist-08b37d'};
+const PF_RIG={Hips:'Bip01_Pelvis',Spine:'Bip01_Spine',Spine1:'Bip01_Spine1',Spine2:'Bip01_Spine2',Neck:'Bip01_Neck',Head:'Bip01_Head'};
+for(const[sd,S]of[['Left','L'],['Right','R']])Object.assign(PF_RIG,{[sd+'Shoulder']:'Bip01_'+S+'_Clavicle',[sd+'Arm']:'Bip01_'+S+'_UpperArm',[sd+'ForeArm']:'Bip01_'+S+'_Forearm',[sd+'Hand']:'Bip01_'+S+'_Hand',[sd+'UpLeg']:'Bip01_'+S+'_Thigh',[sd+'Leg']:'Bip01_'+S+'_Calf',[sd+'Foot']:'Bip01_'+S+'_Foot',[sd+'ToeBase']:'Bip01_'+S+'_Toe0'});
+function pfMe(v){return v[0]==='m'?(v.endsWith('_swim')?PF_ME.mBare:PF_ME.m):v.endsWith('_b')?PF_ME.fBare:v.endsWith('_c')?PF_ME.f:PF_ME.fIn}
+{const rl=rigLibs;rigLibs=window.rigLibs=function(){const r=rl.apply(this,arguments),P=GLTFLoader.prototype;if(P.pfMe)return r;P.pfMe=1;const ld=P.load;
+  P.load=function(url,onLoad,...rest){const m=/rig\/rb(.+)\.glb$/.exec(url);if(!m)return ld.call(this,url,onLoad,...rest);
+    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.animations.push(pfSit(G));
+      G.scene.traverse(o=>{if(o.isBone&&PF_RIG[o.name])o.name=PF_RIG[o.name];if(o.isMesh)o.material.userData.pf=1});
+      for(const c of G.animations)for(const t of c.tracks){const i=t.name.indexOf('.'),b=t.name.slice(0,i);if(PF_RIG[b])t.name=PF_RIG[b]+t.name.slice(i)}
+      onLoad(G)},...rest)};return r}}
 /* Rocketbox material tweaks (no vertex colours, hair cards) would undo Polyfork's colours */
 {const rm=rbMat;rbMat=function(o){if(o.material.userData.pf){o.frustumCulled=false;o.castShadow=true;return}return rm.apply(this,arguments)}}
 /* sellers get their person here, in season clothes (vendRig would otherwise fetch a Rocketbox file); everyone stands at real height */
