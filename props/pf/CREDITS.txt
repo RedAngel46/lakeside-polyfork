@@ -39,3 +39,18 @@ Two-Storey Family House by Polyfork (https://polyfork.dev/asset/two-storey-famil
 Village Christmas Tree by Polyfork (https://polyfork.dev/asset/village-christmas-tree-54277a), CC BY 4.0
 Wooden Bench by Polyfork (https://polyfork.dev/asset/wooden-bench-02e2c8), CC BY 4.0
 Remixed on polyfork.dev: garland-snow/garland-clear (Garland Lamp Post, height 4.1 m, snow 0 for clear), christmas-market-stall-clear, hot-cocoa-stand-clear, village-christmas-tree-clear and rink-board-run-clear (snow 0), pine-snow (Tall Pine Tree, season snow).
+People (props/pf/people, meshopt-compressed, bones renamed at load):
+Family Road-Tripper by Polyfork (https://polyfork.dev/asset/family-road-tripper-247570), CC BY 4.0
+Family Traveller by Polyfork (https://polyfork.dev/asset/family-traveller-9af47e), CC BY 4.0
+Graduate Student by Polyfork (https://polyfork.dev/asset/graduate-student-945ef0), CC BY 4.0
+Hiker Visitor by Polyfork (https://polyfork.dev/asset/hiker-visitor-d10aa5), CC BY 4.0
+Motel Clerk by Polyfork (https://polyfork.dev/asset/motel-clerk-950c39), CC BY 4.0
+Pool Guest by Polyfork (https://polyfork.dev/asset/pool-guest-78b655), CC BY 4.0
+School Student by Polyfork (https://polyfork.dev/asset/school-student-385134), CC BY 4.0
+Shopkeeper by Polyfork (https://polyfork.dev/asset/shopkeeper-be5547), CC BY 4.0
+Slot Tourist by Polyfork (https://polyfork.dev/asset/slot-tourist-08b37d), CC BY 4.0
+Spectator by Polyfork (https://polyfork.dev/asset/spectator-d086fe), CC BY 4.0
+Touchline Manager by Polyfork (https://polyfork.dev/asset/touchline-manager-13a94b), CC BY 4.0
+Trucker by Polyfork (https://polyfork.dev/asset/trucker-9266a8), CC BY 4.0
+Village child by Polyfork (https://polyfork.dev/asset/village-child-bef09e), CC BY 4.0
+Waving Child by Polyfork (https://polyfork.dev/asset/waving-child-dfada0), CC BY 4.0

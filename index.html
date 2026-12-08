@@ -17513,6 +17513,33 @@ function crowdGear(r){r.m.updateMatrixWorld(true);r.sk=[];for(const s of['L','R'
 crowdOk=function(p){return p.g&&!p.stall&&!p.santa&&p.g.parent&&p.g.parent.visible&&p.g.visible};
 /* v181: skaters glide instead of striding: standing pose, a forward lean and a slow side-to-side push */
 {const wa=crowdWarmAt;crowdWarmAt=function(r){if(r.skate){const t=performance.now()/1000+r.m.id;r.m.rotateX(.14);r.m.rotateZ(Math.sin(t*1.9)*.06)}wa.apply(this,arguments)}}
+/* Polyfork copy: townspeople, sellers, riverboat passengers and children are Polyfork people (rigged, own Idle/Walk/Run clips, CC BY 4.0) instead of Rocketbox; your own character and other players stay as they are */
+const PF_PPL={a:['spectator-d086fe','touchline-manager-13a94b','family-traveller-9af47e','graduate-student-945ef0','trucker-9266a8','motel-clerk-950c39','shopkeeper-be5547'],
+  /* summer clothes, swapped for the same slot's winter person the rest of the year */ s:['hiker-visitor-d10aa5','slot-tourist-08b37d','family-road-tripper-247570','pool-guest-78b655'],
+  k:['village-child-bef09e','waving-child-dfada0','school-student-385134'],h:{'village-child-bef09e':1.19,'waving-child-dfada0':1.27,'school-student-385134':1.59}};
+PF_PPL.all=new Set([...PF_PPL.a,...PF_PPL.s,...PF_PPL.k]);VEND.v=PF_PPL.a.concat(PF_PPL.s);
+/* their bones under the Rocketbox names the town code looks for (pelvis for sitting and in-place walks, head and neck, feet for skates); the right arm keeps its name so sellers skip the Rocketbox wave */
+const PF_BONE={Hips:'Bip01_Pelvis',Neck:'Bip01_Neck',Head:'Bip01_Head',LeftFoot:'Bip01_L_Foot',RightFoot:'Bip01_R_Foot',LeftToeBase:'Bip01_L_Toe0',RightToeBase:'Bip01_R_Toe0'};
+/* no sitting clip comes with them: Sit = Idle with thighs forward and shins down, turned in world space from their rest pose (they face +z) */
+function pfSit(G){const s=G.scene,Q=THREE.Quaternion,X=new THREE.Vector3(1,0,0),I=G.animations.find(c=>c.name==='Idle'),tr=[],keep=[];s.updateMatrixWorld(true);
+  const turn=(n,a)=>{const b=s.getObjectByName(n);if(!b)return;keep.push([b,b.quaternion.clone()]);const w=b.getWorldQuaternion(new Q());b.quaternion.multiply(w.clone().invert().multiply(new Q().setFromAxisAngle(X,a)).multiply(w));b.updateMatrixWorld(true);tr.push(new THREE.QuaternionKeyframeTrack(n+'.quaternion',[0],b.quaternion.toArray()))};
+  for(const sd of['Left','Right']){turn(sd+'UpLeg',-Math.PI/2);turn(sd+'Leg',Math.PI/2)}for(const[b,q]of keep.reverse())b.quaternion.copy(q);s.updateMatrixWorld(true);
+  const n=new Set(tr.map(t=>t.name)),c=I.clone();c.name='Sit';c.tracks=c.tracks.filter(t=>!n.has(t.name)).concat(tr);return c}
+function pfPerson(v){if(VEND.g[v])return;VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('props/pf/people/'+v+'.glb',G=>{
+  G.scene.traverse(o=>{if(o.isBone&&PF_BONE[o.name])o.name=PF_BONE[o.name];if(o.isMesh)o.material.userData.pf=1});
+  for(const c of G.animations)for(const t of c.tracks){const i=t.name.indexOf('.'),b=t.name.slice(0,i);if(PF_BONE[b])t.name=PF_BONE[b]+t.name.slice(i)}
+  rbInPlace(G.animations);G.animations.push(pfSit(G));const L=VEND.g[v];VEND.g[v]=G;for(const q of L)vendMk(q,G)},undefined,e=>console.error('pf person',e))}
+crowdG=function(v){const g=VEND.g[v];if(g&&!Array.isArray(g))return g;pfPerson(v);return null};
+crowdKid=function(p){return PF_PPL.k[crowdIx(p)%PF_PPL.k.length]};
+crowdLook=function(v){const i=PF_PPL.s.indexOf(v);return i>=0&&S3.sea?.season!=='summer'?PF_PPL.a[i]:v};
+/* Rocketbox material tweaks (no vertex colours, hair cards) would undo Polyfork's colours */
+{const rm=rbMat;rbMat=function(o){if(o.material.userData.pf){o.frustumCulled=false;o.castShadow=true;return}return rm.apply(this,arguments)}}
+/* sellers get their person here, in season clothes (vendRig would otherwise fetch a Rocketbox file); everyone stands at real height */
+{const vr=vendRig;vendRig=function(){for(const p of PEOPLE){if(!p.stall||p.rv)continue;const v=p.rv=crowdLook(VEND.v[VEND.n++%VEND.v.length]);pfPerson(v);const g=VEND.g[v];Array.isArray(g)?g.push(p):vendMk(p,g)}return vr.apply(this,arguments)}}
+{const vm=vendMk;vendMk=function(p){vm.apply(this,arguments);p.rg.scale.setScalar(1)}}
+{const on=crowdOn;crowdOn=function(p){on.apply(this,arguments);const r=p.cr;if(r&&PF_PPL.all.has(r.v))r.m.scale.setScalar(r.kid?r.kid*1.78/(PF_PPL.h[r.v]||1.75):1)}}
+/* the knit beanie and scarf were fitted to Rocketbox heads; Polyfork people bring their own clothes */
+{const wa=crowdWarmAt;crowdWarmAt=function(r){wa.apply(this,arguments);if(PF_PPL.all.has(r.v)&&r.hat)r.hat.visible=r.scarf.visible=false}}
 /* v180 winter gear outside: a wooden sled (Sketchfab CC-BY) on the porch and a pair of skis leaning on the wall, at the chalets and the Birchwood Lane / Lakeshore Lane houses, from first snow to the end of winter */
 function winterGear(){const c=S3.sea||{};return c.season==='winter'||!!c.snow}
 /* sled at sp turned sr; skis at kp turned kr, top leaning towards the wall (their local -z) */
