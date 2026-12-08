@@ -8327,7 +8327,7 @@ function auInvite(box){const ages=AU.me.admin?[['adult','🧑 An adult'],['child
 {const h=new URLSearchParams(location.hash.slice(1));
 if(h.get('type')==='recovery'&&h.get('access_token'))auNewPw(h);
 else if(h.get('error_code')){history.replaceState(null,'',location.pathname+location.search);AU.s?auBoot():(auForgot(),document.querySelector('#au .auE').textContent='That reset link has expired or was already used. Ask for a new one below.')}
-else auBoot()}
+/* Polyfork copy is offline: no accounts, so no sign-in card */}
 /* a wallet that failed to open once (a network hiccup) is tried again, instead of staying 'Offline' for the whole visit */
 setInterval(()=>{if(AU.ready&&EC.ok===false&&!EC.busy&&navigator.onLine&&!(AU.me&&AU.me.age==='child')){EC.ok=null;ecOpen()}},20e3);
 
