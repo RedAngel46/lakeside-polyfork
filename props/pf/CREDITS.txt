@@ -1,0 +1,15 @@
+Free low-poly models from Polyfork (https://polyfork.dev), mesh files under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/):
+Lantern Post by Polyfork (https://polyfork.dev/asset/lantern-post-f47665), CC BY 4.0
+Garland Lamp Post by Polyfork (https://polyfork.dev/asset/garland-lamp-post-af02f0), CC BY 4.0
+Snowman by Polyfork (https://polyfork.dev/asset/snowman-18c02d), CC BY 4.0
+Reindeer by Polyfork (https://polyfork.dev/asset/reindeer-20ef93), CC BY 4.0
+Snowy Owl by Polyfork (https://polyfork.dev/asset/snowy-owl-9e83d6), CC BY 4.0
+Forest Deer by Polyfork (https://polyfork.dev/asset/forest-deer-fe648d), CC BY 4.0
+Red Fox by Polyfork (https://polyfork.dev/asset/red-fox-5c3bc0), CC BY 4.0
+Forest Rabbit by Polyfork (https://polyfork.dev/asset/forest-rabbit-ea2da0), CC BY 4.0
+Lake Kayak by Polyfork (https://polyfork.dev/asset/lake-kayak-930d0b), CC BY 4.0
+Camp Canoe by Polyfork (https://polyfork.dev/asset/camp-canoe-c65d2a), CC BY 4.0
+Stand-Up Paddleboard by Polyfork (https://polyfork.dev/asset/stand-up-paddleboard-92874f), CC BY 4.0
+Heavy Timber Picnic Table by Polyfork (https://polyfork.dev/asset/heavy-timber-picnic-table-1ac060), CC BY 4.0
+Wooden Bench by Polyfork (https://polyfork.dev/asset/wooden-bench-02e2c8), CC BY 4.0
+garland-snow.glb and garland-clear.glb are the Garland Lamp Post remixed on polyfork.dev (height 4.1 m; snow 0 for the clear one).
