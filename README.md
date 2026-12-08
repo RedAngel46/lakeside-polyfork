@@ -2,7 +2,7 @@
 
 A copy of the Lakeside Christmas Tree game (a 3D Lake Oswego town with seasons, a market, the lake and the woods) that uses free low-poly models from [Polyfork](https://polyfork.dev):
 
-- every building in town: Main Street shops and townhouses, the brick church, the lane and shore houses and the lakefront homes; plus the market stalls, the carousel, the parked cars, the small boats and the pines on the hills
+- every building in town: Main Street shops and townhouses, the brick church, the lane and shore houses and the lakefront homes; plus the market stalls, the carousel, the parked cars, the small boats, the riverboat, the square's Christmas tree, the ice rink boards, the stables, the café, the lakeshore boat sheds and the trees on the hills, the shore and in the woods
 - street lamps: a garland lamp post at Christmas and a lantern post the rest of the year
 - canoe, kayak and paddleboard on the beach by the docks, plus a picnic table and a bench
 - a snowman on snow days and a reindeer on the square at Christmas
