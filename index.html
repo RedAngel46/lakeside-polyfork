@@ -1304,7 +1304,7 @@ const nm=document.getElementById('nm'),nmIn=document.getElementById('nmIn');
 function showWho(){document.getElementById('who').textContent=who?poss(who)+' tree':'';document.getElementById('me').title=who?'Name: '+who:'Your name';document.getElementById('meL').textContent=who?' '+who:' Name'}
 function openNm(auto){if(auto!==true)ac();nmIn.value=who;nm.classList.add('show');setTimeout(()=>nmIn.focus(),50)}
 function closeNm(){nm.classList.remove('show');nmAsked=true;saveNow()}
-function nmSave(){const v=nmIn.value.replace(/\s+/g,' ').trim().slice(0,24);const ch=v!==who;who=v;showWho();closeNm();if(ch)toast(who?poss(who)+' tree \u2728':'Name removed')}
+function nmSave(){const v=pfClean(nmIn.value.replace(/\s+/g,' ').trim().slice(0,24));const ch=v!==who;who=v;showWho();closeNm();if(ch)toast(who?poss(who)+' tree \u2728':'Name removed')}
 document.getElementById('nmS').onclick=nmSave;nmIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmSave()}});
 document.getElementById('nmX').onclick=closeNm;document.getElementById('me').onclick=()=>openNm();
 nm.addEventListener('pointerdown',e=>{if(e.target===nm)closeNm()});addEventListener('keydown',e=>{if(e.key==='Escape'&&nm.classList.contains('show'))closeNm()});
@@ -3623,7 +3623,7 @@ function hsCoffee(id){id=typeof id==='string'?id:'coffee';if(V3.held||V3.give){v
   if(AC&&AC.state==='running'){const t=AC.currentTime;nz('bandpass',600,.04,.7,0,t);nz('highpass',3200,.025,1.2,0,t+.7)}
   setTimeout(()=>{HS.brew=false;const it=mkItem(id);it.id=id;it.n=ITEMS[id][3];S3.scene.add(it.g);it.g.visible=false;V3.give={it,v:null,t0:V3T}},1900)}
 /* inviting your lobby into your house */
-function hsInvite(){if(!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then you can invite friends',2600);return}mpSend('hinv',{id:LB.id,n:who,o:HS.owner||LB.id,on:HS.owner?HS.ownerN:who});v3Msg('✉️ Invitation sent to everyone in your lobby',2400);if(AC&&AC.state==='running')vChime([79,84])}
+function hsInvite(){if(pfGrown())return;if(!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then you can invite friends',2600);return}mpSend('hinv',{id:LB.id,n:who,o:HS.owner||LB.id,on:HS.owner?HS.ownerN:who});v3Msg('✉️ Invitation sent to everyone in your lobby',2400);if(AC&&AC.state==='running')vChime([79,84])}
 function hsInvited(p){const n=String(p.n||'A friend').slice(0,24),on=String(p.on||n).slice(0,24),o=String(p.o||p.id);let el=document.getElementById('hsInv');if(!el){el=document.createElement('div');el.id='hsInv';el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:rgba(28,20,14,.95);color:#f3ead8;padding:12px 16px;border-radius:16px;font:600 14px -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw';document.body.appendChild(el)}
   el.innerHTML='';const t=document.createElement('span');t.textContent='🏠 '+n+' invites you to '+(on===n?poss(n):poss(on))+' house';el.appendChild(t);
   const go=document.createElement('button');go.textContent='Go inside';go.style.cssText='border:0;border-radius:999px;padding:7px 14px;font:700 13px system-ui;background:linear-gradient(#e8c66e,#b8862a);color:#1a1208;cursor:pointer';
@@ -3881,7 +3881,7 @@ function dgFreeSeat(o,m,skip){const used=new Set();for(const q of MP.peers.value
 function dgSkip(id){if(id===LB.id)return DG.on?DG.m:null;const o=MP.peers.get(id);return o&&o.dg&&o.dgM&&o.dgM.g.visible?o.dgM:null}
 /* someone in a boat out on the lake that I could ask to join */
 function dgMate(){if(!LB.on||typeof MP==='undefined')return null;let b=null;for(const q of MP.peers.values())if(q.dg&&q.pl==='town'&&(!b||q.last>b.last))b=q;return b}
-function dgAsk(id){const q=MP.peers.get(id);if(!q||!q.dg){v3Msg('They’ve already tied up',2000);return}
+function dgAsk(id){if(pfGrown())return;const q=MP.peers.get(id);if(!q||!q.dg){v3Msg('They’ve already tied up',2000);return}
   if(!V3.on){MP.skipPick=1;v3Open();setTimeout(()=>dgAsk(id),2600);return}
   if(DG.on||CR.on||V3.mode!=='walk'){v3Msg('Finish this ride first, then ask to come aboard',2400);return}
   if(CR.out&&performance.now()<CR.out.until){v3Msg('Still waiting for '+CR.out.n+' to answer…',1800);return}
@@ -3899,7 +3899,7 @@ function dgAnswer(ok){const a=CR.inc;CR.inc=null;clearTimeout(CR.incT);dgAskShow
   const s=ok&&DG.on?dgFreeSeat(LB.id,DG.m,a.from):0;if(!s){mpSend('dgr',{id:LB.id,n:who,to:a.from,ok:false,w:ok?'full':'no'});if(ok)v3Msg('Every seat is taken',2000);return}
   DG.res=DG.res||{};DG.res[a.from]={s,t:performance.now()};mpSend('dgr',{id:LB.id,n:who,to:a.from,ok:true,s,di:S3.boats.indexOf(DG.m.g)});v3Msg('🛥️ '+a.n+' is stepping aboard',2200)}
 /* skipper invites the lobby: anyone who taps Hop in asks to come aboard, and the skipper says yes automatically */
-function dgInvite(){if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then friends can come aboard',2600);return}DG.inv=performance.now();mpSend('dginv',{id:LB.id,n:who});v3Msg('✉️ Everyone in your lobby can come aboard now',2400);if(AC&&AC.state==='running')vChime([79,84])}
+function dgInvite(){if(pfGrown())return;if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then friends can come aboard',2600);return}DG.inv=performance.now();mpSend('dginv',{id:LB.id,n:who});v3Msg('✉️ Everyone in your lobby can come aboard now',2400);if(AC&&AC.state==='running')vChime([79,84])}
 function dgInvited(p){if(!DG||DG.on||CR.on)return;const n=String(p.n||'A friend').slice(0,24),o=String(p.id);let el=document.getElementById('dgInv');if(!el){el=document.createElement('div');el.id='dgInv';el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:rgba(14,22,30,.95);color:#f3ead8;padding:12px 16px;border-radius:16px;font:600 14px -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw';document.body.appendChild(el);for(const ev of['pointerdown','pointerup','click','touchstart'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=='click'})}
   el.innerHTML='';const t=document.createElement('span');t.textContent='🛥️ '+n+' invites you out on the lake in their boat';el.appendChild(t);
   const go=document.createElement('button');go.textContent='Hop in';go.style.cssText='border:0;border-radius:999px;padding:7px 14px;font:700 13px system-ui;background:linear-gradient(#e8c66e,#b8862a);color:#1a1208;cursor:pointer';
@@ -4170,13 +4170,13 @@ function carAuto(){CAR.man=!CAR.man;const c=CAR.inst;if(c){c.auto=false;if(!CAR.
 function carPullIn(){const c=CAR.inst;if(!c||c.ovDone)return;c.auto=true;CAR.cruise=Math.max(4.5,c.v);v3Msg('🅿️ Pulling into Lakeview Overlook…',2000);carHud(true)}
 function carDriveOn(){const c=CAR.inst;if(!c||!CAR.own||!c.park)return;c.park=false;c.ovDone=true;c.auto=false;c.go=V3T;v3Msg('🚗 Back onto Lakeshore Drive',1800);carHud(true)}
 /* a friend's car: ride along */
-function carInvite(){if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then friends can ride along',2600);return}mpSend('cinv',{id:LB.id,n:who});v3Msg('✉️ Everyone in your lobby can hop in now',2400);if(AC&&AC.state==='running')vChime([79,84])}
+function carInvite(){if(pfGrown())return;if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then friends can ride along',2600);return}mpSend('cinv',{id:LB.id,n:who});v3Msg('✉️ Everyone in your lobby can hop in now',2400);if(AC&&AC.state==='running')vChime([79,84])}
 function carInvited(p){const n=String(p.n||'A friend').slice(0,24),o=String(p.id);let el=document.getElementById('carInv');if(!el){el=document.createElement('div');el.id='carInv';el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:rgba(14,22,30,.95);color:#f3ead8;padding:12px 16px;border-radius:16px;font:600 14px -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw';document.body.appendChild(el)}
   el.innerHTML='';const t=document.createElement('span');t.textContent='🚗 '+n+' is going on a road trip round the lake';el.appendChild(t);
   const go=document.createElement('button');go.textContent='Hop in';go.style.cssText='border:0;border-radius:999px;padding:7px 14px;font:700 13px system-ui;background:linear-gradient(#e8c66e,#b8862a);color:#1a1208;cursor:pointer';
   const no=document.createElement('button');no.textContent='Not now';no.style.cssText='border:0;border-radius:999px;padding:7px 12px;font:600 13px system-ui;background:rgba(255,255,255,.12);color:#f3ead8;cursor:pointer';
   go.onclick=()=>{el.style.display='none';carJoin(o,n)};no.onclick=()=>{el.style.display='none'};el.appendChild(go);el.appendChild(no);el.style.display='flex';clearTimeout(CAR.invT);CAR.invT=setTimeout(()=>{el.style.display='none'},30000);if(AC&&AC.state==='running')vChime([72,76,79])}
-function carJoin(o,n,tries){tries=tries||0;if(!V3.on){v3Open();setTimeout(()=>carJoin(o,n,1),2500);return}if(!S3||!RD.n)return;const c=CARS.get(o);
+function carJoin(o,n,tries){if(pfGrown())return;tries=tries||0;if(!V3.on){v3Open();setTimeout(()=>carJoin(o,n,1),2500);return}if(!S3||!RD.n)return;const c=CARS.get(o);
   if(!c||!c.m){if(tries<8){setTimeout(()=>carJoin(o,n,tries+1),500);return}v3Msg('🚗 '+n+' isn’t on the road right now',2400);return}
   if(CAR.trip){if(CAR.o===o)return;if(CAR.own){v3Msg('Finish your own drive first (🏠 in the car)',2400);return}}if(V3.boat&&typeof tourReset==='function')tourReset();if(V3.inH)hsLeave(true);
   const used=new Set([0]);for(const q of MP.peers.values())if(q.cr===o&&q.id!==o&&q.cseat!=null)used.add(q.cseat);let seat=[1,2,3].find(s=>!used.has(s));if(seat==null){v3Msg('🚗 That car is full',2000);return}
@@ -4315,7 +4315,7 @@ function lbDraw(){const n=LB.on?lbMates().length:LB.list.filter(p=>p.id!==LB.id)
   el.querySelector('h4').textContent=LB.on?'In this lobby':'Online now';L.innerHTML=h;el.querySelector('#lbCp').style.display=LB.on?'':'none'}
 function lbDrawPick(el){el.querySelector('h3').textContent='🏘️ Old Town lobbies';el.querySelector('h4').textContent='Open lobbies';
   const M=el.querySelector('.lbMe'),L=el.querySelector('.lbL');el.querySelector('#lbCp').style.display='none';
-  if(!M.querySelector('#lbIn')){M.innerHTML='<p class="lbS">Join a lobby to explore the town with friends, or start your own.</p><div class="lbF"><input id="lbIn" maxlength="24" autocomplete="nickname" placeholder="Your name" enterkeyhint="done"><button type="button" class="pill" id="lbLk" title="Customize your character">🧥 Character</button></div>';const i=M.querySelector('#lbIn');i.value=who||'';lbKeys(i,()=>i.blur());M.querySelector('#lbLk').onclick=()=>{const v=lbName();if(v&&v!==who){who=v;showWho();saveNow()}lkOpen()}}
+  if(!M.querySelector('#lbIn')){M.innerHTML='<p class="lbS">Join a lobby to explore the town with friends, or start your own.</p><div class="lbF"><input id="lbIn" maxlength="24" autocomplete="nickname" placeholder="Your name" enterkeyhint="done"><button type="button" class="pill" id="lbLk" title="Customize your character">🧥 Character</button></div>';const i=M.querySelector('#lbIn');i.value=who||'';lbKeys(i,()=>i.blur());M.querySelector('#lbLk').onclick=()=>{const v=pfClean(lbName());if(v&&v!==who){who=v;showWho();saveNow()}lkOpen()}}
   let h='';
   if(lbOffline())h=lbOffMsg();else if(!LB.ok)h='<p class="lbE">Looking for lobbies…</p>';
   else{for(const g of lbLobbies()){const mine=LB.on&&(LB.lobby||LB_SQ)===g.code,inv=g.code===LB.inv&&!mine;const names=g.ppl.slice(0,3).map(p=>lbEsc(p.name)).join(', ')+(g.ppl.length>3?' +'+(g.ppl.length-3):'');
@@ -4329,13 +4329,13 @@ function lbDrawPick(el){el.querySelector('h3').textContent='🏘️ Old Town lob
   L.querySelector('#lbSolo').onclick=()=>{if(LB.on)lbLeave();LB.solo=true;LB.inv=null;lbSave();lbToggle(false)}}
 function lbName(){const i=document.getElementById('lbIn');return String(i&&i.value||who||'').replace(/\s+/g,' ').trim().slice(0,24)}
 function lbKeys(i,enter){for(const ev of['keydown','keyup','keypress'])i.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&e.key==='Enter'){e.preventDefault();enter()}if(ev==='keydown'&&e.key==='Escape'){e.preventDefault();lbToggle(false)}})}
-async function lbEnter(code,name){const v=lbName();if(!v){const i=document.getElementById('lbIn');if(i){i.focus();i.placeholder='Type your name first'}return}if(LB.busy)return;LB.busy=true;
-  if(v!==who){who=v;showWho();saveNow()}const was=[LB.on,LB.lobby,LB.lname,LB.solo];LB.lobby=code;LB.lname=name;LB.on=true;LB.solo=false;lbSave();const ok=await lbBeat();LB.busy=false;
+async function lbEnter(code,name){const v=pfClean(lbName());if(!v){const i=document.getElementById('lbIn');if(i){i.focus();i.placeholder='Type your name first'}return}if(LB.busy)return;LB.busy=true;
+  if(v!==who){who=v;showWho();saveNow()}const was=[LB.on,LB.lobby,LB.lname,LB.solo];LB.lobby=code;LB.lname=pfClean(name);LB.on=true;LB.solo=false;lbSave();const ok=await lbBeat();LB.busy=false;
   if(!ok){[LB.on,LB.lobby,LB.lname,LB.solo]=was;lbSave();lbNote('Couldn’t join that lobby, try again in a moment');lbDraw();return}
   if(code===LB.inv)LB.inv=null;lbNote('🎄 You joined '+name);LB.seen=new Set();LB.ok=false;await lbFetch();LB.mode='room';lbToggle(false)}
 function lbForm(){const M=document.querySelector('#lob .lbMe');M.innerHTML='<p class="lbS">Only your name and where you are in the game are shared.</p><div class="lbF"><input id="lbIn" maxlength="24" autocomplete="nickname" placeholder="Your name" enterkeyhint="go"><button type="button" class="pill gold" id="lbGo">Save</button></div>';
   const i=M.querySelector('#lbIn');i.value=who||'';const go=()=>lbRename(i.value);M.querySelector('#lbGo').onclick=go;lbKeys(i,go);if(!COARSE)setTimeout(()=>i.focus(),60)}
-async function lbRename(v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,24);if(!v)return;if(v!==who){who=v;showWho();saveNow()}LB.edit=false;await lbBeat();await lbFetch()}
+async function lbRename(v){v=pfClean(String(v||'').replace(/\s+/g,' ').trim().slice(0,24));if(!v)return;if(v!==who){who=v;showWho();saveNow()}LB.edit=false;await lbBeat();await lbFetch()}
 function lbLeave(){if(typeof MP!=='undefined'&&MP.ok)mpSend('bye',{id:LB.id});LB.on=false;LB.solo=true;LB.inv=null;LB.edit=false;lbSave();if(LB.id)fetch(LB.url+'?id=eq.'+encodeURIComponent(LB.id),{method:'PATCH',headers:lbH(1),body:JSON.stringify({last_seen:'2000-01-01T00:00:00Z'})}).catch(()=>{}).then(lbFetch);lbNote('You left the lobby');lbDraw()}
 function lbEl(){let el=document.getElementById('lob');if(el)return el;el=document.createElement('div');el.id='lob';el.setAttribute('role','dialog');el.setAttribute('aria-label','Lobby');
   el.innerHTML='<div class="lbC"><div class="lbH"><h3>👥 Lobby</h3><button type="button" class="pill" id="lbX">Close</button></div><div class="lbMe"></div><h4>Online now</h4><div class="lbL"></div><button type="button" class="lbCp" id="lbCp">🔗 Copy invite link</button></div>';
@@ -4468,7 +4468,7 @@ function mpOn(ev,p){if(!p||!p.id||p.id===LB.id)return;
   if(ev==='bye'){mpDrop(p.id);return}
   if(ev==='hinv'){hsInvited(p);return}if(ev==='cinv'){carInvited(p);return}
   if(ev==='pos'){let q=MP.peers.get(p.id);const nw=!q;if(!q){q={id:p.id,x:p.x,z:p.z,y:p.y,rx:p.x,rz:p.z,ry:p.y||0};MP.peers.set(p.id,q)}
-    if(p.lk&&typeof p.lk==='object'){const L=lkClean(p.lk);if(['lingerie','berry','bath'].includes(L.fit)&&typeof p.hs!=='string')L.fit='in'/* v152c: lingerie only indoors, even if a peer's client says otherwise */;const js=JSON.stringify(L);if(js!==q.lks){q.lks=js;q.lk=L;if(q.av){if(q.av.g.parent)q.av.g.parent.remove(q.av.g);q.av=null}}}q.n=String(p.n||'Player').slice(0,24);q.c=/^#[0-9a-f]{6}$/i.test(p.c||'')?p.c:'#999999';q.pl=p.pl;q.last=performance.now();
+    if(p.lk&&typeof p.lk==='object'){const L=lkClean(p.lk);if(['lingerie','berry'].includes(L.fit)&&(typeof p.hs!=='string'||isKid()))L.fit='in'/* indoors only, and never on a child's screen */;if(L.fit==='bath'&&typeof p.hs!=='string')L.fit='in';const js=JSON.stringify(L);if(js!==q.lks){q.lks=js;q.lk=L;if(q.av){if(q.av.g.parent)q.av.g.parent.remove(q.av.g);q.av=null}}}q.n=String(p.n||'Player').slice(0,24);q.ch=p.ch===1?1:0;q.c=/^#[0-9a-f]{6}$/i.test(p.c||'')?p.c:'#999999';q.pl=p.pl;q.last=performance.now();
     if(typeof p.x==='number'&&typeof p.z==='number'){if(q.rx==null||q.lpl!==p.pl||Math.hypot(p.x-q.rx,p.z-q.rz)>25){q.rx=p.x;q.rz=p.z;q.ry=p.y||0;q.rh=+p.h||0}q.x=p.x;q.z=p.z;q.y=p.y||0;q.h=+p.h||0;q.vx=+p.vx||0;q.vz=+p.vz||0;q.at=performance.now()}q.hid=!!p.hid;q.lpl=p.pl;q.ps=p.ps==='sit'||p.ps==='lie'?p.ps:null;q.sf=p.sf===1?1:0;q.lp=[1,2,3].includes(p.lp)?p.lp:0;q.hs=typeof p.hs==='string'?p.hs:null;{const pd=q.dc;q.dg=p.dg===1;q.dl=+p.dl||0;q.di=Number.isInteger(p.di)?p.di:-1;q.dc=typeof p.dc==='string'&&p.dc!==p.id?p.dc:null;q.dn=p.dn|0;if(pd===LB.id&&q.dc!==LB.id&&DG.on)v3Msg('🚶 '+q.n+' stepped off',2000);else if(pd!==LB.id&&q.dc===LB.id&&DG.on){if(DG.res)delete DG.res[q.id];v3Msg('🛥️ '+q.n+' is aboard',2000)}}carOnPos(q,p);
     if(typeof p.hd==='string'&&(p.pl==='town'||p.pl==='boat')){if(p.hd===LB.id&&!(MP.my&&MP.my.w===p.id))mpSend('pend',{id:LB.id});else if(!q.pz||q.pz.k!=='follow'){const t0=performance.now();q.pz={k:'follow',lead:p.hd,w:p.hd,t0};const L=MP.peers.get(p.hd);if(L&&!L.pz)L.pz={k:'lead',w:p.id,t0}}}else if(q.pz&&q.pz.k==='follow'){const L=MP.peers.get(q.pz.lead);if(L&&L.pz&&L.pz.w===p.id)L.pz=null;q.pz=null}
     if(nw)mpSys(q.n+' is here'+(q.pl==='town'?' in the old town':q.pl==='boat'?' on the boat tour':q.pl==='car'?' out on Lakeshore Drive':''));return}
@@ -4495,16 +4495,16 @@ function mpEl(){let el=document.getElementById('mpChat');if(el)return el;el=docu
   el.querySelector('.mpSend').onclick=()=>{mpPost(i.value);i.value='';i.focus()};el.querySelector('.mpBtn').onclick=e=>{e.stopPropagation();mpChat(!MP.open)};el.querySelector('.mpEB').onclick=e=>{e.stopPropagation();mpEmoBar()};
   for(const ev of['pointerdown','pointerup','click','wheel','touchstart'])el.addEventListener(ev,e=>e.stopPropagation(),{passive:ev!=='click'});
   i.addEventListener('blur',()=>{setTimeout(()=>{if(MP.open&&document.activeElement!==i&&!el.matches(':hover'))mpChat(false)},150)});return el}
-function mpChat(on){const el=mpEl();if(on&&!LB.on){lbShow('pick');return}MP.open=on;el.classList.toggle('open',on);const i=el.querySelector('input');if(on){V3.keys={};MP.ct=performance.now();setTimeout(()=>i.focus(),0)}else i.blur();mpChatDraw()}
+function mpChat(on){const el=mpEl();if(on&&!LB.on){lbShow('pick');return}MP.open=on;el.classList.toggle('open',on);const i=el.querySelector('input');if(on){V3.keys={};MP.ct=performance.now();setTimeout(()=>i?.focus(),0)}else i?.blur()/* a child's box has phrase buttons, no input */;mpChatDraw()}
 function mpAdd(m){m.at=performance.now();MP.chat.push(m);if(MP.chat.length>60)MP.chat.splice(0,MP.chat.length-60);mpChatDraw()}
 function mpSys(t){mpAdd({sys:1,t})}
 function mpChatDraw(){const el=mpEl(),L=el.querySelector('.mpLog');const rows=MP.chat.slice(MP.open?-30:-6);L.textContent='';for(const m of rows){const d=document.createElement('div');d.className=m.sys?'mpS':'mpM';d.dataset.at=m.at;if(m.sys)d.textContent=m.t;else{const b=document.createElement('b');b.textContent=m.n;b.style.color=m.c;d.appendChild(b);d.appendChild(document.createTextNode(' '+m.t))}L.appendChild(d)}L.scrollTop=L.scrollHeight;mpFade()}
 function mpFade(){const el=document.getElementById('mpChat');if(!el)return;const now=performance.now();for(const d of el.querySelectorAll('.mpLog>div')){const age=now-d.dataset.at;d.style.opacity=MP.open?1:age<12e3?1:Math.max(0,1-(age-12e3)/3e3)}}
-async function mpPost(v){v=String(v||'').replace(/\s+/g,' ').trim().slice(0,280);if(!v||!LB.on)return;{const m=v.toLowerCase().match(/^\/(wave|cheer|clap|dance)$/);if(m){mpEmote(m[1]);return}}const t=performance.now();if(t-MP.lastMsg<600)return;MP.lastMsg=t;
+async function mpPost(v){v=pfClean(String(v||'').replace(/\s+/g,' ').trim().slice(0,280));if(!v||!LB.on)return;{const m=v.toLowerCase().match(/^\/(wave|cheer|clap|dance)$/);if(m){mpEmote(m[1]);return}}const t=performance.now();if(t-MP.lastMsg<600)return;MP.lastMsg=t;
   mpAdd({n:who,c:LB.color,t:v,me:1});mpSend('chat',{id:LB.id,n:who,c:LB.color,t:v});
   try{await fetch(LB.url.replace('/players','/chat'),{method:'POST',headers:lbH(1),body:JSON.stringify({lobby:LB.lobby||LB_SQ,player:LB.id,name:who,color:LB.color,body:v})})}catch(_){}}
 async function mpHistory(){const lob=LB.lobby||LB_SQ,top=MP.topic;try{const since=new Date(Date.now()+(LB.off||0)-3*3600e3).toISOString();const r=await fetch(LB.url.replace('/players','/chat')+'?select=name,color,body,created_at&lobby=eq.'+encodeURIComponent(lob)+'&created_at=gt.'+encodeURIComponent(since)+'&order=created_at.desc&limit=20',{headers:lbH()});if(!r.ok||MP.topic!==top)return;const a=(await r.json()).reverse();
-  const old=a.map(m=>({n:m.name,c:m.color||'#999999',t:m.body,at:performance.now()-60e3}));MP.chat=old.concat(MP.chat.filter(m=>!m.sys||1));mpChatDraw()}catch(_){}}
+  const old=a.map(m=>({n:pfClean(String(m.name||'')),c:m.color||'#999999',t:pfClean(String(m.body||'')),at:performance.now()-60e3}));MP.chat=old.concat(MP.chat.filter(m=>!m.sys||1));mpChatDraw()}catch(_){}}
 function mpUi(){const el=mpEl();const show=LB.on&&LB.ok!==false&&!(VM&&VM.on);el.style.display=show?'':'none';if(!show&&MP.open)mpChat(false);
   const tray=document.getElementById('tray');el.style.bottom=(V3.on?14:((tray&&getComputedStyle(tray).display!=='none'?Math.max(0,innerHeight-tray.getBoundingClientRect().top):0)+12))+'px';el.classList.toggle('town',!!V3.on);mpFade()}
 addEventListener('keydown',e=>{if(e.key!=='c'&&e.key!=='C')return;if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable))return;if(LB.open||(VM&&VM.on))return;if(!LB.on){if(V3.on){e.preventDefault();lbShow('pick')}return}e.preventDefault();e.stopImmediatePropagation();mpChat(true)},true);
@@ -4530,7 +4530,7 @@ function mpEmoAnim(q,dt,T,mv){const a=q.av,A=a.arms,El=a.elbows,f=Math.min(1,dt*
   else if(e.k==='cheer'){const b=Math.sin(u*9)*.18;L(A[0].rotation,'z',-2.75+b);L(A[1].rotation,'z',2.75-b);L(A[0].rotation,'x',0);L(A[1].rotation,'x',0);L(El[0].rotation,'x',-.1);L(El[1].rotation,'x',-.1)}
   else if(e.k==='clap'){const c=(Math.sin(u*15)+1)/2;L(A[0].rotation,'x',-1.15);L(A[1].rotation,'x',-1.15);A[0].rotation.z=.18+c*.32;A[1].rotation.z=-.18-c*.32;L(El[0].rotation,'x',-.75);L(El[1].rotation,'x',-.75)}
   else if(e.k==='dance'){const w=Math.sin(u*7);L(A[0].rotation,'z',-1.3-w*.5);L(A[1].rotation,'z',1.3-w*.5);L(El[0].rotation,'x',-.9);L(El[1].rotation,'x',-.9);a.g.position.y+=Math.abs(Math.sin(u*7))*.07;a.g.rotation.y+=Math.sin(u*3.5)*.45}}
-function mpEmoBar(on){let el=document.getElementById('mpEmo');if(!el){el=document.createElement('div');el.id='mpEmo';el.innerHTML=MP_EK.map((k,i)=>'<button type="button" data-k="'+k+'"><span>'+MP_EMO[k].e+'</span>'+k[0].toUpperCase()+k.slice(1)+'<i>'+(i+1)+'</i></button>').join('')+'<b class="mpSep"></b>'+['hug','kiss','hand'].map((k,i)=>'<button type="button" class="pk" data-p="'+k+'" title="Ask the nearest player"><span>'+MP_PK[k].e+'</span>'+MP_PK[k].l+'<i>'+(i+5)+'</i></button>').join('');const mc=document.getElementById('mpChat');mc.insertBefore(el,mc.querySelector('.mpBar'));
+function mpEmoBar(on){let el=document.getElementById('mpEmo');if(!el){el=document.createElement('div');el.id='mpEmo';el.innerHTML=MP_EK.map((k,i)=>'<button type="button" data-k="'+k+'"><span>'+MP_EMO[k].e+'</span>'+k[0].toUpperCase()+k.slice(1)+'<i>'+(i+1)+'</i></button>').join('')+(isKid()?'':'<b class="mpSep"></b>'+['hug','kiss','hand'].map((k,i)=>'<button type="button" class="pk" data-p="'+k+'" title="Ask the nearest player"><span>'+MP_PK[k].e+'</span>'+MP_PK[k].l+'<i>'+(i+5)+'</i></button>').join(''));const mc=document.getElementById('mpChat');mc.insertBefore(el,mc.querySelector('.mpBar'));
     el.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.p)mpAsk(b.dataset.p);else mpEmote(b.dataset.k)})}
   if(on==null)on=!el.classList.contains('show');el.classList.toggle('show',on);MP.eo=on}
 /* ---------- paired interactions: hug, kiss, hold hands (always asked first) ---------- */
@@ -4541,8 +4541,10 @@ function mpSame(q){if(!q||q.wx==null)return false;if(V3.boat)return q.pl==='boat
 function mpUnsit(){if(V3.pose)hsStand();if(V3.boat&&V3.seat&&TOUR.B){const t=V3.seat,sp=t.stand||[t.x,t.sd*2.0,0];V3.seat=null;V3.bl.x=sp[0];V3.bl.z=sp[1];V3.lv=sp[2];const w=tourW(sp[0],sp[1]);V3.pos.x=w[0];V3.pos.z=w[1];V3.floor=sp[2]?TOUR.B.UY:1.3}}
 function mpNear(){const P=V3.pos;if(!V3.on||!P||V3.mode!=='walk')return null;let best=null,bd=1e9;for(const q of MP.peers.values()){if(!mpSame(q)||!(q.av&&(q.av.g.visible||q.rg?.visible)))continue;const d=Math.hypot(q.wx-P.x,q.wz-P.z);if(d>3.5)continue;const a=Math.abs(((yawTo(P.x,P.z,q.wx,q.wz)-V3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI),sc=d+a*.8;if(sc<bd){bd=sc;best=q}}return best}
 function mpAsk(k){if(!MP_PK[k])return;if(!LB.on){lbShow('pick');return}mpEmoBar(false);
+  if(isKid()){v3Msg('Not in this town',2200);return}
   if(MP.my){if(MP.my.k==='lead'||MP.my.k==='follow'){mpLetGo(true);return}return}
-  const q=mpNear();if(!q){v3Msg('Walk up to someone in your lobby first (within 3 m)',2600);return}mpUnsit();
+  const q=mpNear();if(!q){v3Msg('Walk up to someone in your lobby first (within 3 m)',2600);return}
+  if(q.ch){v3Msg('Not in this town',2200);return}mpUnsit();
   if(MP.out&&performance.now()<MP.out.until){v3Msg('Still waiting for '+MP.out.n+' to answer…',1800);return}
   MP.out={to:q.id,n:q.n,k,until:performance.now()+15e3};mpSend('ask',{id:LB.id,n:who,to:q.id,k});v3Msg(MP_PK[k].e+' Asking '+q.n+(k==='hand'?' to hold hands…':' for '+MP_PK[k].ask+'…'),2600);
   clearTimeout(MP.outT);MP.outT=setTimeout(()=>{if(MP.out&&MP.out.to===q.id){MP.out=null;v3Msg(q.n+' didn’t answer this time',2200)}},15e3)}
@@ -4954,7 +4956,7 @@ function plGateMore(id){const p=PL.plots.get(id),st=p?p.state:'unclaimed';return
 function plGateGo(id){const p=PL.plots.get(id),st=p?p.state:'unclaimed';if(st==='owned'&&!plRole(id))plRing(id);else plPanel(id)}
 /* ---- doorbell, invites and keys over the lobby's realtime channel ---- */
 function plHi(){if(EC.acct&&typeof MP!=='undefined'&&MP.ok)mpSend('eca',{id:LB.id,a:EC.acct,n:(who||'Player').slice(0,24)})}
-function plRing(id){const d=PL_D[id];vChime([79,74]);if(!LB.on||typeof MP==='undefined'||!MP.ok){v3Msg('🔔 Ding-dong… join a lobby so the people who live here can hear you',3600);return}
+function plRing(id){if(pfGrown())return;const d=PL_D[id];vChime([79,74]);if(!LB.on||typeof MP==='undefined'||!MP.ok){v3Msg('🔔 Ding-dong… join a lobby so the people who live here can hear you',3600);return}
   if(PL.ring&&PL.ring.id===id&&Date.now()-PL.ring.t<8000){v3Msg('🔔 You rang already · give them a moment',2200);return}
   PL.ring={id,t:Date.now()};mpSend('ring',{id:LB.id,n:(who||'Player').slice(0,24),a:EC.acct,p:id});v3Msg('🔔 Ding-dong · you rang the bell at '+d.name,3000);
   clearTimeout(PL.ringT);PL.ringT=setTimeout(()=>{if(PL.ring&&PL.ring.id===id){PL.ring=null;v3Msg('🚪 No one came to the door at '+d.name+' · try again later',3600)}},30000)}
@@ -5015,7 +5017,7 @@ function plPanel(id,focus){let P=document.getElementById('plP');if(!P){P=documen
   const look=(s,c)=>plDo('plot_set',{p_plot:id,p_state:st==='for_sale'?'for_sale':st==='for_rent'?'for_rent':'owned',p_price:st==='for_sale'?p.price:null,p_rent:st==='for_rent'?p.rent:null,p_house:{s,c}});
   P.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=b.dataset.s;look(s,PL_STY[s].c[0])});P.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>look(sty,b.dataset.c));
   P.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const t=b.dataset.rm,x=acc.find(y=>y.account===t);plDo('access_set',{p_plot:id,p_target:t,p_role:'none'},()=>{const pid=[...PL.peers].find(([k,v])=>v.a===t);if(pid)mpSend('pkey',{id:LB.id,to:pid[0],n:who,p:id,r:'none'});v3Msg('🔑 '+((x&&x.name)||'They')+' no longer has a key',2600)})});
-  P.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{const q=b.dataset.inv,a=PL.peers.get(q);if(!a)return;b.disabled=true;plDo('access_set',{p_plot:id,p_target:a.a,p_role:'guest',p_minutes:120},()=>{mpSend('pinv',{id:LB.id,to:q,n:who,p:id});v3Msg('✉️ Invitation sent to '+a.n+' · they can come in for two hours',3000)})});
+  P.querySelectorAll('[data-inv]').forEach(b=>b.onclick=()=>{if(pfGrown())return;const q=b.dataset.inv,a=PL.peers.get(q);if(!a)return;b.disabled=true;plDo('access_set',{p_plot:id,p_target:a.a,p_role:'guest',p_minutes:120},()=>{mpSend('pinv',{id:LB.id,to:q,n:who,p:id});v3Msg('✉️ Invitation sent to '+a.n+' · they can come in for two hours',3000)})});
   P.querySelectorAll('[data-key]').forEach(s=>s.onchange=()=>{const q=s.dataset.key,a=PL.peers.get(q),role=s.value;if(!a||!role)return;plDo('access_set',{p_plot:id,p_target:a.a,p_role:role,p_minutes:role==='guest'?1440:null},()=>{mpSend('pkey',{id:LB.id,to:q,n:who,p:id,r:role});v3Msg('🔑 '+a.n+' is now '+({guest:'a guest',roommate:'a roommate',owner:'a co-owner'}[role])+' at '+d.name,3000)})});
   if(focus==='inv'){const f=Q('#plInv');if(f)f.scrollIntoView({block:'start'})}}
 {const _ecPPl=ecPanel;ecPanel=function(on){const r=_ecPPl.apply(this,arguments);const p=document.getElementById('ecP');if(on&&p&&EC.st&&(EC.st.plots||[]).length){const row=[...p.querySelectorAll('.ecRow')].find(e=>e.textContent.startsWith('🔑'));
@@ -5696,7 +5698,7 @@ function srActs(){for(const a of SR.acts){const i=ACTS.indexOf(a);if(i>=0)ACTS.s
   if(SR.mine!=null){const i=ACTS.findIndex(a=>a.id==='home');if(i>=0){SR.oldHome=ACTS[i];ACTS.splice(i,1)}const d=srLot(SR.mine);S3.homeOut=new THREE.Vector3(srDoorX(d),0,d.fz)}}
 function srOn(pid){return !!(pid&&typeof MP!=='undefined'&&MP.ok&&MP.peers&&MP.peers.has(pid))}
 function srEnter(){HS.plot=null;HS.owner=null;HS.ownerN=null;hsEnter()}
-function srRing(r){if(!srOn(r.player)){v3Msg('🏠 '+poss(r.name||'Their')+' home · nobody’s in right now',2600);return}SR.rang=r.player;mpSend('srring',{id:LB.id,n:who,to:r.player});v3Msg('🔔 Ding-dong · waiting for '+(r.name||'them')+' to open the door',3200);if(AC&&AC.state==='running')vChime([79,76])}
+function srRing(r){if(pfGrown())return;if(!srOn(r.player)){v3Msg('🏠 '+poss(r.name||'Their')+' home · nobody’s in right now',2600);return}SR.rang=r.player;mpSend('srring',{id:LB.id,n:who,to:r.player});v3Msg('🔔 Ding-dong · waiting for '+(r.name||'them')+' to open the door',3200);if(AC&&AC.state==='running')vChime([79,76])}
 /* someone at your door: let them in (they come into your house) */
 function srRung(p){const n=String(p.n||'A friend').slice(0,24);let el=document.getElementById('hsInv');if(!el){hsInvited({id:p.id,n,o:LB.id,on:who});el=document.getElementById('hsInv')}
   el.innerHTML='';const t=document.createElement('span');t.textContent='🔔 '+n+' is at your front door';el.appendChild(t);
@@ -6006,10 +6008,10 @@ function pkRemote(p){const id=String(p.id),old=PK.rem.get(id);if(!p.on){if(old){
   const o={x:+p.x,z:+p.z,yaw:+p.yaw||0,ro:p.ro?1:0};if(![o.x,o.z,o.yaw].every(isFinite))return;
   if(old&&old.o.x===o.x&&old.o.z===o.z&&old.o.ro===o.ro){old.t=Date.now();return}if(old)pkDrop(old);const r={o,g:pkBuild(o),t:Date.now(),n:String(p.n||'').slice(0,24)};r.acts=pkActs(r,false);PK.rem.set(id,r)}
 /* invitations */
-function pkInviteMenu(){if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then you can invite someone to your picnic',2800);return}
+function pkInviteMenu(){if(pfGrown())return;if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then you can invite someone to your picnic',2800);return}
   const ppl=[...MP.peers.values()].filter(q=>q&&q.id).map(q=>({id:q.id,n:String(q.n||(PL.peers&&PL.peers.get(q.id)||{}).n||'Player').slice(0,24)}));
   pkPop((PK.mine.o.ro?'❤️ Who would you like to share your picnic with?':'🧺 Who would you like to invite?'),[...ppl.map(q=>[q.n,()=>pkInvite(q)]),['👥 Everyone in the lobby',()=>pkInvite(null)]])}
-function pkInvite(q){const r=PK.mine;if(!r)return;pkSend();mpSend('pkinv',Object.assign({id:LB.id,n:who||'',to:q?q.id:null},r.o));v3Msg('✉️ '+(q?q.n+' is':'Everyone in your lobby is')+' invited to your picnic',2600);if(AC&&AC.state==='running'&&typeof vChime==='function')vChime([79,84])}
+function pkInvite(q){if(pfGrown())return;const r=PK.mine;if(!r)return;pkSend();mpSend('pkinv',Object.assign({id:LB.id,n:who||'',to:q?q.id:null},r.o));v3Msg('✉️ '+(q?q.n+' is':'Everyone in your lobby is')+' invited to your picnic',2600);if(AC&&AC.state==='running'&&typeof vChime==='function')vChime([79,84])}
 function pkInvited(p){if(p.to&&p.to!==LB.id)return;const n=String(p.n||'A friend').slice(0,24),ro=!!p.ro,x=+p.x,z=+p.z,yaw=+p.yaw||0;if(!isFinite(x)||!isFinite(z))return;pkRemote(Object.assign({on:1},p));
   pkPop((ro?'❤️ '+n+' invites you to a picnic for two':'🧺 '+n+' invites you to a picnic'),[['Join',()=>{if(V3.inH)hsLeave(true);if(V3.pose)hsStand();const c=Math.cos(yaw),s=Math.sin(yaw);V3.pos.set(x+1.8*s,0,z+1.8*c);V3.yaw=Math.atan2(s,c);V3.tgt=null;V3.path=null;V3.near=undefined;if(typeof PL!=='undefined')PL.lp={x:V3.pos.x,z:V3.pos.z};if(MP.ok)mpSend('pkyes',{id:LB.id,n:who||'',to:p.id});v3Msg('🧺 You join '+n+' at the picnic',2400)}],['Not now',()=>{}]],12000)}
 function pkPop(title,btns,ms){let el=document.getElementById('pkPop');if(!el){el=document.createElement('div');el.id='pkPop';el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:41;background:rgba(30,22,18,.95);color:#f3ead8;padding:12px 16px;border-radius:16px;font:600 14px -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw';document.body.appendChild(el)}
@@ -8038,7 +8040,7 @@ function fdPeerFrame(dt){if(typeof MP==='undefined'||!MP.peers||!S3)return;const
 {let last=performance.now();const loop=()=>{const t=performance.now(),dt=Math.min(.1,(t-last)/1000);last=t;try{fdPeerFrame(dt)}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 /* riding along */
 function fdFreeSeat(id){const used=new Set([0]);for(const [,q] of MP.peers)if(q.fr===id)used.add(q.fn);for(let k=1;k<4;k++)if(!used.has(k))return k;return -1}
-function fdJoin(id){const q=MP.peers.get(id);if(!q||!q.fd){v3Msg('🚗 That car has already gone',2200);return}if(FD.on||CAR.trip||V3.mode!=='walk'){v3Msg('Finish what you’re doing first, then hop in',2200);return}
+function fdJoin(id){if(pfGrown())return;const q=MP.peers.get(id);if(!q||!q.fd){v3Msg('🚗 That car has already gone',2200);return}if(FD.on||CAR.trip||V3.mode!=='walk'){v3Msg('Finish what you’re doing first, then hop in',2200);return}
   const k=fdFreeSeat(id);if(k<0){v3Msg('🚗 The car is full',2000);return}if(V3.pose)try{hsStand()}catch(e){}
   tourFade(()=>{FD.on=true;FD.ride=id;FD.seat=k;V3.mode='fdrive';V3.tgt=null;V3.path=null;V3.pitch=-.18;fdHud(true);mpSend('fdin',{id:LB.id,n:who,to:id,k});v3Msg('🚗 You ride along with '+(q.n||'your friend')+' · wave from the window!',3500)},'🚗 Hopping in…')}
 function fdHopOut(msg){if(!FD.ride)return;const P=FDP.get(FD.ride),a=meAv();FD.on=false;const id=FD.ride;FD.ride=null;if(a&&a.g.parent!==S3.scene)S3.scene.add(a.g);if(a){a.g.visible=true;if(a.head)a.head.visible=true}
@@ -8052,7 +8054,7 @@ function fdHopOut(msg){if(!FD.ride)return;const P=FDP.get(FD.ride),a=meAv();FD.o
 /* the HUD: drivers can invite everyone; passengers can hop out */
 {const _h=fdHud;fdHud=function(on){if(FD.ride&&on){let h=document.getElementById('fdHud');if(h)h.style.display='none';vAct.innerHTML='';V3.near=null;vBtn('🚶 Hop out','E',()=>fdHopOut('You hop out of the car'));return}
   _h.apply(this,arguments);if(on&&FD.on&&!FD.ride){const n=vAct.querySelectorAll('button').length;vBtn('✉️ Invite friends',String(n+1),()=>fdInvite(),true)}}}
-function fdInvite(){if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then friends can ride along',2600);return}FD.inv=performance.now()+180000;mpSend('fdinv',{id:LB.id,n:who});v3Msg('✉️ Everyone in your lobby can hop in now',2400)}
+function fdInvite(){if(pfGrown())return;if(typeof LB==='undefined'||!LB.on||!MP.ok){v3Msg('✉️ Join a lobby first, then friends can ride along',2600);return}FD.inv=performance.now()+180000;mpSend('fdinv',{id:LB.id,n:who});v3Msg('✉️ Everyone in your lobby can hop in now',2400)}
 function fdBanner(txt,yes,yesLab,no){let el=document.getElementById('fdInv');if(!el){el=document.createElement('div');el.id='fdInv';el.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;background:rgba(14,22,30,.95);color:#f3ead8;padding:12px 16px;border-radius:16px;font:600 14px -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:92vw';document.body.appendChild(el)}
   el.innerHTML='';const t=document.createElement('span');t.textContent=txt;el.appendChild(t);const b=(l,f,pri)=>{const x=document.createElement('button');x.textContent=l;x.style.cssText='border:0;border-radius:999px;padding:7px 14px;font:700 13px system-ui;cursor:pointer;'+(pri?'background:#e2b85a;color:#1a1408':'background:rgba(255,255,255,.14);color:#fff');x.onclick=()=>{el.style.display='none';f&&f()};el.appendChild(x)};
   b(yesLab,yes,1);b('No thanks',no,0);el.style.display='flex';clearTimeout(el._t);el._t=setTimeout(()=>{el.style.display='none'},25000)}
@@ -8067,7 +8069,7 @@ function fdBanner(txt,yes,yesLab,no){let el=document.getElementById('fdInv');if(
 /* walk up to a friend's car to ask for a ride (or hop straight in if they've invited everyone) */
 let FDSIG='';setInterval(()=>{try{if(typeof ACTS==='undefined'||typeof MP==='undefined'||!MP.peers)return;const near=[];if(V3.mode==='walk')for(const [id,P] of FDP){const q=MP.peers.get(id);if(q&&q.fd&&Math.abs(q.fd[3])<=3&&Math.hypot(P.m.g.position.x-V3.pos.x,P.m.g.position.z-V3.pos.z)<=5)near.push(id+(q.fdo?'o':''))}const sig=near.join(',');if(sig===FDSIG){for(const a of ACTS)if(a.id==='fdask'&&a._g)a.p.copy(a._g.position);return}FDSIG=sig;for(let i=ACTS.length-1;i>=0;i--)if(ACTS[i].id==='fdask')ACTS.splice(i,1);if(V3.mode!=='walk')return;
   for(const [id,P] of FDP){const q=MP.peers.get(id);if(!q||!q.fd)continue;const g=P.m.g;if(Math.hypot(g.position.x-V3.pos.x,g.position.z-V3.pos.z)>5||Math.abs(q.fd[3])>3)continue;
-    const nm=String(q.n||'your friend').slice(0,20);ACTS.push({id:'fdask',_g:g,p:g.position.clone(),r:5,lab:q.fdo?'🚗 Hop in with '+nm:'🚗 Ask '+nm+' for a ride',go:()=>{if(q.fdo)fdJoin(id);else{mpSend('fdask',{id:LB.id,n:who,to:id});v3Msg('🚗 You asked '+nm+' for a ride…',2200)}}})}if(V3.mode==='walk')V3.near=undefined}catch(e){console.error(e)}},700);
+    const nm=String(q.n||'your friend').slice(0,20);ACTS.push({id:'fdask',_g:g,p:g.position.clone(),r:5,lab:q.fdo?'🚗 Hop in with '+nm:'🚗 Ask '+nm+' for a ride',go:()=>{if(pfGrown())return;if(q.fdo)fdJoin(id);else{mpSend('fdask',{id:LB.id,n:who,to:id});v3Msg('🚗 You asked '+nm+' for a ride…',2200)}}})}if(V3.mode==='walk')V3.near=undefined}catch(e){console.error(e)}},700);
 
 /* ---------- v98: Birchwood Meadow at the end of the lane: a quiet park with three private picnic nooks,
    each a lawn room behind tall hedges and trees, with a bench, a lantern and wildflowers ---------- */
@@ -8360,7 +8362,7 @@ function roOpen(){if(RO.ws||Date.now()<RO.next)return;const ws=RO.ws=new WebSock
     else if(m.event==='presence_diff'){for(const k in m.payload.leaves||{})delete RO.st[k];Object.assign(RO.st,m.payload.joins||{});roList()}};
   ws.onclose=()=>{if(RO.ws!==ws)return;RO.ws=null;RO.ok=false;LB.ok=false;LB.err++;RO.next=Date.now()+5e3;lbDraw()};ws.onerror=()=>{}}
 /* presence keeps the last meta per player; names are shown through lbEsc */
-function roList(){const was=LB.seen;LB.list=Object.entries(RO.st).map(([id,v])=>{const p=(v.metas||[]).at(-1)||{};return{id,name:String(p.name||'Guest').slice(0,24),color:p.color,place:p.place,lobby:p.lobby||null,lobby_name:p.lobby_name?String(p.lobby_name).slice(0,32):null}});
+function roList(){const was=LB.seen;LB.list=Object.entries(RO.st).map(([id,v])=>{const p=(v.metas||[]).at(-1)||{};return{id,name:pfClean(String(p.name||'Guest').slice(0,24)),color:p.color,place:p.place,lobby:p.lobby||null,lobby_name:p.lobby_name?pfClean(String(p.lobby_name).slice(0,32)):null}});
   if(LB.on)for(const p of LB.list)if(p.id!==LB.id&&!was.has(p.id)&&lbLobOf(p)===(LB.lobby||LB_SQ))lbNote('👋 '+p.name+' joined your lobby');LB.seen=new Set(LB.list.map(p=>p.id));lbDraw()}
 lbBeat=async function(){if(!who)return false;LB.bt=Date.now();LB.pl=lbPlace();roOpen();if(!RO.ok)return false;
   roSend('presence',LB.on?{type:'presence',event:'track',payload:{name:who,color:LB.color,place:LB.pl,lobby:LB.lobby&&LB.lobby!==LB_SQ?LB.lobby:null,lobby_name:LB.lobby&&LB.lobby!==LB_SQ?(LB.lname||null):null}}:{type:'presence',event:'untrack'});return true};
@@ -8379,30 +8381,36 @@ setInterval(()=>{if(AU.ready&&EC.ok===false&&!EC.busy&&navigator.onLine&&!(AU.me
    no picnic nooks; chat only with ready-made phrases (the same list the server enforces, game_phrases);
    holding hands, dancing, ride-alongs and home invites only within the family ---------- */
 const KID_PH=['Hi!','Bye!','Yes','No','Thank you!','Follow me!','Wait for me!','Want to skate?','Want to dance?',"Let's go to the boat!",'Nice!','Merry Christmas!','Happy Thanksgiving!','Good game!','Where are you?','Over here!'];
-const isKid=()=>!!(AU.me&&AU.me.age==='child');
+/* Polyfork copy has no accounts, so it cannot tell a child from a grown-up. The safe rules apply to everyone. */
+const isKid=()=>true;
 const famId=()=>AU.me?(AU.me.age==='child'?AU.me.family:AU.me.user):null;
 /* children have no wallet */
 {const _o=ecOpen;ecOpen=function(){if(isKid())return;return _o.apply(this,arguments)}}
 setInterval(()=>{if(!isKid())return;const w=document.getElementById('vWal');if(w)w.style.display='none';if(document.getElementById('mpChat'))mpEl();
-  for(const a of ACTS){if(a._kid)continue;const m=a.id==='kiosk'||a.id==='cart'?'💼 Jobs are for grown-ups':/^wine/.test(a.id)?'🍷 Mulled wine is for grown-ups · try a hot cider or cocoa':a.id==='mdw'?'🧺 The picnic nooks are for grown-ups':/^pl(gate|door)$/.test(a.id)?'🏡 Ask a grown-up in your family to show you houses':null;
+  for(const a of ACTS){if(a._kid)continue;const m=a.id==='kiosk'||a.id==='cart'?'💼 Jobs are turned off here':/^wine/.test(a.id)?'🍷 Try a hot cider or cocoa':a.id==='mdw'?'🧺 The picnic nooks are closed':/^pl(gate|door)$/.test(a.id)?'🏡 Houses stay private':null;
     if(m){a._kid=1;const g=a.go;a.lab=m;a.go=a.id==='pldoor'?()=>plRole(a.plid)?g():v3Msg(m,2600):a.id==='plgate'?()=>v3Msg(plRole(a.plid)?'🏡 Family home · walk on in':m,2600):()=>v3Msg(m,2600)}}},1500);
 /* a child may enter wherever their family's adult owns or lives, as a guest */
-{const _r=plRole;plRole=function(id){if(!isKid())return _r.apply(this,arguments);const f=AU.me.facct,p=PL.plots.get(id),now=Date.now();if(!f||!p)return null;
+{const _r=plRole;plRole=function(id){if(!isKid())return _r.apply(this,arguments);const f=AU.me&&AU.me.facct,p=PL.plots.get(id),now=Date.now();if(!f||!p)return null;
   return p.owner===f||PL.acc.some(x=>x.plot===id&&x.account===f&&x.role!=='guest'&&(!x.expires_at||Date.parse(x.expires_at)>now))?'guest':null}}
 {const _t=v3Treat;v3Treat=function(k,a){if(isKid()&&k==='wine')k='cider';return _t.call(this,k,a)}}
 /* for a child, every bare-chested look gets a swim shirt */
 {const _d=hxDress;hxDress=function(L){const o=_d(L);if(isKid()&&L&&L.g!=='f'&&(L.fit==='swim'||L.fit==='bath'))return Object.assign({},o,{co:'#2f5d7c',sl:'short'});return o}}
 /* every message carries the sender's family, so the family can still play together */
-{const _s=mpSend;mpSend=function(ev,p){if(p&&typeof p==='object'&&AU.me){p.fu=famId();if(isKid())p.ch=1}return _s.call(this,ev,p)}}
+{const _s=mpSend;mpSend=function(ev,p){if(p&&typeof p==='object'&&(AU.me||isKid())){p.fu=famId();if(isKid())p.ch=1}return _s.call(this,ev,p)}}
 const KID_PRIV=new Set(['ask','dga','pinv','fdinv','fdask','fdyes','ring','hinv','cinv','pkinv','dginv','srring']);
+function pfGrown(){if(!isKid())return false;v3Msg('Not in this town',2200);return true}
 function kidBlocked(p){return!!(p&&(isKid()||p.ch)&&(!p.fu||p.fu!==famId()))}
-{const _m=mpOn;mpOn=function(ev,p){if(KID_PRIV.has(ev)&&kidBlocked(p))return;
+{const _ps=mpSend;mpSend=function(ev,p){if(isKid()&&(KID_PRIV.has(ev)||(ev==='falls'&&p&&p.op==='invite')))return false;return _ps.apply(this,arguments)}}
+{const _m=mpOn;mpOn=function(ev,p){if(KID_PRIV.has(ev)&&kidBlocked(p))return;if(p){if(typeof p.t==='string')p.t=pfClean(p.t);if(typeof p.n==='string')p.n=pfClean(p.n)}
   if(ev==='chat'&&isKid()&&!KID_PH.includes(String(p&&p.t||'').trim()))return;return _m.apply(this,arguments)}}
 /* a child's chat box: phrase buttons instead of typing */
 {const _e=mpEl;mpEl=function(){const el=_e.apply(this,arguments);if(isKid()&&!el.dataset.kid){el.dataset.kid=1;const box=el.querySelector('.mpIn');
   box.innerHTML='<div class="kidPh">'+KID_PH.map(t=>'<button type="button">'+lbEsc(t)+'</button>').join('')+'</div>';box.querySelectorAll('button').forEach(b=>b.onclick=()=>mpPost(b.textContent))}return el}}
 {const _p=mpPost;mpPost=function(v){if(isKid()&&!KID_PH.includes(String(v||'').trim())&&!/^\/(wave|cheer|clap|dance)$/i.test(String(v||'').trim()))return;return _p.apply(this,arguments)}}
 {const st=document.createElement('style');st.textContent='#mpChat .kidPh{display:flex;flex-wrap:wrap;gap:6px;max-width:340px}#mpChat .kidPh button{font:600 13px -apple-system,system-ui,sans-serif;border:1px solid rgba(240,215,150,.45);border-radius:999px;padding:7px 12px;background:rgba(16,12,8,.82);color:#fff;cursor:pointer}';document.head.appendChild(st)}
+/* everyone's chat, names and lobby names: rude words and contact details (emails, links, phone numbers) become *** */
+function pfClean(t){return String(t).replace(/\S+@\S+\.\S+|https?:\/\/\S+|www\.\S+|\+?\d[\d\s().-]{6,}\d/gi,'***').replace(/\b(f+u+c*k+\w*|fck\w*|sh[i1]t\w*|b[i1]tch\w*|cunt\w*|d[i1]ck\w*|c[o0]ck\w*|puss(y|ies)|ass(hole)?s?|bastard\w*|wh[o0]re\w*|slut\w*|n[i1]gg\w*|fag\w*|porn\w*|sex\w*|nude\w*|naked|r[a@]pe\w*|kill yourself|kys)\b/gi,m=>'*'.repeat(m.length))}
+console.assert(pfClean('hi fuck you shit')==='hi **** you ****'&&pfClean('mail me a@b.co or 555 123 4567')==='mail me *** or ***'&&pfClean('Class assignment, Sussex')==='Class assignment, Sussex','pfClean');
 
 /* ---------- v102: plants that read as plants: leafy shrubs (clusters of lumpy leaf balls), birches with real bark,
    and the Douglas firs no longer render as black cut-outs ---------- */
@@ -17608,7 +17616,7 @@ function dateReceive(p){if(!p||typeof p.id!=='string'||p.to!==dateId()||!dateHer
 }
 function dateAnswer(ok){const a=DATE.invite;DATE.invite=null;document.getElementById('dateInvite').close();V3.keys={};if(!a)return;if(!dateHere()||!dateNear(MP.peers.get(a.id))||performance.now()>a.until)ok=false;
  if(ok){const free=[0,1].find(i=>!dateOwner(i));if(free==null){ok=false;dateSay('Both seats are occupied')}else dateSit(free)}dateSend('reply',a.id,{ok})}
-function dateInvite(){const id=document.getElementById('datePartner').value,q=MP.peers.get(id);if(!dateNear(q))return dateSay('Choose someone nearby in your lobby');if([0,1].every(i=>dateOwner(i)))return dateSay('Both seats are occupied');dateSend('invite',id);dateSay('Invitation sent to '+q.n)}
+function dateInvite(){if(pfGrown())return;const id=document.getElementById('datePartner').value,q=MP.peers.get(id);if(!dateNear(q))return dateSay('Choose someone nearby in your lobby');if([0,1].every(i=>dateOwner(i)))return dateSay('Both seats are occupied');dateSend('invite',id);dateSay('Invitation sent to '+q.n)}
 function datePose(k){if(!dateHere()||DATE.photo)return;const q=mpNear();if(!q)return dateSay('Walk up to your companion to choose a pose together');if(V3.pose)hsStand();mpAsk(k)}
 function dateCancelPhoto(){DATE.photo=0;clearTimeout(DATE.photoTimer);DATE.photoTimer=null;document.getElementById('dateCountdown').hidden=true;dateUI()}
 async function datePhoto(){if(!dateHere()||DATE.photo||photoBusy158)return;V3.keys={};V3.joy=null;V3.tgt=null;const token=++DATE.generation;DATE.photo=token;DATE.photoPos=V3.pos.clone();let count=3;const el=document.getElementById('dateCountdown');el.hidden=false;
@@ -17623,24 +17631,24 @@ function dateSound(){if(!AC||AC.state!=='running')return;const near=V3.on&&!V3.i
  if(DATE.audio)DATE.audio.g.gain.setTargetAtTime(document.hidden?0:near*near*.13,AC.currentTime,.5)}
 function dateUI(){const el=document.getElementById('dateStop');if(!el)return;const here=dateHere()&&!VM.on;el.hidden=!here;document.body.classList.toggle('atDateStop',here);if(!here){el.open=false;if(DATE.photo)dateCancelPhoto();if(DATE.invite)dateAnswer(false);DATE.pending=null;return}
  for(const i of [0,1]){const b=el.querySelector('[data-seat="'+i+'"]'),owner=dateOwner(i);b.disabled=!!owner||!!DATE.pending||!!MP.my;b.textContent=(i?'Right':'Left')+' seat'+(owner===dateId()?' · yours':owner?' · occupied':' · sit')}
- const select=document.getElementById('datePartner'),peers=[...MP.peers.values()].filter(dateNear),signature=JSON.stringify(peers.map(q=>[q.id,q.n]));if(select.dataset.peers!==signature){const old=select.value;select.textContent='';for(const q of peers){const o=document.createElement('option');o.value=q.id;o.textContent=q.n;select.append(o)}if(!peers.length){const o=document.createElement('option');o.textContent='No companion nearby';o.value='';select.append(o)}if(peers.some(q=>q.id===old))select.value=old;select.dataset.peers=signature}
- el.querySelector('[data-date="invite"]').disabled=!peers.length||!!DATE.pending;el.querySelector('[data-date="photo"]').disabled=!!DATE.photo;el.querySelector('[data-date="stand"]').hidden=V3.pose?.date==null;el.querySelector('[data-date="chat"]').disabled=!LB.on;
+ const select=document.getElementById('datePartner'),peers=[...MP.peers.values()].filter(dateNear),signature=JSON.stringify(peers.map(q=>[q.id,q.n]));if(select&&select.dataset.peers!==signature){const old=select.value;select.textContent='';for(const q of peers){const o=document.createElement('option');o.value=q.id;o.textContent=q.n;select.append(o)}if(!peers.length){const o=document.createElement('option');o.textContent='No companion nearby';o.value='';select.append(o)}if(peers.some(q=>q.id===old))select.value=old;select.dataset.peers=signature}
+ const inv=el.querySelector('[data-date="invite"]');if(inv)inv.disabled=!peers.length||!!DATE.pending;el.querySelector('[data-date="photo"]').disabled=!!DATE.photo;el.querySelector('[data-date="stand"]').hidden=V3.pose?.date==null;el.querySelector('[data-date="chat"]').disabled=!LB.on;
 }
 function dateBuild(){if(DATE.built||!XR.built)return;DATE.built=true;
  // Replace only the falls bench; the rest of the woodland seats keep their behavior.
- const old=XR.seats.find(g=>Math.hypot(g.position.x-1329,g.position.z-207)<.1);if(old){old.position.set(DATE.x,0,DATE.z);old.rotation.y=DATE.yaw;const a=XR.acts.find(a=>Math.hypot(a.p.x-1329,a.p.z-207)<.1);if(a){a.p.set(DATE.x,0,DATE.z);a.lab='Fern Falls · sit, invite & take a photo';a.r=3;a.go=()=>{document.getElementById('dateStop').open=true;dateUI()}}}
+ const old=XR.seats.find(g=>Math.hypot(g.position.x-1329,g.position.z-207)<.1);if(old){old.position.set(DATE.x,0,DATE.z);old.rotation.y=DATE.yaw;const a=XR.acts.find(a=>Math.hypot(a.p.x-1329,a.p.z-207)<.1);if(a){a.p.set(DATE.x,0,DATE.z);a.lab='Fern Falls · sit and take a photo';a.r=3;a.go=()=>{document.getElementById('dateStop').open=true;dateUI()}}}
  const gravel=cvs(128,128),g=gravel.getContext('2d');g.fillStyle='#817b6a';g.fillRect(0,0,128,128);for(let i=0;i<2200;i++){g.fillStyle=['#a59d89','#706e60','#c0b49d'][i%3];g.fillRect(Math.random()*128,Math.random()*128,1+Math.random()*2,1)}const pad=xrMesh(new THREE.CircleGeometry(2.15,32),new THREE.MeshLambertMaterial({map:tex(gravel,[4,4])}),[DATE.x,.068,DATE.z],[1.3,1,1]);pad.rotation.x=-Math.PI/2;
  const c=cvs(128,128),q=c.getContext('2d');for(let i=0;i<9;i++){const a=-1.2+i*.3,x=64+Math.sin(a)*55,y=124-Math.cos(a)*84;q.strokeStyle='#41683a';q.lineWidth=2;q.beginPath();q.moveTo(64,124);q.lineTo(x,y);q.stroke();for(let j=2;j<13;j++){const t=j/13,l=11*(1-t*.65);q.fillStyle='#335c31';for(const s of [-1,1]){q.beginPath();q.ellipse(64+(x-64)*t+s*l*.6,124+(y-124)*t,l,2,a+s,0,6.3);q.fill()}}}
  /* sword ferns stay green in winter, but snow settles on the fronds and weighs them down */
  const sn=S3.sea&&S3.sea.snow;if(sn){q.globalCompositeOperation='source-atop';q.fillStyle='#f2f5f8';for(let i=0;i<900;i++)q.fillRect(Math.random()*128,Math.random()*128,2+Math.random()*3,1.5)}
  const fg=new THREE.PlaneGeometry(1.7,sn?.85:1.3);fg.translate(0,sn?.425:.65,0);const fm=new THREE.MeshLambertMaterial({map:tex(c),transparent:true,alphaTest:.4,side:THREE.DoubleSide});for(const [x,z]of [[1331,201],[1331.5,203.8],[1336,201],[1336.7,203],[1332,204.7],[1337,202.8]]){const f=new THREE.Group();f.position.set(x,0,z);for(let i=0;i<2;i++){const m=new THREE.Mesh(fg,fm);m.rotation.y=i*Math.PI/2;f.add(m)}XR.g.add(f)}
 }
-const datePanel=document.createElement('details');datePanel.id='dateStop';datePanel.hidden=true;datePanel.innerHTML='<summary>Fern Falls <span>sit · invite · photo</span></summary><div class="dateBody"><p>A quiet stop beside the water</p><div class="dateSeats"><button data-seat="0">Left seat · sit</button><button data-seat="1">Right seat · sit</button></div><label for="datePartner">Nearby companion</label><select id="datePartner"></select><button data-date="invite">Invite to sit</button><div class="dateActions"><button data-date="chat">Chat</button><button data-pose="hug">Hug</button><button data-pose="kiss">Kiss</button><button data-pose="hand">Walk hand in hand</button><button data-date="photo">Take a photo</button><button data-date="stand">Stand up</button></div><small>Poses happen beside the bench, after your companion accepts.</small><small class="dateDemoLabel" hidden>Alex is a simulated companion for this preview.</small></div>';document.body.append(datePanel);
+const datePanel=document.createElement('details');datePanel.id='dateStop';datePanel.hidden=true;datePanel.innerHTML='<summary>Fern Falls <span>sit · photo</span></summary><div class="dateBody"><p>A quiet stop beside the water</p><div class="dateSeats"><button data-seat="0">Left seat · sit</button><button data-seat="1">Right seat · sit</button></div><div class="dateActions"><button data-date="chat">Chat</button><button data-date="photo">Take a photo</button><button data-date="stand">Stand up</button></div><small class="dateDemoLabel" hidden>Alex is a simulated companion for this preview.</small></div>';document.body.append(datePanel);
 const dateInviteDialog=document.createElement('dialog');dateInviteDialog.id='dateInvite';dateInviteDialog.setAttribute('aria-label','Invitation to sit at Fern Falls');dateInviteDialog.innerHTML='<h2>Sit by the falls?</h2><p></p><div><button data-answer="yes">Join them</button><button data-answer="no">No thanks</button></div>';document.body.append(dateInviteDialog);
 const dateCountdown=document.createElement('button');dateCountdown.id='dateCountdown';dateCountdown.hidden=true;dateCountdown.onclick=dateCancelPhoto;document.body.append(dateCountdown);
 for(const ev of ['pointerdown','pointerup','click','touchstart','keydown','keyup']){datePanel.addEventListener(ev,e=>e.stopPropagation());dateInviteDialog.addEventListener(ev,e=>e.stopPropagation())}
 datePanel.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>dateSit(Number(b.dataset.seat)));datePanel.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>datePose(b.dataset.pose));
-for(const [key,fn]of Object.entries({invite:dateInvite,photo:datePhoto,stand:()=>hsStand(),chat:()=>mpChat(true)}))datePanel.querySelector('[data-date="'+key+'"]').onclick=fn;
+for(const [key,fn]of Object.entries({invite:dateInvite,photo:datePhoto,stand:()=>hsStand(),chat:()=>mpChat(true)})){const b=datePanel.querySelector('[data-date="'+key+'"]');if(b)b.onclick=fn}
 dateInviteDialog.querySelector('[data-answer="yes"]').onclick=()=>dateAnswer(true);dateInviteDialog.querySelector('[data-answer="no"]').onclick=()=>dateAnswer(false);dateInviteDialog.oncancel=e=>{e.preventDefault();dateAnswer(false)};
 {const build=xrBuild;xrBuild=function(){const r=build.apply(this,arguments);dateBuild();return r}}
 {const stand=hsStand;hsStand=function(){const was=V3.pose?.date!=null;const r=stand.apply(this,arguments);if(was){for(const [i,s]of DATE.res)if(s.id===dateId())DATE.res.delete(i);if(MP.ok)mpPos(true);dateUI()}return r}}
