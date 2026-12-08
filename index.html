@@ -8151,8 +8151,17 @@ function wdBuild(){if(WD.built)return;WD.built=true;const S=S3,snow=!!S.sea.snow
   /* footbridges where the loop crosses the creek */
   const wood=L(snow?'#6a5848':'#6e5236'),rail=L('#5a4430');WD.bx=[];for(let i=0;i<64;i++){const [ax,az]=loop[i],[bx,bz]=loop[(i+1)%64],ca=az-wdCreekZ(ax),cb=bz-wdCreekZ(bx);if(!(ca*cb<=0)||ca===cb)continue;const t=ca/(ca-cb),x=ax+(bx-ax)*t,dx=bx-ax,dz=bz-az,pl=Math.hypot(dx,dz)||1,yaw=Math.atan2(dx/pl,dz/pl),len=cw(x)+5;
       const rec={x,z:wdCreekZ(x),yaw,len,halfL:len/2,halfW:1.35};WD.bx.push(rec);
-      const b=new THREE.Group();b.position.set(rec.x,0,rec.z);b.rotation.y=yaw;g.add(b);const box=(m,sx,sy,sz,px,py,pz)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(sx,sy,sz);o.position.set(px,py,pz);b.add(o)};
-      const n=Math.max(4,Math.round(len/.3));for(let k=0;k<n;k++)box(wood,2.8,.08,.26,0,.32+.18*Math.sin(Math.PI*k/n),-len/2+(k+.5)*len/n);for(const s of[-1,1]){box(wood,.18,.28,len,s*1.5,.18,0);for(let k=0;k<=6;k++){const zz=-len/2+k*len/6;box(rail,.1,1,.1,s*1.46,.75+.18*Math.sin(Math.PI*k/6),zz)}box(rail,.08,.08,len,s*1.46,1.2,0)}}
+      const b=new THREE.Group();b.position.set(rec.x,0,rec.z);b.rotation.y=yaw;g.add(b);const box=(m,sx,sy,sz,px,py,pz)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(sx,sy,sz);o.position.set(px,py,pz);b.add(o);return o};
+      const n=Math.max(4,Math.round(len/.3));for(let k=0;k<n;k++){const lz=-len/2+(k+.5)*len/n,top=wdDeck(rec,lz);box(wood,2.8,.08,.26,0,top-.04,lz)}
+      for(const s of[-1,1]){for(let k=0;k<=6;k++){const zz=-len/2+k*len/6,top=wdDeck(rec,zz);box(rail,.1,1,.1,s*1.46,top+.39,zz)}
+        for(let k=0;k<6;k++){const z0=-len/2+k*len/6,z1=z0+len/6,y0=wdDeck(rec,z0),y1=wdDeck(rec,z1),span=z1-z0,mid=(y0+y1)/2,mz=(z0+z1)/2,ang=Math.atan2(y0-y1,span),sz=span/Math.cos(ang);/* +rotation.x drops the +Z end */
+          const st=box(wood,.18,.28,sz,s*1.5,mid-.18,mz);st.rotation.x=ang;const tr=box(rail,.08,.08,sz,s*1.46,mid+.84,mz);tr.rotation.x=ang}}}
+  /* a stone the lowered deck would cover is set out past the rail, on the snow */
+  {const rk=g.children.find(o=>o.isInstancedMesh&&o.count===420);if(rk){const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),Sc=new THREE.Vector3();
+    for(let i=0;i<rk.count;i++){rk.getMatrixAt(i,M);M.decompose(P,Q,Sc);const rad=Math.max(Sc.x,Sc.y,Sc.z);
+      for(const br of WD.bx){if(!wdOn(P.x,P.z,br))continue;const dx=P.x-br.x,dz=P.z-br.z,c=Math.cos(br.yaw),s=Math.sin(br.yaw),lx=dx*c-dz*s,lz=dx*s+dz*c;if(P.y+rad<wdDeck(br,lz)-.02)continue;
+        const side=lx<0?-1:1,out=1.62+rad,nx=br.x+side*out*c+lz*s,nz=br.z-side*out*s+lz*c;P.set(nx,wdGround(nx,nz)+.04,nz);M.compose(P,Q,Sc);rk.setMatrixAt(i,M);break}}
+    rk.instanceMatrix.needsUpdate=true}}
   /* trees: tall Douglas firs with bare lower trunks (crossed foliage cards on instanced bark columns), big-leaf maples by the creek */
   const ok=(x,z,r)=>z<145&&x>WD.X0-40&&x<WD.X1+40&&Math.abs(z-wdCreekZ(x))>cw(x)/2+r+1.5&&wdNearSeg(x,z,sm,true)>r+2.2&&wdNearSeg(x,z,WD.spur,false)>r+2.2&&Math.hypot(x-WD.X0,z)>9;
   const fG=new THREE.PlaneGeometry(1,1);fG.translate(0,.5,0);const cr=wdFirCrown(0),crB=wdFirCrown(1);
@@ -8195,8 +8204,9 @@ function wdSun(){const R=WD.rays,S=S3,D=S.sunL;if(!R||!D)return;const dir=D.posi
   R.visible=k>.02;R.material.uniforms.op.value=.2*k;if(!R.visible)return;const d=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);d.quaternion.setFromUnitVectors(up,dir);
   WD.rayP.forEach(([x,y,z,w,l],i)=>{d.position.set(x,y,z);d.scale.set(w,l,w);d.updateMatrix();R.setMatrixAt(i,d.matrix)});R.instanceMatrix.needsUpdate=true}
 {const _u=seaUpd3;seaUpd3=function(T){const r=_u.apply(this,arguments);try{if(WD.built&&SEAV&&SEAV.t===T)wdSun()}catch(e){console.error('wd sun',e)}return r}}
+function wdDeck(b,lz){const u=Math.max(0,Math.min(1,lz/b.len+.5)),wx=b.x+lz*Math.sin(b.yaw),wz=b.z+lz*Math.cos(b.yaw);return wdGround(wx,wz)+.05+.22*Math.sin(Math.PI*u)}
 function wdOn(x,z,b){const dx=x-b.x,dz=z-b.z,c=Math.cos(b.yaw),s=Math.sin(b.yaw);return Math.abs(dx*c-dz*s)<b.halfW&&Math.abs(dx*s+dz*c)<b.halfL}
-function wdY(x,z){if(!WD.built||x<WD.X0||x>WD.X1||Math.abs(z)>155)return 0;for(const b of WD.bx){if(!wdOn(x,z,b))continue;const dx=x-b.x,dz=z-b.z,lz=dx*Math.sin(b.yaw)+dz*Math.cos(b.yaw),t=Math.max(0,Math.min(1,lz/b.len+.5));return .36+.18*Math.sin(Math.PI*t)}if((WD.sm&&wdNearSeg(x,z,WD.sm,true)<1.05)||(WD.spur&&wdNearSeg(x,z,WD.spur,false)<1.05))return wdGround(x,z)+.05;return wdGround(x,z)}
+function wdY(x,z){if(!WD.built||x<WD.X0||x>WD.X1||Math.abs(z)>155)return 0;for(const b of WD.bx){if(!wdOn(x,z,b))continue;const dx=x-b.x,dz=z-b.z,lz=dx*Math.sin(b.yaw)+dz*Math.cos(b.yaw);return wdDeck(b,lz)}if((WD.sm&&wdNearSeg(x,z,WD.sm,true)<1.05)||(WD.spur&&wdNearSeg(x,z,WD.spur,false)<1.05))return wdGround(x,z)+.05;return wdGround(x,z)}
 {const _y=hsPorchY;hsPorchY=function(x,z){return WD.built&&x>=WD.X0?wdY(x,z):_y.apply(this,arguments)}}
 function wdEnter(){if(V3.mode!=='walk')return;tourFade(()=>{wdBuild();V3.pos.set(WD.X0+4,0,0);V3.yaw=-Math.PI/2;V3.pitch=ME.view==='third'?-.12:-.02;V3.gy=0;V3.near=undefined;WD.lp=null;if(typeof mpPos==='function'&&typeof MP!=='undefined'&&MP.ok)mpPos(true);
     v3Msg(S3.sea.snow?'❄️ Tryon Creek Woods · snow on the trail · south along the loop: stables, café and Fern Falls':'🌲 Tryon Creek Woods · follow the loop · the south path goes to the stables, the café and Fern Falls',4600)},'🌲 Into Tryon Creek Woods…')}
