@@ -18017,17 +18017,23 @@ for(const[k,[g,,e,n,d]]of Object.entries(PF_FIT)){LK_O.fit.push([k,n]);(HX_W.fin
 LK_T[2][1].unshift(['fit','Outfit']);
 if(LOOK)try{const j=JSON.parse(localStorage.getItem('lakeTreeLook'));if(j&&PF_FIT[j.fit])LOOK.fit=j.fit}catch(_){}/* the earlier reload dropped fits it didn't know yet */
 {const rv=rbVar;rbVar=function(L){const p=L&&PF_FIT[L.fit];if(p&&RG.rb&&p[0]===(L.g==='m'?'m':'f'))return'pf_'+p[1];const v=rv.apply(this,arguments),id=v&&pfMe(v);
-  return(id===PF_ME.f||id===PF_ME.m)&&/^#[0-9a-f]{6}$/.test(L.co)?'c'+L.co.slice(1)+'-'+v:v}}/* the coat people wear your coat colour: it rides in the file name so each colour loads (and caches) on its own */
-/* tint the coat: the biggest mesh is the coat, plus any mesh above the knees in its colour (his sleeves); shading kept as a brightness ratio */
-function pfCoat(root,hex){const ms=[];root.updateMatrixWorld(true);root.traverse(o=>{if(o.isMesh&&o.geometry.attributes.color)ms.push(o)});if(!ms.length)return;
+  const H=x=>/^#[0-9a-f]{6}$/.test(x);return(id===PF_ME.f||id===PF_ME.m)&&H(L.co)&&H(L.pa)&&H(L.sh)?'c'+L.co.slice(1)+L.pa.slice(1)+L.sh.slice(1)+'-'+v:v}}/* the coat people wear your coat, trouser and boot colours: they ride in the file name so each combination loads (and caches) on its own */
+/* tint the coat: the biggest mesh is the coat, plus any mesh above the knees in its colour (his sleeves); shading kept as a brightness ratio.
+   boots: meshes mostly on the foot bones; trousers: the biggest other mesh with a third of it on the leg bones (the rest sits on the hips) (Polyfork's Mixamo names, before the Rocketbox renaming). Light soles and laces (over 1.6x the main shade) keep their colour */
+function pfCoat(root,hex,pa,sh){const ms=[];root.updateMatrixWorld(true);root.traverse(o=>{if(o.isMesh&&o.geometry.attributes.color)ms.push(o)});if(!ms.length)return;
   const n=o=>o.geometry.attributes.position.count,big=ms.reduce((a,b)=>n(a)>=n(b)?a:b),avg=o=>{const c=o.geometry.attributes.color,s=[0,0,0];for(let i=0;i<c.count;i++){s[0]+=c.getX(i);s[1]+=c.getY(i);s[2]+=c.getZ(i)}return s.map(x=>x/c.count)};
-  const B=avg(big),lb=B[0]+B[1]+B[2]||1e-3,T=new THREE.Color(hex),low=o=>{o.geometry.computeBoundingBox();return new THREE.Box3().copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).min.y<.5};
+  const B=avg(big),lb=B[0]+B[1]+B[2]||1e-3,T=new THREE.Color(hex),share=(o,re)=>{const si=o.geometry.attributes.skinIndex;if(!si||!o.skeleton)return 0;let k=0;for(let i=0;i<si.count;i++)if(re.test((o.skeleton.bones[si.getX(i)]||{}).name))k++;return k/si.count},low=o=>share(o,/Leg|Foot|Toe/)>.3;
   for(const o of ms){if(o!==big){const d=avg(o);if(low(o)||Math.hypot(d[0]-B[0],d[1]-B[1],d[2]-B[2])>.03)continue}
-    const c=o.geometry.attributes.color;for(let i=0;i<c.count;i++){const k=(c.getX(i)+c.getY(i)+c.getZ(i))/lb;c.setXYZ(i,Math.min(1,T.r*k),Math.min(1,T.g*k),Math.min(1,T.b*k))}c.needsUpdate=true}}
-function pfMe(v){v=v.replace(/^c[0-9a-f]{6}-/,'');if(v.startsWith('pf_'))return v.slice(3);return v[0]==='m'?(v.endsWith('_swim')?PF_ME.mBare:PF_ME.m):v.endsWith('_b')?PF_ME.fBare:v.endsWith('_c')?PF_ME.f:PF_ME.fIn}
+    const c=o.geometry.attributes.color;for(let i=0;i<c.count;i++){const k=(c.getX(i)+c.getY(i)+c.getZ(i))/lb;c.setXYZ(i,Math.min(1,T.r*k),Math.min(1,T.g*k),Math.min(1,T.b*k))}c.needsUpdate=true;o.userData.pfDone=1}
+  const paint=(o,hex)=>{const c=o.geometry.attributes.color,T=new THREE.Color(hex),q={};let top='',tn=0;
+      for(let i=0;i<c.count;i++){const key=c.getX(i).toFixed(3)+c.getY(i).toFixed(3)+c.getZ(i).toFixed(3);if((q[key]=(q[key]||0)+1)>tn){tn=q[key];top=i}}
+      const lb=c.getX(top)+c.getY(top)+c.getZ(top)||1e-3;for(let i=0;i<c.count;i++){const k=(c.getX(i)+c.getY(i)+c.getZ(i))/lb;if(k<=1.6)c.setXYZ(i,Math.min(1,T.r*k),Math.min(1,T.g*k),Math.min(1,T.b*k))}c.needsUpdate=true;o.userData.pfDone=1};
+  if(sh)for(const o of ms)if(!o.userData.pfDone&&share(o,/Foot|Toe/)>.5)paint(o,sh);
+  const leg=pa&&ms.filter(o=>!o.userData.pfDone&&share(o,/Leg/)>.3).sort((a,b)=>n(b)-n(a))[0];if(leg)paint(leg,pa)}
+function pfMe(v){v=v.replace(/^c[0-9a-f]{18}-/,'');if(v.startsWith('pf_'))return v.slice(3);return v[0]==='m'?(v.endsWith('_swim')?PF_ME.mBare:PF_ME.m):v.endsWith('_b')?PF_ME.fBare:v.endsWith('_c')?PF_ME.f:PF_ME.fIn}
 {const rl=rigLibs;rigLibs=window.rigLibs=function(){const r=rl.apply(this,arguments),P=GLTFLoader.prototype;if(P.pfMe)return r;P.pfMe=1;const ld=P.load;
   P.load=function(url,onLoad,...rest){const m=/rig\/rb(.+)\.glb$/.exec(url);if(!m)return ld.call(this,url,onLoad,...rest);
-    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.animations.push(pfSit(G));const cc=/^c([0-9a-f]{6})-/.exec(m[1]);if(cc)pfCoat(G.scene,'#'+cc[1]);
+    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.animations.push(pfSit(G));const cc=/^c([0-9a-f]{6})([0-9a-f]{6})([0-9a-f]{6})-/.exec(m[1]);if(cc)pfCoat(G.scene,'#'+cc[1],'#'+cc[2],'#'+cc[3]);
       G.scene.traverse(o=>{if(o.isBone&&PF_RIG[o.name])o.name=PF_RIG[o.name];if(o.isMesh)o.material.userData.pf=1});
       for(const c of G.animations)for(const t of c.tracks){const i=t.name.indexOf('.'),b=t.name.slice(0,i);if(PF_RIG[b])t.name=PF_RIG[b]+t.name.slice(i)}
       onLoad(G)},...rest)};return r}}
