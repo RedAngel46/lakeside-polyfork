@@ -3552,11 +3552,14 @@ function meCeil(x,z,y){if(!V3.inH)return 99;const lx=x-HS.X,lz=z-HS.Z;if(lx>7.3&
 function meFrame(dt,T,moving){const S=S3,P=V3.pos,cam=S.cam;if(!P)return;const hug=typeof MP!=='undefined'&&MP.my&&(MP.my.k==='hug'||MP.my.k==='kiss');
   const third=ME.view==='third'&&V3.mode==='walk'&&!ME.bino&&!hug;const a=meAv();carUnfit(a);a.g.visible=third;
   if(a&&a.head)a.head.visible=third;
-  if(!third){meHeld(false,a);return}
-  const po=V3.pose;let tx=P.x,tz=P.z,ty,base=(V3.gy||0);
+  if(!third){V3.by=V3.yaw;meHeld(false,a);return}
+  const po=V3.pose;if(po||V3.boat)V3.by=V3.yaw;let tx=P.x,tz=P.z,ty,base=(V3.gy||0);
   if(po){a.g.position.set(po.ax,po.ay,po.az);a.g.rotation.y=po.ry;poseApply(a,po.k,dt,T,po.eat?Math.min(1,(T-po.eat)/1.6):0);if(po.eat&&T-po.eat>1.6)po.eat=0;tx=po.cx;tz=po.cz;ty=po.cy;base=po.ay}
   else if(V3.boat&&V3.seat&&TOUR.B){const deck=TOUR.B.RB.position.y+(V3.lv===1?TOUR.B.UY:1.3);a.g.position.set(P.x,deck+.46-.9*a.k,P.z);a.g.rotation.y=V3.yaw+Math.PI;poseApply(a,'sit',dt,T,0);ty=deck+1.1;base=deck}
-  else{const jy=V3.jy||0;a.g.position.set(P.x,base+jy,P.z);a.g.rotation.y=V3.yaw+Math.PI;a.g.rotation.x*=1-Math.min(1,dt*8);const run=!!(V3.keys.run&&moving);a.sp=run?1.9:1.2;animPerson(a,dt,moving,T);
+  else{const jy=V3.jy||0,o=V3.bp||(V3.bp={x:P.x,z:P.z}),dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz);o.x=P.x;o.z=P.z;
+    /* the body faces where you walk, not where the camera looks; a jump (teleport, sitting down, a door) snaps it to the camera */
+    if(V3.by==null||d>1)V3.by=V3.yaw;else if(d>.002){const w=Math.atan2(-dx,-dz);V3.by+=(((w-V3.by+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*10)}
+    a.g.position.set(P.x,base+jy,P.z);a.g.rotation.y=V3.by+Math.PI;a.g.rotation.x*=1-Math.min(1,dt*8);const run=!!(V3.keys.run&&moving);a.sp=run?1.9:1.2;animPerson(a,dt,moving,T);
     if(jy>.02)jumpPose(a,jy);ty=base+jy+1.52+(a._lift||0)}
   const pt=Math.max(-1.05,Math.min(.6,V3.pitch)),cp=Math.cos(pt),fx=-Math.sin(V3.yaw)*cp,fy=Math.sin(pt),fz=-Math.cos(V3.yaw)*cp,rx=Math.cos(V3.yaw),rz=-Math.sin(V3.yaw);if(V3.pitch!==pt){V3.pitch=pt;cam.rotation.x=pt}
   let D=V3.inH?(po&&po.k==='lie'?1.6:2.15):V3.boat?2.5:po?3.1:4.4;D=meCamDist(tx,ty,tz,-fx,-fy,-fz,D,base);
@@ -4451,7 +4454,7 @@ function mpConnect(){const t=mpTopic();if(!t){if(MP.ws||MP.topic)mpClose();retur
 function mpClose(){const w=MP.ws;MP.ws=null;MP.ok=false;MP.topic=null;if(w)try{w.close()}catch(_){}for(const id of[...MP.peers.keys()])mpDrop(id,true);MP.chat=[];mpChatDraw()}
 function mpSend(ev,p){if(!MP.ok||!MP.ws||MP.ws.readyState!==1)return false;try{MP.ws.send(JSON.stringify({topic:MP.topic,event:'broadcast',payload:{type:'broadcast',event:ev,payload:p},ref:String(++MP.ref),join_ref:MP.jr}));return true}catch(_){return false}}
 function mpPos(force){const pl=CAR.on?'car':lbPlace(),t=performance.now(),P=V3.pos,RB=TOUR.B&&TOUR.B.RB;let x=null,z=null,y=null,h=0;const r2=v=>Math.round(v*100)/100;
-  if(pl==='town'&&P){if(V3.pose){const po=V3.pose;x=r2(po.ax);z=r2(po.az);y=r2(po.ry-Math.PI);h=r2(po.ay)}else{x=r2(P.x);z=r2(P.z);y=r2(DG.on?DG.h:V3.yaw);h=r2(V3.mode==='walk'||V3.inH?V3.gy||0:0)/* v144: indoors always send your floor height, also when you came in straight from skating or a ride (else guests upstairs showed on the ground floor) */}}else if(pl==='car'){x=r2(CAR.inst?CAR.inst.s:0);z=CAR.seat;y=r2(V3.yaw);h=0}else if(pl==='boat'&&P&&RB){const l=tourL(P.x,P.z);x=r2(l[0]);z=r2(l[1]);y=r2(V3.yaw-RB.rotation.y);h=r2(V3.floor||1.3)}const inT=x!=null;
+  if(pl==='town'&&P){if(V3.pose){const po=V3.pose;x=r2(po.ax);z=r2(po.az);y=r2(po.ry-Math.PI);h=r2(po.ay)}else{x=r2(P.x);z=r2(P.z);y=r2(DG.on?DG.h:V3.by??V3.yaw);h=r2(V3.mode==='walk'||V3.inH?V3.gy||0:0)/* v144: indoors always send your floor height, also when you came in straight from skating or a ride (else guests upstairs showed on the ground floor) */}}else if(pl==='car'){x=r2(CAR.inst?CAR.inst.s:0);z=CAR.seat;y=r2(V3.yaw);h=0}else if(pl==='boat'&&P&&RB){const l=tourL(P.x,P.z);x=r2(l[0]);z=r2(l[1]);y=r2(V3.yaw-RB.rotation.y);h=r2(V3.floor||1.3)}const inT=x!=null;
   const L=MP.lp,moved=!L||L.pl!==pl||(inT&&(Math.abs(L.x-x)>.03||Math.abs(L.z-z)>.03||Math.abs(L.y-y)>.04)),stop=!moved&&L&&L.mv;
   if(!force&&!(moved&&t-MP.ps>95)&&!(stop&&t-MP.ps>95)&&t-MP.ps<2000)return;
   let vx=0,vz=0;if(moved&&L&&L.pl===pl&&inT&&L.x!=null){const ds=Math.max(.05,(t-MP.ps)/1000);vx=Math.round((x-L.x)/ds*100)/100;vz=Math.round((z-L.z)/ds*100)/100;if(Math.hypot(vx,vz)>9){vx=0;vz=0}}
@@ -4574,7 +4577,7 @@ function mpHold(){let el=document.getElementById('mpHold');const h=MP.my&&(MP.my
 function mpPairPre(q,now){const z=q.pz;if(!z)return;
   if(z.until&&now>z.until){q.pz=null;return}
   if(z.k==='hug'||z.k==='kiss'){q.x=z.tx;q.z=z.tz;q.y=z.ty;return}
-  if(z.k==='follow'){let lx,lz,ly;if(z.lead===LB.id){if(!V3.on||(V3.boat?q.pl!=='boat':q.pl!=='town')){q.pz=null;return}if(V3.boat&&TOUR.B){lx=V3.bl.x;lz=V3.bl.z;ly=V3.yaw-TOUR.B.RB.rotation.y}else{lx=V3.pos.x;lz=V3.pos.z;ly=V3.yaw}}else{const L=MP.peers.get(z.lead);if(!L||L.pl!==q.pl||L.rx==null){q.pz=null;return}lx=L.rx;lz=L.rz;ly=L.ry}
+  if(z.k==='follow'){let lx,lz,ly;if(z.lead===LB.id){if(!V3.on||(V3.boat?q.pl!=='boat':q.pl!=='town')){q.pz=null;return}if(V3.boat&&TOUR.B){lx=V3.bl.x;lz=V3.bl.z;ly=V3.yaw-TOUR.B.RB.rotation.y}else{lx=V3.pos.x;lz=V3.pos.z;ly=V3.by??V3.yaw}}else{const L=MP.peers.get(z.lead);if(!L||L.pl!==q.pl||L.rx==null){q.pz=null;return}lx=L.rx;lz=L.rz;ly=L.ry}
     q.x=lx+Math.cos(ly)*.62;q.z=lz-Math.sin(ly)*.62;q.y=ly;q.h=0}}
 /* arm poses on top of walking / emotes */
 function mpPose(a,k,dt,u){if(!a)return;const A=a.arms,El=a.elbows,f=Math.min(1,dt*8),L=(o,p,v)=>{o[p]+=(v-o[p])*f};a.g.rotation.order='YXZ';
@@ -5369,7 +5372,8 @@ function hxWarm(){try{const c=SEA.at(SEA.now());return c.hue===1&&c.leaf>=1&&!c.
 hxWardrobe=function(){let el=document.getElementById('hxW');if(!el){el=document.createElement('div');el.id='hxW';el.setAttribute('role','dialog');el.setAttribute('aria-label','Wardrobe');document.getElementById('vil').appendChild(el)}
   const cur=(LOOK&&LOOK.fit)||'out',g=LOOK&&LOOK.g==='f'?'f':'m';let n=0;
   el.innerHTML='<div class="hxC"><div class="hxH"><b>👗 Wardrobe</b><button class="hxX" aria-label="Close">✕</button></div><div class="hxL">'+
-    HX_W.map(([sec,items])=>'<h5>'+sec+(sec==='Summer'&&!hxWarm()?' <small>· for indoors until it’s warm out</small>':'')+'</h5>'+items.filter(x=>!x[4]||x[4]===g).map(([k,e,nm,d])=>{n++;return'<button data-f="'+k+'"'+(k===cur?' class="on" aria-pressed="true"':'')+'><span class="hxE">'+e+'</span><span><b>'+nm+'</b><small>'+(k===cur?'Wearing now':d)+'</small></span><i>'+(n<10?n:'')+'</i></button>'}).join('')).join('')+'</div></div>';
+    /* Polyfork copy: only Coat & boots and the Polyfork looks; the older outfits all showed as the same low-poly person */
+    HX_W.map(([sec,items])=>[sec,items.filter(x=>(!x[4]||x[4]===g)&&(x[0]==='out'||PF_FIT[x[0]]))]).filter(x=>x[1].length).map(([sec,items])=>'<h5>'+sec+(sec==='Summer'&&!hxWarm()?' <small>· for indoors until it’s warm out</small>':'')+'</h5>'+items.map(([k,e,nm,d])=>{n++;return'<button data-f="'+k+'"'+(k===cur?' class="on" aria-pressed="true"':'')+'><span class="hxE">'+e+'</span><span><b>'+nm+'</b><small>'+(k===cur?'Wearing now':d)+'</small></span><i>'+(n<10?n:'')+'</i></button>'}).join('')).join('')+'</div></div>';
   el.classList.add('show');el.querySelector('.hxX').onclick=hxWardClose;
   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;hxWardClose();if(f===cur)return;hxWear(f,f==='out'?'🧥 Coat and boots back on':f==='in'?'🧦 Coat off, boots off · you’re in your socks':'👗 Now wearing: '+b.querySelector('b').textContent)});
   const b=el.querySelector('.on')||el.querySelector('button[data-f]');if(b)b.focus()};
