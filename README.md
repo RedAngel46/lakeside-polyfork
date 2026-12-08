@@ -9,6 +9,8 @@ A copy of the Lakeside Christmas Tree game (a 3D Lake Oswego town with seasons, 
 
 This copy runs offline: it doesn't connect to the original game's lobby, accounts or market.
 
+Play: https://redangel46.github.io/lakeside-polyfork/
+
 ## Run it
 
 Serve the folder over http and open it in a browser:
