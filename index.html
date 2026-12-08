@@ -4440,7 +4440,7 @@ function lkClose(save){if(save){LOOK=lkClean(LKE.d);lkSave();if(typeof mpPos==='
 function lkKill(){cancelAnimationFrame(LKE.raf);LKE.drag=null;if(LKE.ren){try{LKE.ren.dispose();LKE.ren.forceContextLoss()}catch(_){}}LKE.ren=null;LKE.av=null;LKE.rb=null;LKE.rbv=null;LKE.scene=null}
 function mpTopic(){return LB.on&&LB.id?'realtime:lake-'+(LB.lobby||LB_SQ):null}
 function mpConnect(){const t=mpTopic();if(!t){if(MP.ws||MP.topic)mpClose();return}if(MP.ws&&MP.topic===t)return;if(MP.ws)mpClose();if(Date.now()<MP.next)return;
-  MP.topic=t;let ws;try{ws=new WebSocket(LB.url.replace('https://','wss://').replace('/rest/v1/players','/realtime/v1/websocket')+'?apikey='+LB.key+'&vsn=1.0.0')}catch(_){MP.topic=null;MP.next=Date.now()+15e3;return}
+  MP.topic=t;let ws;try{ws=new WebSocket(PF_RT)}catch(_){MP.topic=null;MP.next=Date.now()+15e3;return}
   MP.ws=ws;MP.ok=false;
   ws.onopen=()=>{MP.jr=String(++MP.ref);ws.send(JSON.stringify({topic:t,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},private:true},access_token:AU.s?AU.s.access_token:LB.key}/* v174: private channel, only signed-in players (Supabase realtime.messages policy) */,ref:MP.jr,join_ref:MP.jr}))};
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(m.topic!==t||MP.ws!==ws)return;
@@ -8328,6 +8328,32 @@ function auInvite(box){const ages=AU.me.admin?[['adult','🧑 An adult'],['child
 if(h.get('type')==='recovery'&&h.get('access_token'))auNewPw(h);
 else if(h.get('error_code')){history.replaceState(null,'',location.pathname+location.search);AU.s?auBoot():(auForgot(),document.querySelector('#au .auE').textContent='That reset link has expired or was already used. Ask for a new one below.')}
 /* Polyfork copy is offline: no accounts, so no sign-in card */}
+/* Polyfork copy: guests only. No players table: who's online comes from the Realtime presence room pf-roster, and each lobby plays in pf-<lobby>
+   (supabase/pf_guests.sql lets the anon key into pf- rooms only; the real game's lake- rooms stay for signed-in players) */
+var PF_RT='wss://kpvllwbuwqbnclvzccds.supabase.co/realtime/v1/websocket?apikey='+LB.key+'&vsn=1.0.0';
+if(!LB.id){LB.id=crypto.randomUUID();lbSave()}
+const RO={ws:null,ok:false,st:{},ref:0,jr:null,next:0,T:'realtime:pf-roster'};
+function roSend(event,payload){if(RO.ok)try{RO.ws.send(JSON.stringify({topic:RO.T,event,payload,ref:String(++RO.ref),join_ref:RO.jr}))}catch(_){}}
+function roOpen(){if(RO.ws||Date.now()<RO.next)return;const ws=RO.ws=new WebSocket(PF_RT);
+  ws.onopen=()=>{RO.jr=String(++RO.ref);ws.send(JSON.stringify({topic:RO.T,event:'phx_join',payload:{config:{broadcast:{self:false},presence:{key:LB.id},private:true},access_token:LB.key},ref:RO.jr,join_ref:RO.jr}))};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}if(RO.ws!==ws||m.topic!==RO.T)return;
+    if(m.event==='phx_reply'&&m.ref===RO.jr){RO.ok=m.payload?.status==='ok';if(RO.ok){LB.ok=true;LB.err=0;lbBeat()}else ws.close()}
+    else if(m.event==='presence_state'){RO.st=m.payload||{};roList()}
+    else if(m.event==='presence_diff'){for(const k in m.payload.leaves||{})delete RO.st[k];Object.assign(RO.st,m.payload.joins||{});roList()}};
+  ws.onclose=()=>{if(RO.ws!==ws)return;RO.ws=null;RO.ok=false;LB.ok=false;LB.err++;RO.next=Date.now()+5e3;lbDraw()};ws.onerror=()=>{}}
+/* presence keeps the last meta per player; names are shown through lbEsc */
+function roList(){const was=LB.seen;LB.list=Object.entries(RO.st).map(([id,v])=>{const p=(v.metas||[]).at(-1)||{};return{id,name:String(p.name||'Guest').slice(0,24),color:p.color,place:p.place,lobby:p.lobby||null,lobby_name:p.lobby_name?String(p.lobby_name).slice(0,32):null}});
+  if(LB.on)for(const p of LB.list)if(p.id!==LB.id&&!was.has(p.id)&&lbLobOf(p)===(LB.lobby||LB_SQ))lbNote('👋 '+p.name+' joined your lobby');LB.seen=new Set(LB.list.map(p=>p.id));lbDraw()}
+lbBeat=async function(){if(!who)return false;LB.bt=Date.now();LB.pl=lbPlace();roOpen();if(!RO.ok)return false;
+  roSend('presence',LB.on?{type:'presence',event:'track',payload:{name:who,color:LB.color,place:LB.pl,lobby:LB.lobby&&LB.lobby!==LB_SQ?LB.lobby:null,lobby_name:LB.lobby&&LB.lobby!==LB_SQ?(LB.lname||null):null}}:{type:'presence',event:'untrack'});return true};
+lbFetch=async function(){LB.ft=Date.now();roOpen();if(RO.ok){LB.ok=true;LB.err=0}lbDraw()};
+{const lv=lbLeave;lbLeave=function(){const r=lv.apply(this,arguments);lbBeat();return r}}
+/* a joining guest waits for the roster room instead of failing at once */
+{const en=lbEnter;lbEnter=async function(){roOpen();for(let i=0;i<20&&!RO.ok;i++)await new Promise(r=>setTimeout(r,250));return en.apply(this,arguments)}}
+mpTopic=function(){return LB.on&&LB.id?'realtime:pf-'+(LB.lobby||LB_SQ):null};
+setInterval(()=>{if(RO.ok)try{RO.ws.send(JSON.stringify({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++RO.ref)}))}catch(_){}},25e3);
+roOpen();
+
 /* a wallet that failed to open once (a network hiccup) is tried again, instead of staying 'Offline' for the whole visit */
 setInterval(()=>{if(AU.ready&&EC.ok===false&&!EC.busy&&navigator.onLine&&!(AU.me&&AU.me.age==='child')){EC.ok=null;ecOpen()}},20e3);
 
