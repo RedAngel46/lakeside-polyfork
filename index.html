@@ -18009,7 +18009,10 @@ for(const[sd,S]of[['Left','L'],['Right','R']])Object.assign(PF_RIG,{[sd+'Shoulde
 /* new outfits: each is its own Polyfork person (clothes are baked in), worn from the wardrobe or picked on the character screen */
 const PF_FIT={hike:['f','hiker-visitor-d10aa5','🥾','Hiking shirt & sun hat','Sage shirt, shorts and a backpack'],travel:['f','family-traveller-9af47e','🧥','Green field jacket','Field jacket and olive cargo pants'],
   road:['f','family-road-tripper-247570','🕶️','Plaid shirt & capris','Bandana, sunglasses and a camera'],duster:['f','graduate-student-945ef0','🥼','Long white coat','A white duster over jeans'],
-  trucker:['m','trucker-9266a8','🧢','Flannel, cap & jeans','Red check shirt and sunglasses'],apron:['m','shopkeeper-be5547','🧺','Shop apron & cap','Light blue shirt under a dark apron']};
+  trench:['f','passenger-ac425a','🧳','Camel trench coat','Trench coat, cloche hat and a suitcase'],kimono:['f','townswoman-5ca8b5','👘','Patchwork kimono','Long wrap robe with a sash'],sunhat:['f','holidaymaker-in-a-sun-2ba5e5','👒','Straw hat & linen','Wide straw hat, linen shirt and trousers'],
+  trucker:['m','trucker-9266a8','🧢','Flannel, cap & jeans','Red check shirt and sunglasses'],apron:['m','shopkeeper-be5547','🧺','Shop apron & cap','Light blue shirt under a dark apron'],
+  parka:['m','hiker-3d1a41','🎒','Red parka & backpack','Trail parka, shorts, boots and a hiking pole'],olive:['m','traveller-92f20c','🧳','Olive jacket & jeans','Utility jacket with a rolling suitcase'],
+  suit:['m','check-in-agent-229fce','👔','Teal suit','Suit, tie and a name badge'],overalls:['m','gas-station-attendant-38bd86','🧢','Teal overalls & cap','Work overalls, red bandana and a white cap']};
 for(const[k,[g,,e,n,d]]of Object.entries(PF_FIT)){LK_O.fit.push([k,n]);(HX_W.find(x=>x[0]==='New looks')||HX_W[HX_W.push(['New looks',[]])-1])[1].push([k,e,n,d,g])}
 LK_T[2][1].unshift(['fit','Outfit']);
 if(LOOK)try{const j=JSON.parse(localStorage.getItem('lakeTreeLook'));if(j&&PF_FIT[j.fit])LOOK.fit=j.fit}catch(_){}/* the earlier reload dropped fits it didn't know yet */
