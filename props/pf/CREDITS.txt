@@ -99,3 +99,10 @@ props/kit/lighthouse-keeper-6fff80.glb by Polyfork (https://polyfork.dev/asset/l
 props/kit/school-crossing-patrol-b3a54f.glb by Polyfork (https://polyfork.dev/asset/school-crossing-patrol-b3a54f), CC BY 4.0
 props/kit/patient-on-crutches-ff12cf.glb by Polyfork (https://polyfork.dev/asset/patient-on-crutches-ff12cf), CC BY 4.0
 props/kit/balloon-seller-2b40b6.glb by Polyfork (https://polyfork.dev/asset/balloon-seller-2b40b6), CC BY 4.0
+Kids World uses these free Polyfork kits (CC BY 4.0), parts hotlinked as GLB into props/pf, arranged in props/kit/kids.json. No cannons, guns or spooky parts:
+Alpine and Snow (https://polyfork.dev/kit/alpine-and-snow-092f66)
+Pirate Cove (https://polyfork.dev/kit/pirate-cove-2ebea4)
+Nature & Forest (https://polyfork.dev/kit/nature-forest-kit-f29d6a)
+Cozy Farm (https://polyfork.dev/kit/cozy-farm-cc979f)
+Kids' Snow Fort from Christmas Village (https://polyfork.dev/asset/kids-snow-fort-c31153)
+Free child characters: Village child, Neighborhood Child, Waving Child, Beginner Kid Skater, Scooter Kid, Schoolkid, Kite Kid, Kid with a Flashlight, Child at the fun fair, Pupil Girl (each https://polyfork.dev/asset/<id>, CC BY 4.0)
