@@ -85,3 +85,17 @@ Playground Slide by Polyfork (https://polyfork.dev/asset/playground-slide-8b764c
 Teeter Totter by Polyfork (https://polyfork.dev/asset/teeter-totter-ee9c62), CC BY 4.0
 Climbing Frame by Polyfork (https://polyfork.dev/asset/climbing-frame-e917d5), CC BY 4.0
 Hammock on Posts by Polyfork (https://polyfork.dev/asset/hammock-on-posts-7d5c47), CC BY 4.0
+Storybook Sandbox kit by Polyfork (https://polyfork.dev/kit/this-is-a-whimsical-dd1bde), CC BY 4.0: packed into props/kit/storybook.glb (all its parts, terrain and the River Paddle Steamer https://polyfork.dev/asset/river-paddle-steamer-9984d3)
+props/kit/fairy-tale-king-ca3943.glb by Polyfork (https://polyfork.dev/asset/fairy-tale-king-ca3943), CC BY 4.0
+props/kit/court-jester-36852c.glb by Polyfork (https://polyfork.dev/asset/court-jester-36852c), CC BY 4.0
+props/kit/fairy-tale-princess-c225d8.glb by Polyfork (https://polyfork.dev/asset/fairy-tale-princess-c225d8), CC BY 4.0
+props/kit/young-father-38bc0b.glb by Polyfork (https://polyfork.dev/asset/young-father-38bc0b), CC BY 4.0
+props/kit/ride-operator-9aa4cc.glb by Polyfork (https://polyfork.dev/asset/ride-operator-9aa4cc), CC BY 4.0
+props/kit/child-at-the-fun-603feb.glb by Polyfork (https://polyfork.dev/asset/child-at-the-fun-603feb), CC BY 4.0
+props/kit/riverside-jogger-9954ce.glb by Polyfork (https://polyfork.dev/asset/riverside-jogger-9954ce), CC BY 4.0
+props/kit/erhu-musician-2dc2aa.glb by Polyfork (https://polyfork.dev/asset/erhu-musician-2dc2aa), CC BY 4.0
+props/kit/tai-chi-elder-d46f50.glb by Polyfork (https://polyfork.dev/asset/tai-chi-elder-d46f50), CC BY 4.0
+props/kit/lighthouse-keeper-6fff80.glb by Polyfork (https://polyfork.dev/asset/lighthouse-keeper-6fff80), CC BY 4.0
+props/kit/school-crossing-patrol-b3a54f.glb by Polyfork (https://polyfork.dev/asset/school-crossing-patrol-b3a54f), CC BY 4.0
+props/kit/patient-on-crutches-ff12cf.glb by Polyfork (https://polyfork.dev/asset/patient-on-crutches-ff12cf), CC BY 4.0
+props/kit/balloon-seller-2b40b6.glb by Polyfork (https://polyfork.dev/asset/balloon-seller-2b40b6), CC BY 4.0
