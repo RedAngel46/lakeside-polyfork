@@ -2045,8 +2045,11 @@ function lakeside(){const S=S3,scene=S.scene,W0=-19,WL=-.55;
     for(let x=W0-2;x>W0-len;x-=3.5)for(const s of[-1,1]){const p=new THREE.Mesh(S.cylG,plank);p.scale.set(.14,2.2,.14);p.position.set(x,WL+.6,z+s*.95);scene.add(p);const c=new THREE.Mesh(S.cylG,S.snowM);c.scale.set(.15,.06,.15);c.position.set(x,WL+1.72,z+s*.95);scene.add(c)}
     const lp=[];for(let x=W0;x>W0-len;x-=.45)lp.push(new THREE.Vector3(x,WL+.62,z+.92));S.addBulbs(lp,0xffd9a0);mirror(lp,0xffd9a0)};
   dock(-70,21);dock(-90,28);
-  S.boats=[];const boat=(x,z,len,sail,lights,dz)=>{const hull=benchy(len,{mast:sail,tree:!sail&&Math.random()<.6,dec:lights||Math.random()<.75}),m=dgWrap(hull,len),W=m.g,h=Math.random()<.5?-Math.PI/2:Math.PI/2;W.position.set(x,WL,z);W.rotation.y=h;scene.add(W);S.boats.push(W);W.userData.m=m;W.userData.home={x,z,h};W.userData.dz=dz};
-  {let n=0;for(const z of[-70,-90])for(let x=W0-4.5;x>W0-21;x-=4.4,n++){boat(x,z+(n%2?3.4:-3.4),rnd(4.6,6.6),Math.random()<.45,Math.random()<.7,z)}}
+  S.boats=[];const boat=(x,z,len,h,pf,glow,dz)=>{const hull=benchy(len,{pf:pf,glow:glow,mast:false,tree:false,dec:false}),m=dgWrap(hull,len),W=m.g;W.position.set(x,WL,z);W.rotation.y=h;scene.add(W);S.boats.push(W);W.userData.m=m;W.userData.home={x,z,h};W.userData.dz=dz;W.userData.pf=pf};
+  /* real lengths, shore end at x=-20.2 so the stern stays off the quay. ±3.4 is the measured side offset. Bow yaw alternates, and the two docks are not the same order. */
+  const pack=(z,rows,flip)=>{let end=-20.2;rows.forEach((r,i)=>{const id=r[0],len=r[1],side=r[2];if(i)end-=.6;const cx=end-len/2;end-=len;boat(cx,z+side*3.4,len,(i+flip)%2?-Math.PI/2:Math.PI/2,id,id.indexOf('kayak')<0,z)})};
+  pack(-70,[['rowboat-c42d85',3.18,1],['lake-kayak-930d0b',3.2,-1],['rowing-dinghy-022673',3.59,1],['hanga-roa-fishing-boat-f09534',7.5,-1]],0);
+  pack(-90,[['small-fishing-boat-4ac0e3',6.85,-1],['caique-fishing-boat-262c24',7.32,1],['lake-rowing-skiff-4916e7',3.81,-1],['small-fishing-boat-4ac0e3',6.85,1]],1);
   /* floating homes */
   const wc2=cvs(64,72),w2=wc2.getContext('2d'),wq=w2.createLinearGradient(0,0,0,72);wq.addColorStop(0,'#ffd99a');wq.addColorStop(1,'#d9822f');w2.fillStyle='#e8e4da';w2.fillRect(0,0,64,72);w2.fillStyle=wq;w2.fillRect(5,5,54,62);w2.fillStyle='rgba(110,50,15,.45)';w2.fillRect(5,5,10,62);w2.fillRect(49,5,10,62);w2.fillStyle='#e8e4da';w2.fillRect(30,5,4,62);w2.fillRect(5,30,54,4);const winT=tex(wc2);
   const homeM=['#8a9a92','#c9bfa6','#6f7f8e','#a35a48','#d8d4c8','#59697a'].map(c=>new THREE.MeshLambertMaterial({color:c}));const roofM=new THREE.MeshLambertMaterial({color:'#e9eef6'}),litM=new THREE.MeshBasicMaterial({map:winT});
@@ -2782,9 +2785,9 @@ function tourBuild(){const S=S3,B=riverboat(),RB=B.RB,UY=B.UY;TOUR.B=B;TOUR.tp=t
   const sit=(p,x,y,z,ry,seat)=>{p.g.position.set(x,y+seat+.08-.9*p.k,z);p.g.rotation.y=ry;p.legs.forEach(l=>l.rotation.x=-1.45);p.knees.forEach(k=>k.rotation.x=1.45);p.sat=1;p.base=p.g.position.y;return p};
   const P=o=>{const p=person(o);p.g.traverse(c=>{if(c.isMesh)c.frustumCulled=true});return p};
   /* crew */
-  const bt=add(stand(P({coat:'#1a1a1c',pants:'#1a1a1c',scarf:'#8e1b1b',hat:'none'}),-12.05,1.3,-2.7,Math.PI/2));bt.idle=true;bt.vend=1;PEOPLE.push(bt);
-  const cap=add(sit(P({coat:'#1b2638',pants:'#1b2638',hat:'cap',hatC:'#1b2638'}),6.02,UY,0,Math.PI/2,.62));cap.vend=1;cap.helm=1;for(const a of cap.arms)a.rotation.x=-.95;if(cap.elbows)for(const e of cap.elbows)e.rotation.x=-.55;
-  const bench=new THREE.Mesh(S.boxG,new THREE.MeshLambertMaterial({color:'#141012'}));bench.scale.set(.35,.45,.9);bench.position.set(6.95,1.62+.22,2.45);RB.add(bench);
+  const bt=add(stand(P({coat:'#1a1a1c',pants:'#1a1a1c',scarf:'#8e1b1b',hat:'none'}),-12.30,1.3,-2.7,Math.PI/2));bt.idle=true;bt.vend=1;PEOPLE.push(bt);
+  const cap=add(sit(P({coat:'#1b2638',pants:'#1b2638',hat:'cap',hatC:'#1b2638'}),6.02,UY,0,Math.PI/2,.46));cap.vend=1;cap.helm=1;for(const a of cap.arms)a.rotation.x=-.95;if(cap.elbows)for(const e of cap.elbows)e.rotation.x=-.55;
+  const bench=new THREE.Mesh(S.boxG,new THREE.MeshLambertMaterial({color:'#141012'}));bench.name='bellePianoBox';bench.scale.set(.35,.45,.9);bench.position.set(6.95,1.62+.22,2.45);RB.add(bench);
   const pia=add(sit(P({coat:'#141418',pants:'#141418',hat:'none'}),6.95,1.62,2.45,Math.PI/2,.45));
   const bas=add(stand(P({coat:'#2a1a12',pants:'#1a1a1c',hat:'none'}),7.7,1.62,-1.7,-Math.PI/2));const bb=new THREE.Group();const bm=new THREE.MeshLambertMaterial({color:'#7a3e1a',emissive:'#2a1206'});const b1=new THREE.Mesh(S.sphG,bm);b1.scale.set(.3,.5,.13);b1.position.y=.62;bb.add(b1);const b2=new THREE.Mesh(S.cylG,new THREE.MeshLambertMaterial({color:'#141012'}));b2.scale.set(.025,.9,.025);b2.position.y=1.4;bb.add(b2);bb.position.set(7.35,1.62,-1.55);bb.rotation.z=.12;RB.add(bb);
   const sng=add(stand(P({coat:'#6a1a22',pants:'#1a1a1c',hat:'none'}),7.35,1.62,0,-Math.PI/2));
@@ -2793,8 +2796,8 @@ function tourBuild(){const S=S3,B=riverboat(),RB=B.RB,UY=B.UY;TOUR.B=B;TOUR.tp=t
   const G=TOUR.grp;
   B.TABLES.forEach((t,i)=>{const a=add(sit(P(),t.x-.78,1.3,t.z,Math.PI/2,.47)),b=add(sit(P(),t.x+.78,1.3,t.z,-Math.PI/2,.47));G.push({kind:'table',t,ps:[a,b]});t.ps=[a,b]});
   for(const [x,z] of[[2.6,-1.8],[2.9,1.7],[5.0,-.9],[4.7,2.4]]){const c=new THREE.Group();c.position.set(x,1.33,z);CR.add(c);const a=P(),b=P();a.g.position.set(-.3,0,0);a.g.rotation.y=Math.PI/2;b.g.position.set(.3,0,0);b.g.rotation.y=-Math.PI/2;c.add(a.g,b.g);a.base=b.base=0;G.push({kind:'dance',c,ps:[a,b]})}
-  for(const [x,z,ry] of[[-9,3.75,0],[-6.2,-3.75,Math.PI],[-2,3.75,0],[0.8,-3.75,Math.PI],[-18.7,2.6,-Math.PI/2],[-11.2,3.75,.3]]){const y=x<-13.2?1.3:UY;G.push({kind:'deck',ps:[add(stand(P(),x,y,z,ry))]})}
-  for(const z of[-3.2,-2.2]){const p=add(sit(P(),-10.35,1.3,z,-Math.PI/2,.7));p.legs.forEach(l=>l.rotation.x=-1.1);p.knees.forEach(k=>k.rotation.x=1.6);G.push({kind:'bar',ps:[p]})}
+  for(const [x,z,ry] of[[-9,1.8,0],[-6.2,-1.8,Math.PI],[-2,1.8,0],[0.8,-1.8,Math.PI],[-18.7,2.6,-Math.PI/2],[-11.2,1.8,.3]]){const y=x<-13.2?1.3:UY;G.push({kind:'deck',ps:[add(stand(P(),x,y,z,ry))]})}
+  for(const z of[-3.2,-2.2]){const p=add(sit(P(),-9.85,1.3,z,-Math.PI/2,.65));p.legs.forEach(l=>l.rotation.x=-1.1);p.knees.forEach(k=>k.rotation.x=1.6);G.push({kind:'bar',ps:[p]})}
   for(const g of G)for(const p of g.ps){p.g.visible=false;TOUR.crowd.push(p)}
   /* wake behind the paddlewheel */
   const wc=cvs(64,256),wq=wc.getContext('2d');for(let i=0;i<500;i++){const y=Math.random()*256,a=(1-y/256)*.5;wq.fillStyle='rgba(235,242,255,'+(a*Math.random()).toFixed(3)+')';wq.fillRect(32+(Math.random()-.5)*(20+y*.18),y,rnd(1,4),rnd(4,14))}
@@ -2819,9 +2822,10 @@ function tourPose(s,T){const RB=TOUR.B.RB,TP=TOUR.tp,a=[0,0],b=[0,0],c=[0,0];tou
   if(TOUR.th==null)TOUR.th=th;let d=th-TOUR.th;d=((d+Math.PI*3)%(Math.PI*2))-Math.PI;TOUR.th+=d;RB.position.set(a[0],LK.WL+Math.sin(T*.9)*.035,a[1]);RB.rotation.y=TOUR.th;return d}
 function tourL(x,z){const RB=TOUR.B.RB,dx=x-RB.position.x,dz=z-RB.position.z,c=Math.cos(RB.rotation.y),s=Math.sin(RB.rotation.y);return[dx*c-dz*s,dx*s+dz*c]}
 function tourW(x,z){const RB=TOUR.B.RB,c=Math.cos(RB.rotation.y),s=Math.sin(RB.rotation.y);return[RB.position.x+x*c+z*s,RB.position.z-x*s+z*c]}
-const TR={R0:[[-19.05,-13.25,-2.72,4.1],[-19.05,-16.1,-4.1,-2.72],[-13.5,-12.4,-.8,.8],[-12.55,6.0,-3.9,3.9]],ST:[-16.6,-13.15,-4.05,-2.9],R1:[[-13.15,3.85,-4.12,4.12],[3.85,9.3,2.17,4.12],[3.85,9.3,-4.12,-2.17],[7.75,9.3,-4.12,4.12],[9.3,9.9,-3.6,3.6],[9.9,10.3,-2.4,2.4],[10.3,10.4,-1.4,1.4],[3.8,4.25,-.46,.46],[4.15,7.45,-1.86,1.86]],
-  O0:[[-19.3,-18.95,-.25,.25],[-11.6,-10.7,-4.2,-1.2],[-10.6,-10.1,-3.45,-1.95]],O1:[[6.4,7.55,-1.65,1.65],[4.15,4.85,-1.9,-1.05],[4.15,5.98,1.36,1.9],[5.98,6.3,1.1,1.42],[5.6,6.4,-.4,.4],[9.85,10.2,-.4,.4],[-12.65,-12.0,3.1,3.7],[.25,.75,3.1,3.7],[1.85,2.55,-1.95,-1.05],[1.85,2.55,1.05,1.95]]};
-(function(){for(const x of[-9.2,-6.6,-4.0,-1.4])for(const sd of[-1,1])TR.O0.push([x-1.05,x+1.05,sd>0?2.45:-3.95,sd>0?3.95:-2.45]);for(let x=-11.5;x<2;x+=3.2)for(const sd of[-1,1])TR.O1.push([x-1.15,x+1.15,sd*1.0-.3,sd*1.0+.3])})();
+/* sky-deck z stops inside the hull rail (inner face 2.65). The last R1 rect is the stair landing. */
+const TR={R0:[[-19.05,-13.25,-2.72,4.1],[-19.05,-16.1,-4.1,-2.72],[-13.5,-12.4,-.8,.8],[-12.55,6.0,-3.9,3.9]],ST:[-16.6,-13.15,-4.05,-2.9],R1:[[-13.15,3.85,-2.5,2.5],[3.85,9.3,2.17,2.5],[3.85,9.3,-2.5,-2.17],[7.75,9.3,-3.25,3.25],[9.3,9.9,-2,2],[9.9,10.3,-2,2],[10.3,10.4,-1.4,1.4],[3.8,4.25,-.46,.46],[4.15,7.45,-1.86,1.86],[-13.5,-12.4,-4.05,-2.2]],
+  O0:[[-19.3,-18.95,-.25,.25],[-11.74,-10.56,-3.78,-1.62],[-10.1,-9.6,-3.45,-1.95],[6.77,7.13,2.06,2.84]],O1:[[6.4,7.55,-1.65,1.65],[4.15,4.85,-1.9,-1.05],[4.15,5.98,.73,1.9],[5.98,6.3,1.1,1.42],[5.6,6.4,-.4,.4],[9.85,10.2,-.4,.4],[-12.65,-12.0,3.1,3.7],[.25,.75,3.1,3.7],[1.85,2.55,-1.95,-1.05],[1.85,2.55,1.05,1.95]]};
+(function(){for(const x of[-9.2,-6.6,-4.0,-1.4])for(const sd of[-1,1])TR.O0.push([x-1.02,x+1.02,sd>0?2.68:-3.42,sd>0?3.42:-2.68]);for(let x=-11.5;x<2;x+=3.2)for(const sd of[-1,1])TR.O1.push([x-.92,x+.92,sd*1.0-.42,sd*1.0+.42])})();
 function trIn(r,x,z){return x>=r[0]&&x<=r[1]&&z>=r[2]&&z<=r[3]}
 function trLv(x,z,cur){const any=(L,x,z)=>L.some(r=>trIn(r,x,z)),blk=(L)=>L.some(r=>trIn(r,x,z));
   if(cur===0){if(any(TR.R0,x,z)&&!blk(TR.O0))return 0;if(trIn(TR.ST,x,z)&&x<-16.0)return 2;return -1}
@@ -18000,6 +18004,19 @@ sfAdd=function(){};
 {const c0=chalet0;chalet0=function(x,z,rot,name,kind){const gp=c0.apply(this,arguments);if(gp&&gp.isGroup){pfHide(gp);pfFit((kind==='drink'?'hot-cocoa-stand':'christmas-market-stall')+(S3.sea.snow?(kind==='drink'?'-884f36':'-e0ebe9'):'-clear'),gp,[3.8,null,3],-1.2)}return gp}}
 /* the instanced hill firs keep their spots and sizes (scale h/2, h, h/2 of a 1×1×1 tree), only the tree changes */
 function pfInst(ims,n){propLoad('pf/'+n).then(s=>{if(!s)return;const {geo,mesh}=propUnit(s),m=mesh.material.clone();for(const im of ims){const g0=im.geometry;g0.computeBoundingBox();const b=g0.boundingBox,d=b.getSize(new THREE.Vector3()),g=geo.clone();/* the Polyfork tree fills the old tree's own box, so every instance matrix still fits */g.scale(d.x,d.y,d.z);g.translate((b.min.x+b.max.x)/2,b.min.y,(b.min.z+b.max.z)/2);im.geometry=g;im.material=m;im.instanceColor=null}})}
+/* free Polyfork pieces on the decks the crew already use. Scale 1, bottom on that floor.
+   Seat tops were measured on the mesh: chiavari 0.46, bar stool 0.65, piano bench 0.50, director's chair 0.46, park bench 0.46.
+   The Storybook steamer is the same hull, scale 1, with nobody on it and no way aboard, so it stays empty. */
+function belleFit(RB,B){const g=new THREE.Group();g.name='belleIn';RB.add(g);let n=0;const need=49;
+  const put=(id,x,y,z,ry)=>propLoad('pf/'+id).then(s=>{if(!s)return;const o=s.clone(true);o.position.set(x,y,z);o.rotation.y=ry||0;g.add(o);o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});if(++n>=need)g.userData.ready=1;return o});
+  const UY=B.UY;
+  for(const t of B.TABLES){put('bistro-table-877a6d',t.x,1.3,t.z,0);put('gilt-chiavari-chair-f62c19',t.x-.78,1.3,t.z,Math.PI/2);put('gilt-chiavari-chair-f62c19',t.x+.78,1.3,t.z,-Math.PI/2);put('table-lamp-e25998',t.x,2.05,t.z,0)}
+  put('onyx-bar-counter-run-636495',-11.15,1.3,-2.7,Math.PI/2);
+  for(const z of[-3.2,-2.2])put('bar-stool-878f03',-9.85,1.3,z,-Math.PI/2);
+  put('piano-bench-93e2b4',6.95,1.62,2.45,Math.PI/2).then(()=>{const b=RB.getObjectByName('bellePianoBox');if(b)b.visible=false});
+  put('director-s-chair-8d3b3d',6.02,UY,0,Math.PI/2);put('ship-s-wheel-7e7426',6.85,UY,0,-Math.PI/2);
+  for(let x=-11.5;x<2;x+=3.2)for(const sd of[-1,1])put('park-bench-3059dc',x,UY,sd*1,sd>0?0:Math.PI);
+  put('park-bench-3059dc',5.05,UY,1.15,0)}
 /* the Lakeside Belle keeps the decks you walk; the hull you see is the Polyfork paddle steamer.
    Its bow is +z and the Belle's bow is +x (rotation.y = +π/2 sends that +z to the Belle's +x).
    Only the hull stretches onto the old ends and the two floors. The wheels and the smoke
@@ -18010,7 +18027,7 @@ function pfInst(ims,n){propLoad('pf/'+n).then(s=>{if(!s)return;const {geo,mesh}=
     for(const n of['paddle-port','paddle-starboard']){const w=o.getObjectByName(n);if(!w)continue;const m=w.children[0];if(m)m.scale.setScalar(sy);w.position.set(Math.sign(w.position.x)*(2.6*sx+(Math.abs(w.position.x)-2.6)*sy),w.position.y*sy,w.position.z*sz)}
     const sm=o.getObjectByName('smoke'),p1=o.getObjectByName('smoke-puff-1');if(sm&&p1){sm.scale.setScalar(sy);sm.position.z=p1.position.z*(sz-sy)}
     o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});RB.add(o);
-    const clip=(s.animations||[]).find(a=>a.name==='tick');if(clip){TOUR.smx=new THREE.AnimationMixer(o);TOUR.smx.clipAction(clip).play()}});return r}}
+    const clip=(s.animations||[]).find(a=>a.name==='tick');if(clip){TOUR.smx=new THREE.AnimationMixer(o);TOUR.smx.clipAction(clip).play()}});belleFit(RB,r);return r}}
 {const u=tourUpd;tourUpd=function(dt,T){const r=u.apply(this,arguments);if(TOUR.smx)TOUR.smx.update(dt);return r}}
 /* the carousel: the old one still turns underneath (ride, lights), hidden; Polyfork's carousel stands in its place */
 {const cr=carousel;carousel=function(){const n=S3.scene.children.length,r=cr.apply(this,arguments),g=S3.scene.children[n];if(g&&g.isGroup){pfHide(g);pfFit('carousel-39cbc8',g,[11.6,null,null])}return r}}
@@ -18192,6 +18209,26 @@ function horseTick(dt){if(!dt)return;const W=new THREE.Vector3();for(const H of 
 {const cc=carCam;carCam=function(){const r=cc.apply(this,arguments);if(CAR.on&&CAR.inst&&!(ME.view==='third'&&!ME.bino))S3.cam.position.y-=.22;return r}}
 /* v179: a real cruiser (Sketchfab CC-BY) over every small boat; its Christmas lights stay. The old roof tree and wreath would float over the new cabin, so they go with the old hull */
 {const bn=benchy;benchy=function(L,o){const g=bn.apply(this,arguments),old=g.children.filter(q=>q.isMesh);
+  if(o&&o.pf){propLoad('pf/'+o.pf).then(s=>{if(!s)return;const m=s.clone(),w=new THREE.Group();
+    w.rotation.y=-Math.PI/2;/* model bow is +Z. This aims it along -X of the hull; dgWrap then turns that onto the dock, and the dock yaw picks the end. */
+    w.add(m);g.add(w);m.updateWorldMatrix(true,true);
+    const inv=new THREE.Matrix4().copy(w.matrixWorld).invert(),v=new THREE.Vector3(),min=new THREE.Vector3(9e9,9e9,9e9),max=new THREE.Vector3(-9e9,-9e9,-9e9);
+    m.traverse(n=>{if(!n.isMesh||!n.geometry)return;const nm=((n.name||'')+' '+(n.parent&&n.parent.name||'')).toLowerCase();if(/outboard|propeller|rudder/.test(nm))return;const P=n.geometry.attributes.position,M=new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),st=Math.max(1,P.count/800|0);for(let i=0;i<P.count;i+=st){v.fromBufferAttribute(P,i).applyMatrix4(M);min.min(v);max.max(v)}});
+    const c=min.clone().add(max).multiplyScalar(.5);m.position.set(-c.x,-min.y,-c.z);/* hull bottom on the water; the motor hangs below it */
+    for(const q of old)q.visible=false;g.traverse(q=>{if(q.isPoints)q.visible=false});g.userData.dockReady=1;
+    if(!o.glow||!(S3.sea&&S3.sea.xmas))return;
+    propLoad('pf/roofline-string-light-run-fa1160').then(ls=>{if(!ls)return;
+      let wire=0;ls.traverse(n=>{if(!n.isMesh||!n.geometry)return;if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();wire=Math.max(wire,n.geometry.boundingBox.max.y)});
+      const sy=.62;w.updateWorldMatrix(true,true);m.updateWorldMatrix(true,true);const inv2=new THREE.Matrix4().copy(w.matrixWorld).invert(),pts=[];
+      m.traverse(n=>{if(!n.isMesh)return;const nm=((n.name||'')+' '+(n.parent&&n.parent.name||'')).toLowerCase();if(/outboard|propeller|rudder|mast|jib|boom/.test(nm))return;const P=n.geometry.attributes.position,M=new THREE.Matrix4().multiplyMatrices(inv2,n.matrixWorld),st=Math.max(1,P.count/1200|0);for(let i=0;i<P.count;i+=st){v.fromBufferAttribute(P,i).applyMatrix4(M);pts.push(v.x,v.y,Math.abs(v.z))}});
+      let mz=0;for(let i=0;i<pts.length;i+=3)if(Math.abs(pts[i])<L*.2)mz=Math.max(mz,pts[i+2]);
+      const NB=10,by=new Array(NB).fill(-9);for(let i=0;i<pts.length;i+=3){if(Math.abs(pts[i])>L*.2||!(mz>0))continue;const k=Math.min(NB-1,(pts[i+2]/mz*NB)|0);if(pts[i+1]>by[k])by[k]=pts[i+1]}
+      let rail=NB-2;for(let k=NB-2;k>1;k--)if(by[k]>by[k+1]+.12&&by[k]>.25){rail=k;break}
+      const gy=by[rail],gz=(rail+1)/NB*mz;
+      if(!(gy>0)||!(wire>0))return;
+      let x0=9,x1=-9;for(let i=0;i<pts.length;i+=3)if(pts[i+2]>mz*.45&&pts[i+1]>gy*.5){x0=Math.min(x0,pts[i]);x1=Math.max(x1,pts[i])}
+      if(!(x1-x0>1)){x0=-L*.35;x1=L*.35}else{const span=x1-x0;x0+=span*.06;x1-=span*.06}
+      const scx=(x1-x0)/4,py=gy-wire*sy;for(const sd of[-1,1]){const q=ls.clone(true);q.scale.set(scx,sy,1);q.position.set((x0+x1)/2,py,sd*(gz+.04));q.traverse(n=>{if(n.isMesh)n.frustumCulled=false});w.add(q)}});return});return g}
   propLoad('boat_cruiser').then(s=>{if(!s)return;const m=s.clone(),K=propFit(m,[L*1.1,null,L*.33]);m.position.y-=.15*K[1];/* model keel to waterline */const w=new THREE.Group();w.rotation.y=Math.PI;/* model bow is -x */w.add(m);g.add(w);for(const q of old)q.visible=false;
     /* the old fairy dots sat on the hidden hull. A Polyfork C9 run follows the gunwale instead, and only at Christmas */
     if(!(S3.sea&&S3.sea.xmas))return;
