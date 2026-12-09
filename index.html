@@ -18022,13 +18022,17 @@ function pfInst(ims,n){propLoad('pf/'+n).then(s=>{if(!s)return;const {geo,mesh}=
 /* Storybook Park: Polyfork's "Storybook Sandbox" kit (CC BY 4.0) on its own island east of the woods, reached from the map.
    props/kit/storybook.glb holds one prototype per part, packed from the kit scene (workspace/storybook-pack/pack.py), storybook.json every placement;
    the kit's people are its Polyfork people, idling where the kit put them. Its riverboat is the River Paddle Steamer, on the kit's river. */
-const SB={X:1600,Z:0,built:false,mix:[],rides:[],cars:[],t:0,RIDE:/^(carousel|ferris-wheel|drop-tower|teacup-ride|swing-chair-ride)$/,walls:[],walk:[],lp:null,title:null,
+const SB={X:1600,Z:0,built:false,mix:[],rides:[],cars:[],t:0,RIDE:/^(carousel|ferris-wheel|drop-tower|teacup-ride|swing-chair-ride)$/,occ:null,walk:[],lp:null,title:null,
   PEOPLE:{'fairy-tale-king':'fairy-tale-king-ca3943','court-jester':'court-jester-36852c','fairy-tale-princess':'fairy-tale-princess-c225d8','young-father':'young-father-38bc0b','ride-operator':'ride-operator-9aa4cc','fun-fair-child':'child-at-the-fun-603feb','riverside-jogger':'riverside-jogger-9954ce','erhu-musician':'erhu-musician-2dc2aa','tai-chi-elder':'tai-chi-elder-d46f50','lighthouse-keeper':'lighthouse-keeper-6fff80','school-crossing-patrol':'school-crossing-patrol-b3a54f','patient-on-crutches':'patient-on-crutches-ff12cf','balloon-seller':'balloon-seller-2b40b6'},
   FLAT:/terrain|slab|road|decal|furrow|rim-run|nugget|arch/,BRIDGE:/bridge|footbridge|drawbridge/};
 function sbIn(x,z){return SB.built&&Math.abs(x-SB.X)<75&&Math.abs(z-SB.Z)<75}
 function sbBuild(){if(SB.built)return;SB.built=true;const g=new THREE.Group();g.position.set(SB.X,0,SB.Z);g.userData.nobake=1;S3.scene.add(g);SB.g=g;
   const M=(t)=>new THREE.Matrix4().compose(new THREE.Vector3(t[0],t[1],t[2]),new THREE.Quaternion(t[3],t[4],t[5],t[6]),new THREE.Vector3(t[7],t[8],t[9]));
   Promise.all([propLoad('kit/storybook'),fetch('props/kit/storybook.json?v='+BUILD).then(r=>r.json())]).then(([s,P])=>{if(!s)return;
+    /* the kit's 7 zigzag pieces stand apart over the water: re-laid as 12 that touch, each ramp tucked under the next deck (deck flat x -1.45..0.5, ramp to 1.45) */
+    {const Q={0:[0,0,0,1],180:[0,1,0,0],90:[0,.7071,0,.7071]},y=P.kinds['chinese-zigzag-bridge'][0][1];
+      P.kinds['chinese-zigzag-bridge']=[[-20.15,46.2,180],[-17.35,46.2,0],[-15.5,46.2,0],[-14.5,45.6,90],[-14.5,43.75,90],[-14.5,41.9,90],[-13.8,40.7,0],[-11.95,40.7,0],[-10.1,40.7,0],[-8.25,40.7,0],[-6.4,40.7,0],[-4.75,40.7,0]].map(([x,z,a])=>[x,y,z,...Q[a],1,1,1])}
+    const solid=[];
     for(const nd of s.children){const L=P.kinds[nd.name];if(!L)continue;const ms=L.map(M);
       /* the rides (one of each) are whole objects so their named parts can turn */
       if(SB.RIDE.test(nd.name)){const o=nd.clone();M(L[0]).decompose(o.position,o.quaternion,o.scale);o.traverse(m=>{if(m.isMesh){m.material.flatShading=true;m.material.needsUpdate=true}});g.add(o);SB.rides.push(o)}
@@ -18037,12 +18041,19 @@ function sbBuild(){if(SB.built)return;SB.built=true;const g=new THREE.Group();g.
           const dx=t[0]-rk[0],dz=t[2]-rk[2];SB.cars.push({o,x:dx*cy-dz*sy,z:dx*sy+dz*cy,h:2*Math.atan2(t[4],t[6])-yaw,v:1.55+i*.16,ph:i*1.7})})}
       else nd.traverse(m=>{if(!m.isMesh)return;m.material.flatShading=true;m.material.needsUpdate=true;const im=new THREE.InstancedMesh(m.geometry,m.material,ms.length);ms.forEach((x,i)=>im.setMatrixAt(i,x));im.frustumCulled=false;g.add(im);
         if(/terrain/.test(nd.name))(m.material.transparent?SB.water=im:SB.ground=im);else if(SB.BRIDGE.test(nd.name))SB.walk.push(im)});
-      /* shortcut: walls are each part's axis-aligned box, so turned buildings block a little more than they show; upgrade to oriented boxes if it feels wrong */
-      if(!SB.FLAT.test(nd.name)&&!SB.BRIDGE.test(nd.name)&&nd.name!=='bumper-car'){const b0=new THREE.Box3().setFromObject(nd);if(b0.max.y-b0.min.y>.7)for(const x of ms){const b=b0.clone().applyMatrix4(x);if((b.max.x-b.min.x)*(b.max.z-b.min.z)<900)SB.walls.push([b.min.x,b.max.x,b.min.z,b.max.z])}}}
+      if(!SB.FLAT.test(nd.name)&&!SB.BRIDGE.test(nd.name)&&nd.name!=='bumper-car')solid.push([nd,ms])}
     SB.hf=sbGrid(SB.ground,Math.max);SB.wf=SB.water&&sbGrid(SB.water,Math.max);g.updateMatrixWorld(true);
+    SB.occ=new Uint8Array(480*480);for(const [nd,ms] of solid)sbStamp(nd,ms);
     for(const [k,L] of Object.entries(P.people))propLoad('kit/'+SB.PEOPLE[k]).then(s=>{if(!s)return;const clip=(s.animations||[]).find(a=>a.name==='Idle');
       for(const t of L){const o=SkeletonUtils.clone(s);M(t).decompose(o.position,o.quaternion,o.scale);g.add(o);if(clip){const mx=new THREE.AnimationMixer(o);mx.clipAction(clip).play();mx.update(Math.random()*3);SB.mix.push(mx)}
-        SB.walls.push([t[0]-.3,t[0]+.3,t[2]-.3,t[2]+.3])}})})}
+        for(let x=t[0]-.3;x<=t[0]+.3;x+=.2)for(let z=t[2]-.3;z<=t[2]+.3;z+=.2)sbMark(x,z)}})})}
+/* what blocks walking is the solid you see at walking height (0.1-1.9 m over the ground), on a 0.25 m grid: a round ride blocks round, a tree at its trunk */
+function sbMark(x,z){const i=Math.floor((x+60)*4),j=Math.floor((z+60)*4);if(i>=0&&j>=0&&i<480&&j<480)SB.occ[i*480+j]=1}
+function sbStamp(nd,ms){nd.updateMatrixWorld(true);const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),p=new THREE.Vector3(),W=new THREE.Matrix4();
+  nd.traverse(m=>{if(!m.isMesh)return;const P=m.geometry.attributes.position,I=m.geometry.index,n=I?I.count:P.count,at=k=>I?I.getX(k):k;
+    for(const x of ms){W.multiplyMatrices(x,m.matrixWorld);for(let t=0;t<n;t+=3){a.fromBufferAttribute(P,at(t)).applyMatrix4(W);b.fromBufferAttribute(P,at(t+1)).applyMatrix4(W);c.fromBufferAttribute(P,at(t+2)).applyMatrix4(W);
+      const N=Math.ceil(Math.max(a.distanceTo(b),a.distanceTo(c),b.distanceTo(c))/.12);b.sub(a);c.sub(a);for(let u=0;u<=N;u++)for(let v=0;u+v<=N;v++){p.copy(a).addScaledVector(b,u/N).addScaledVector(c,v/N);
+        const h=p.y-sbAt(SB.hf,p.x+SB.X,p.z+SB.Z);if(h>.1&&h<1.9)sbMark(p.x,p.z)}}}})}
 /* the rides turn: carousel horses bob, the wheel's gondolas hang level, the drop tower climbs slowly and drops (14 s cycle) */
 function sbRides(dt){const t=SB.t+=dt;for(const o of SB.rides){const n=k=>o.getObjectByName(k);switch(o.name){
   case 'carousel':n('platform').rotation.y=t*.5;n('horses-outer').position.y=.15*Math.sin(t*2);n('horses-inner').position.y=-.15*Math.sin(t*2);break;
@@ -18067,7 +18078,7 @@ function sbAt(H,x,z){if(!H)return NaN;const N=121,lx=x-SB.X+60,lz=z-SB.Z+60,i=Ma
 function sbDeck(x,z){if(!SB.walk.length)return NaN;const r=SB.ray||(SB.ray=new THREE.Raycaster());r.set(new THREE.Vector3(x,20,z),new THREE.Vector3(0,-1,0));r.camera=S3.cam;const h=r.intersectObjects(SB.walk,false)[0];return h?h.point.y:NaN}
 function sbY(x,z){const d=sbDeck(x,z),y=sbAt(SB.hf,x,z);return isNaN(d)?(isNaN(y)?0:y):(isNaN(y)?d:Math.max(d,y-.05))}
 /* walkable: on the island, out of the river and ponds (unless on a bridge), outside the parts' boxes (arches are walked through) */
-function sbOk(x,z){const y=sbAt(SB.hf,x,z);if(isNaN(y))return false;const w=sbAt(SB.wf,x,z);if(!isNaN(w)&&w>y+.3&&isNaN(sbDeck(x,z)))return false;for(const b of SB.walls)if(x>b[0]+SB.X-.25&&x<b[1]+SB.X+.25&&z>b[2]+SB.Z-.25&&z<b[3]+SB.Z+.25)return false;return true}
+function sbOk(x,z){const y=sbAt(SB.hf,x,z);if(isNaN(y))return false;const w=sbAt(SB.wf,x,z);if(!isNaN(w)&&w>y+.3&&isNaN(sbDeck(x,z)))return false;const i=Math.floor((x-SB.X+60)*4),j=Math.floor((z-SB.Z+60)*4);for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++)if(SB.occ[(i+di)*480+j+dj])return false;return true}
 {const wc=walkClamp;walkClamp=function(p){if(!sbIn(p.x,p.z))return wc.apply(this,arguments);if(p!==V3.pos||!SB.hf)return;const q=SB.lp;/* stuck inside a box (a person walked up, or you arrived there): any step out is fine */if(!sbOk(p.x,p.z)&&q&&sbOk(q.x,q.z)){if(sbOk(p.x,q.z))p.z=q.z;else if(sbOk(q.x,p.z))p.x=q.x;else{p.x=q.x;p.z=q.z}}SB.lp={x:p.x,z:p.z}}}
 {const h=hsPorchY;hsPorchY=function(x,z){return sbIn(x,z)?sbY(x,z):h.apply(this,arguments)}}
 {const f=meFrame;meFrame=function(dt){f.apply(this,arguments);if(!SB.built)return;const here=V3.on&&sbIn(V3.pos.x,V3.pos.z),t=document.getElementById('vTitle');
