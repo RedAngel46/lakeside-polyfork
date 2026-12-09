@@ -80,3 +80,8 @@ Fridge Freezer by Polyfork (https://polyfork.dev/asset/fridge-freezer-fb9b5a), C
 Open Kitchen Shelf by Polyfork (https://polyfork.dev/asset/open-kitchen-shelf-f751de), CC BY 4.0
 Area Rug by Polyfork (https://polyfork.dev/asset/area-rug-5c56e2), CC BY 4.0
 Log Plank Bridge by Polyfork (https://polyfork.dev/asset/log-plank-bridge-a5f74f), CC BY 4.0
+Backyard Swing Set by Polyfork (https://polyfork.dev/asset/backyard-swing-set-38637e), CC BY 4.0
+Playground Slide by Polyfork (https://polyfork.dev/asset/playground-slide-8b764c), CC BY 4.0
+Teeter Totter by Polyfork (https://polyfork.dev/asset/teeter-totter-ee9c62), CC BY 4.0
+Climbing Frame by Polyfork (https://polyfork.dev/asset/climbing-frame-e917d5), CC BY 4.0
+Hammock on Posts by Polyfork (https://polyfork.dev/asset/hammock-on-posts-7d5c47), CC BY 4.0
