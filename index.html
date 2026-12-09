@@ -2046,7 +2046,7 @@ function lakeside(){const S=S3,scene=S.scene,W0=-19,WL=-.55;
     const lp=[];for(let x=W0;x>W0-len;x-=.45)lp.push(new THREE.Vector3(x,WL+.62,z+.92));S.addBulbs(lp,0xffd9a0);mirror(lp,0xffd9a0)};
   dock(-70,21);dock(-90,28);
   S.boats=[];const boat=(x,z,len,sail,lights,dz)=>{const hull=benchy(len,{mast:sail,tree:!sail&&Math.random()<.6,dec:lights||Math.random()<.75}),m=dgWrap(hull,len),W=m.g,h=Math.random()<.5?-Math.PI/2:Math.PI/2;W.position.set(x,WL,z);W.rotation.y=h;scene.add(W);S.boats.push(W);W.userData.m=m;W.userData.home={x,z,h};W.userData.dz=dz};
-  {let n=0;for(const z of[-70,-90])for(let x=W0-4.5;x>W0-21;x-=4.4,n++){boat(x,z+(n%2?2.7:-2.7),rnd(4.6,6.6),Math.random()<.45,Math.random()<.7,z)}}
+  {let n=0;for(const z of[-70,-90])for(let x=W0-4.5;x>W0-21;x-=4.4,n++){boat(x,z+(n%2?3.4:-3.4),rnd(4.6,6.6),Math.random()<.45,Math.random()<.7,z)}}
   /* floating homes */
   const wc2=cvs(64,72),w2=wc2.getContext('2d'),wq=w2.createLinearGradient(0,0,0,72);wq.addColorStop(0,'#ffd99a');wq.addColorStop(1,'#d9822f');w2.fillStyle='#e8e4da';w2.fillRect(0,0,64,72);w2.fillStyle=wq;w2.fillRect(5,5,54,62);w2.fillStyle='rgba(110,50,15,.45)';w2.fillRect(5,5,10,62);w2.fillRect(49,5,10,62);w2.fillStyle='#e8e4da';w2.fillRect(30,5,4,62);w2.fillRect(5,30,54,4);const winT=tex(wc2);
   const homeM=['#8a9a92','#c9bfa6','#6f7f8e','#a35a48','#d8d4c8','#59697a'].map(c=>new THREE.MeshLambertMaterial({color:c}));const roofM=new THREE.MeshLambertMaterial({color:'#e9eef6'}),litM=new THREE.MeshBasicMaterial({map:winT});
@@ -2976,7 +2976,7 @@ function vmZoom(f){VM.sc=Math.max(.2,Math.min(14,VM.sc*f))}
 function vmToggle(on){if(on==null)on=!VM.on;if(on&&!S3)return;const el=vmEl();VM.on=on;el.classList.toggle('show',on);if(on){if(!VM.base)VM.base=vmBase();VM.follow=true;requestAnimationFrame(vmDraw)}}
 function vmDraw(){if(!VM.on||!V3.on){if(VM.on&&!V3.on)vmToggle(false);return}requestAnimationFrame(vmDraw);const el=document.getElementById('vMap'),cv=el.querySelector('canvas'),dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   const q=cv.getContext('2d');q.setTransform(dpr,0,0,dpr,0,0);const T=performance.now()/1000,P=V3.pos;if(VM.follow){VM.cx+=(P.x-VM.cx)*.25;VM.cz+=(P.z-VM.cz)*.25}
-  VM.cx=Math.max(-2500,Math.min(typeof XR!=='undefined'&&XR.built?XR.bounds[1]:500,VM.cx));VM.cz=Math.max(-4900,Math.min(600,VM.cz));const sc=VM.sc,U=z=>(z-VM.cz)*sc+W/2,V=x=>(VM.cx-x)*sc+H/2,S=S3;
+  VM.cx=Math.max(-2500,Math.min(typeof XR!=='undefined'&&XR.built?(V3.pos.x>800&&typeof GV!=='undefined'&&GV.built?1680:XR.bounds[1]):500,VM.cx));VM.cz=Math.max(-4900,Math.min(600,VM.cz));const sc=VM.sc,U=z=>(z-VM.cz)*sc+W/2,V=x=>(VM.cx-x)*sc+H/2,S=S3;
   q.fillStyle='#d5dde6';q.fillRect(0,0,W,H);
   const B=VM.base;if(B){q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(B.c,U(B.Z0),V(B.X1),B.c.width*B.R*sc,B.c.height*B.R*sc)}
   if(sc>.75){const N=128,x0=Math.floor((VM.cx-H/2/sc)/N),x1=Math.floor((VM.cx+H/2/sc)/N),z0=Math.floor((VM.cz-W/2/sc)/N),z1=Math.floor((VM.cz+W/2/sc)/N);let made=0;for(let tx=x0;tx<=x1;tx++)for(let tz=z0;tz<=z1;tz++){const k=tx+','+tz;if(!VMT.has(k)){if(made>=3)continue;made++}const t=vmTile(tx,tz);q.drawImage(t.c,U(tz*N),V((tx+1)*N),N*sc+.6,N*sc+.6)}}
@@ -9997,9 +9997,10 @@ function kwBoard(x,z,face){const S=S3,g=new THREE.Group();g.position.set(x,0,z);
   ACTS.push(act);return {g,act}}
 /* The board's local +Z is the side you read. rotation.y = face sends that side to (sin face, 0, cos face). A north door faces you back toward −Z, so face is π. */
 function kwHouseAt(){const h=S3&&S3.homeOut;if(!h||!S3.scene)return;let face=-Math.PI/2,ox=2.2,oz=0;
-  if(typeof SR!=='undefined'&&SR.mine!=null&&SR.built&&h.x>30){const d=srLot(SR.mine);if(d.side==='n'){face=Math.PI;ox=-1.25;oz=2.2}else{face=0;ox=1.25;oz=-2.2}}
+  /* on the lawn beside the front path, away from the driveway, still facing the road */
+  if(typeof SR!=='undefined'&&SR.mine!=null&&SR.built&&h.x>30){const d=srLot(SR.mine);if(d.side==='n'){face=Math.PI;ox=-4.2;oz=1.6}else{face=0;ox=4.2;oz=-1.6}}
   const x=h.x+ox,z=h.z+oz,rec=KW.house;if(rec){rec.g.position.set(x,0,z);rec.g.rotation.y=face;rec.act.p.set(x+Math.sin(face)*.9,0,z+Math.cos(face)*.9)}else KW.house=kwBoard(x,z,face)}
-{const _b=v3Build;v3Build=function(){const r=_b.apply(this,arguments);if(!KW.market)KW.market=kwBoard(1.6,-9,0);kwHouseAt();return r}}
+{const _b=v3Build;v3Build=function(){const r=_b.apply(this,arguments);if(!KW.market)KW.market=kwBoard(2.3,-11.5,0);kwHouseAt();return r}}
 {const _a=srActs;srActs=function(){const r=_a.apply(this,arguments);try{kwHouseAt()}catch(e){}return r}}
 {const _e=srAlignEntrance;srAlignEntrance=function(slot){const r=_e.apply(this,arguments);try{if(SR.mine===slot)kwHouseAt()}catch(e){}return r}}
 function kwY(x,z){const P=KW.P,lx=x-KW.X,lz=z-KW.Z;if(!P)return 0;for(const r of P.ramps)if(lx>=r[0]&&lx<=r[1]&&lz>=r[2]&&lz<=r[3])return .05+(r[4]-.05)*((lx-r[0])/(r[1]-r[0]||1));for(const r of P.high)if(lx>=r[0]&&lx<=r[1]&&lz>=r[2]&&lz<=r[3])return r[4];return .05}
@@ -17851,8 +17852,8 @@ function campBuild(){if(CAMP.built||!XR.built)return;CAMP.built=true;const S=S3,
   /* a wooded hill behind the falls, so the cliff is the end of a slope rather than a free-standing wall */
   {const P=[],C=[],I=[],nx=40,nz=32,c=new THREE.Color();for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=1319+i*40/nx,z=216+j*28/nz,h=campHill(x,z),st=Math.abs(campHill(x,z+.5)-h)*2;P.push(x,h-.02,z);c.set(snow?'#e8edf2':st>1.1?'#8e8e86':'#b4b8a2');if(!snow&&h<.4)c.set('#b4bc98');if(!snow&&st<=1.1&&Math.sin(x*.7+1)*Math.cos(z*.6)>.35)c.set(S.sea.hue===2?'#c8b080':'#9cb07a');c.multiplyScalar(.88+.2*Math.random());C.push(c.r,c.g,c.b)}
     for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;I.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));hg.setAttribute('uv',new THREE.Float32BufferAttribute(P.flatMap((v,i)=>i%3===0?[v/4,P[i+2]/4]:[]),2));hg.setIndex(I);hg.computeVertexNormals();xrMesh(hg,new THREE.MeshLambertMaterial({vertexColors:true,map:WD.floorC?tex(WD.floorC,[1,1]):snow?null:plTexs().gra}));
-    XR.walls.push([1327,1352,218.5,236]);
     /* the old square rock blocks beside the falls are now inside the hill */for(const o of XR.g.children)if(o.isMesh&&o.geometry===S3.boxG&&Math.abs(o.position.z-221)<.01&&Math.abs(o.scale.y-8.5)<.01)o.visible=false;
+    /* the slope is campHill; the wall is only the falls sheet, and its south edge is the crest */XR.walls.push([1334.5,1343.5,214.5,217.7]);
     if(trees){const tm=new THREE.InstancedMesh(trees.geometry,trees.material,14),d=new THREE.Object3D();let n=0;for(let k=0;k<60&&n<14;k++){const x=rnd(1324,1356),z=rnd(220,236);if(Math.abs(x-1339)<4&&z<226)continue;const y=campHill(x,z);if(y<2)continue;const h=rnd(12,20);d.position.set(x,y-.3,z);d.scale.set(h*.4,h,h*.4);d.rotation.y=rnd(0,3);d.updateMatrix();firTint(tm,n);tm.setMatrixAt(n++,d.matrix)}tm.count=n;XR.g.add(tm);/* a real trunk from the hillside into the crown; the old shared crown matrix scaled a short cylinder and left it hanging */if(XR.treeStems){const sg=new THREE.CylinderGeometry(.9,1.15,1,7);sg.translate(0,.5,0);const st=new THREE.InstancedMesh(sg,XR.treeStems.material,n),sp=new THREE.Vector3(),sq=new THREE.Quaternion(),ss=new THREE.Vector3();for(let i=0;i<n;i++){tm.getMatrixAt(i,d.matrix);d.matrix.decompose(sp,sq,ss);const h=ss.y,gy=campHill(sp.x,sp.z),th=Math.max(4,h*.78);d.position.set(sp.x,gy-.05,sp.z);d.quaternion.copy(sq);d.scale.set(.16+.008*h,th,.16+.008*h);d.updateMatrix();st.setMatrixAt(i,d.matrix)}st.count=n;XR.g.add(st)}if(S3.sea.snow)XR.g.add(firSnow(tm,.004))}
     for(let k=0;k<18;k++){const x=1323+k*1.9,z=218.6+rnd(0,1.2),r=xrMesh(new THREE.DodecahedronGeometry(1,0),stone,[x,campHill(x,z+1)+.2,z+.6],[rnd(.6,1.2),rnd(.4,.8),rnd(.6,1.1)]);r.rotation.y=k}
     const top=[];for(let z=232;z>=218.5;z-=1.5)top.push([1339+.8*Math.sin(z),z]);const tw=xrPath(top,1.4,XR.poolM);const tp=tw.geometry.attributes.position;for(let k=0;k<tp.count;k++)tp.setY(k,campHill(tp.getX(k),tp.getZ(k))+.08);tw.geometry.computeVertexNormals();XR.paths.push({P:top,w:1.4,hill:1})}
@@ -17976,9 +17977,9 @@ function pfZone(o,hex){const k=new THREE.Color(hex),s=new THREE.Vector3(),v=new 
 /* the summer baskets and Fourth flags hang off the old iron lamp arm, which the lantern posts don't have */
 seaLampExtras=function(){};
 /* by the docks: boats on the beach, a picnic table and a bench; a snowman on snow days and a reindeer at Christmas on the green */
-{const ls=lakeside;lakeside=function(){const r=ls.apply(this,arguments);try{const c=S3.sea||{},put=(n,x,z,ry,rad)=>{pfPut(n,[x,0,z],ry);OBST.push({x,z,r:rad})};
-  put('camp-canoe-c65d2a',-16.6,-74,0,.5);put('lake-kayak-930d0b',-16.6,-77,0,.45);if(c.season==='summer')put('stand-up-paddleboard-92874f',-16.4,-79.5,0,.4);
-  put('heavy-timber-picnic-table-1ac060',-14,-84,Math.PI/2,1.1);put('wooden-bench-02e2c8',-16,-66,-Math.PI/2,.8);
+{const ls=lakeside;lakeside=function(){const r=ls.apply(this,arguments);try{const c=S3.sea||{},put=(n,x,z,ry,rad,y)=>{pfPut(n,[x,y||0,z],ry);OBST.push({x,z,r:rad})};
+  put('camp-canoe-c65d2a',-26,-63.8,Math.PI/2,.5,-.55);put('lake-kayak-930d0b',-33,-63.8,Math.PI/2,.45,-.55);if(c.season==='summer')put('stand-up-paddleboard-92874f',-16.4,-79.5,0,.4);
+  put('heavy-timber-picnic-table-1ac060',-14,-82.8,Math.PI/2,1.1);put('wooden-bench-02e2c8',-16,-66,-Math.PI/2,.8);
   if(c.snow)put('snowman-18c02d',11,-66,-.6,.5);if(c.xmas)put('reindeer-20ef93',1,-70,.8,.9)}catch(e){console.error('pf town',e)}return r}}
 /* Polyfork buildings: each builder still runs (doors, counters, seats, lights and collisions stay), its meshes are hidden before the town is baked, and a Polyfork building fitted to the same footprint goes in their place */
 const PF_SHOP=['corner-shop-5aec8c','french-quarter-townhouse-fd109f'],PF_ROW=['two-storey-family-house-c63c4a','townhouse-row-unit-b9544b','french-quarter-townhouse-fd109f','gabled-farmhouse-c7534f','lighthouse-keeper-s-cottage-4f6d33'],
@@ -18040,10 +18041,11 @@ function sbBuild(){if(SB.built)return;SB.built=true;const g=new THREE.Group();g.
         L.forEach((t,i)=>{const o=nd.clone();M(t).decompose(o.position,o.quaternion,o.scale);o.traverse(m=>{if(m.isMesh){m.material.flatShading=true;m.material.needsUpdate=true}});g.add(o);
           const dx=t[0]-rk[0],dz=t[2]-rk[2];SB.cars.push({o,x:dx*cy-dz*sy,z:dx*sy+dz*cy,h:2*Math.atan2(t[4],t[6])-yaw,v:1.55+i*.16,ph:i*1.7})})}
       else nd.traverse(m=>{if(!m.isMesh)return;m.material.flatShading=true;m.material.needsUpdate=true;const im=new THREE.InstancedMesh(m.geometry,m.material,ms.length);ms.forEach((x,i)=>im.setMatrixAt(i,x));im.frustumCulled=false;g.add(im);
-        if(/terrain/.test(nd.name))(m.material.transparent?SB.water=im:SB.ground=im);else if(SB.BRIDGE.test(nd.name))SB.walk.push(im)});
+        im.userData.kind=nd.name;
+        if(/terrain/.test(nd.name))(m.material.transparent?SB.water=im:SB.ground=im);else if(SB.BRIDGE.test(nd.name)){const cap=sbRailCap(m.geometry);if(cap!=null)im.userData.railAbove=cap;SB.walk.push(im)}});
       if(!SB.FLAT.test(nd.name)&&!SB.BRIDGE.test(nd.name)&&nd.name!=='bumper-car')solid.push([nd,ms])}
     SB.hf=sbGrid(SB.ground,Math.max);SB.wf=SB.water&&sbGrid(SB.water,Math.max);g.updateMatrixWorld(true);
-    SB.occ=new Uint8Array(480*480);for(const [nd,ms] of solid)sbStamp(nd,ms);
+    SB.occ=new Uint8Array(480*480);for(const [nd,ms] of solid)sbStamp(nd,ms);sbCoasterPad();sbFootJoin();sbCoverJoin();
     for(const [k,L] of Object.entries(P.people))propLoad('kit/'+SB.PEOPLE[k]).then(s=>{if(!s)return;const clip=(s.animations||[]).find(a=>a.name==='Idle');
       for(const t of L){const o=SkeletonUtils.clone(s);M(t).decompose(o.position,o.quaternion,o.scale);g.add(o);if(clip){const mx=new THREE.AnimationMixer(o);mx.clipAction(clip).play();mx.update(Math.random()*3);SB.mix.push(mx)}
         for(let x=t[0]-.3;x<=t[0]+.3;x+=.2)for(let z=t[2]-.3;z<=t[2]+.3;z+=.2)sbMark(x,z)}})})}
@@ -18075,7 +18077,34 @@ function sbGrid(im,pick){const N=121,H=new Float32Array(N*N).fill(NaN),p=im.geom
     for(let x=Math.max(-60,x0);x<=Math.min(60,x1);x++)for(let z=Math.max(-60,z0);z<=Math.min(60,z1);z++){const w0=((b.z-c.z)*(x-c.x)+(c.x-b.x)*(z-c.z))/d,w1=((c.z-a.z)*(x-c.x)+(a.x-c.x)*(z-c.z))/d,w2=1-w0-w1;if(w0<-1e-6||w1<-1e-6||w2<-1e-6)continue;const y=w0*a.y+w1*b.y+w2*c.y,i=(x+60)*N+z+60;H[i]=isNaN(H[i])?y:pick(H[i],y)}}return H}
 function sbAt(H,x,z){if(!H)return NaN;const N=121,lx=x-SB.X+60,lz=z-SB.Z+60,i=Math.floor(lx),j=Math.floor(lz);if(i<0||j<0||i>=N-1||j>=N-1)return NaN;const fx=lx-i,fz=lz-j,h=(a,b)=>H[a*N+b];
   return (h(i,j)*(1-fx)+h(i+1,j)*fx)*(1-fz)+(h(i,j+1)*(1-fx)+h(i+1,j+1)*fx)*fz}
-function sbDeck(x,z){if(!SB.walk.length)return NaN;const r=SB.ray||(SB.ray=new THREE.Raycaster());r.set(new THREE.Vector3(x,20,z),new THREE.Vector3(0,-1,0));r.camera=S3.cam;const h=r.intersectObjects(SB.walk,false)[0];return h?h.point.y:NaN}
+/* the deck is the low cluster of upward faces; the first gap above it is rail, roof and trim */
+function sbRailCap(geo){const P=geo.attributes.position,I=geo.index;if(!P||!I)return null;const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),ab=new THREE.Vector3(),ac=new THREE.Vector3(),cr=new THREE.Vector3(),bins=new Map();
+  for(let t=0;t<I.count;t+=3){a.fromBufferAttribute(P,I.getX(t));b.fromBufferAttribute(P,I.getX(t+1));c.fromBufferAttribute(P,I.getX(t+2));ab.subVectors(b,a);ac.subVectors(c,a);cr.crossVectors(ab,ac);const al=cr.length()*.5;if(al<1e-6||cr.y/(al*2)<.55)continue;const k=Math.round((a.y+b.y+c.y)/3*10)/10;bins.set(k,(bins.get(k)||0)+al)}
+  const rows=[...bins.entries()].filter(r=>r[1]>.15).sort((p,q)=>p[0]-q[0]);let i=0;while(i<rows.length-1&&rows[i+1][0]-rows[i][0]<.35)i++;return i<rows.length-1?rows[i][0]+.2:null}
+/* shortcut: the coaster pad is terrain above 4.3 m inside the track; the slope below that is the stair, leave it until that join is walked */
+function sbCoasterPad(){const im=SB.g.children.find(o=>o.userData.kind==='roller-coaster-track-run');if(!im)return;const M=new THREE.Matrix4(),p=new THREE.Vector3();let x0=99,x1=-99,z0=99,z1=-99;
+  for(let i=0;i<im.count;i++){im.getMatrixAt(i,M);p.setFromMatrixPosition(M);if(p.x<x0)x0=p.x;if(p.x>x1)x1=p.x;if(p.z<z0)z0=p.z;if(p.z>z1)z1=p.z}
+  for(let x=x0-3;x<=x1+3;x+=.25)for(let z=z0-3;z<=z1+3;z+=.25){const y=sbAt(SB.hf,x+SB.X,z+SB.Z);if(!isNaN(y)&&y>4.3)sbMark(x,z)}}
+/* the plank deck stops short of the ground at both ends; a ramp in the walk list runs from each lip out to where the ground is level with the deck */
+function sbFootJoin(){const im=SB.walk.find(m=>m.userData.kind==='suspension-footbridge');if(!im)return;
+  const M=new THREE.Matrix4();im.getMatrixAt(0,M);const o=new THREE.Vector3().setFromMatrixPosition(M),ax=new THREE.Vector3(0,0,1).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(M));ax.y=0;ax.normalize();const side=new THREE.Vector3(-ax.z,0,ax.x);
+  for(const sgn of[-1,1]){let lip=null;for(let d=0;d<20;d+=.2){const x=o.x+ax.x*sgn*d,z=o.z+ax.z*sgn*d,y=sbDeck(x+SB.X,z+SB.Z);if(isNaN(y)){if(lip)break;continue}lip={x,z,y,d}}
+    if(!lip)continue;let land=null,best=9;for(let d=lip.d+1;d<lip.d+12;d+=.1){const x=o.x+ax.x*sgn*d,z=o.z+ax.z*sgn*d,g=sbAt(SB.hf,x+SB.X,z+SB.Z);if(isNaN(g)||!sbOk(x+SB.X,z+SB.Z)){if(land)break;continue}const e=Math.abs(g-lip.y);if(e<best){best=e;land={x,z,y:g}}else if(e>best+.02)break}
+    if(!land||best>.08)continue;const w=1.6,v=new Float32Array(12),put=(i,x,y,z)=>{v[i]=x;v[i+1]=y;v[i+2]=z};
+    put(0,lip.x+side.x*w,lip.y,lip.z+side.z*w);put(3,lip.x-side.x*w,lip.y,lip.z-side.z*w);put(6,land.x-side.x*w,land.y,land.z-side.z*w);put(9,land.x+side.x*w,land.y,land.z+side.z*w);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();
+    const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xb08968,side:THREE.DoubleSide}));mesh.name='foot-ramp';SB.g.add(mesh);SB.walk.push(mesh)}}
+/* the covered bridge's steps stop above the path. A ramp slopes from each lowest tread down to the ground just outside, about a 1 in 3 slope, so the end sits on the path */
+function sbCoverJoin(){const im=SB.walk.find(m=>m.userData.kind==='covered-wooden-bridge');if(!im)return;
+  const M=new THREE.Matrix4();im.getMatrixAt(0,M);const o=new THREE.Vector3().setFromMatrixPosition(M),ax=new THREE.Vector3(0,0,1).applyQuaternion(new THREE.Quaternion().setFromRotationMatrix(M));ax.y=0;ax.normalize();const side=new THREE.Vector3(-ax.z,0,ax.x);
+  for(const sgn of[-1,1]){let lip=null;for(let d=0;d<16;d+=.1){const x=o.x+ax.x*sgn*d,z=o.z+ax.z*sgn*d,y=sbDeck(x+SB.X,z+SB.Z);if(isNaN(y)){if(lip)break;continue}const g=sbAt(SB.hf,x+SB.X,z+SB.Z);if(!isNaN(g)&&y<g+.02)continue;lip={x,z,y,d}}
+    if(!lip)continue;let g0=NaN,d0=lip.d;for(let d=lip.d+.25;d<lip.d+2;d+=.1){const x=o.x+ax.x*sgn*d,z=o.z+ax.z*sgn*d,g=sbAt(SB.hf,x+SB.X,z+SB.Z);if(isNaN(g)||!sbOk(x+SB.X,z+SB.Z))continue;g0=g;d0=d;break}
+    if(isNaN(g0)||lip.y-g0<.08)continue;const len=Math.min(3.5,Math.max(.9,(lip.y-g0)/.32));let land=null;for(let d=d0;d<=lip.d+len+.01;d+=.15){const x=o.x+ax.x*sgn*d,z=o.z+ax.z*sgn*d,g=sbAt(SB.hf,x+SB.X,z+SB.Z);if(isNaN(g)||!sbOk(x+SB.X,z+SB.Z))break;land={x,z,y:g,d}}
+    if(!land)continue;const w=1.8,v=new Float32Array(12),put=(i,x,y,z)=>{v[i]=x;v[i+1]=y;v[i+2]=z};
+    put(0,lip.x+side.x*w,lip.y,lip.z+side.z*w);put(3,lip.x-side.x*w,lip.y,lip.z-side.z*w);put(6,land.x-side.x*w,land.y,land.z-side.z*w);put(9,land.x+side.x*w,land.y,land.z+side.z*w);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();
+    const mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xb7b4ac,side:THREE.DoubleSide}));mesh.name='cover-ramp';SB.g.add(mesh);SB.walk.push(mesh)}}
+function sbDeck(x,z){if(!SB.walk.length)return NaN;const r=SB.ray||(SB.ray=new THREE.Raycaster());r.set(new THREE.Vector3(x,20,z),new THREE.Vector3(0,-1,0));r.camera=S3.cam;const hs=r.intersectObjects(SB.walk,false);for(const h of hs){const cap=h.object.userData.railAbove;if(cap!=null&&h.face){const P=h.object.geometry.attributes.position;if((P.getY(h.face.a)+P.getY(h.face.b)+P.getY(h.face.c))/3>cap)continue}return h.point.y}return NaN}
 function sbY(x,z){const d=sbDeck(x,z),y=sbAt(SB.hf,x,z);return isNaN(d)?(isNaN(y)?0:y):(isNaN(y)?d:Math.max(d,y-.05))}
 /* walkable: on the island, out of the river and ponds (unless on a bridge), outside the parts' boxes (arches are walked through) */
 function sbOk(x,z){const y=sbAt(SB.hf,x,z);if(isNaN(y))return false;const w=sbAt(SB.wf,x,z);if(!isNaN(w)&&w>y+.3&&isNaN(sbDeck(x,z)))return false;const i=Math.floor((x-SB.X+60)*4),j=Math.floor((z-SB.Z+60)*4);for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++)if(SB.occ[(i+di)*480+j+dj])return false;return true}
@@ -18163,7 +18192,22 @@ function horseTick(dt){if(!dt)return;const W=new THREE.Vector3();for(const H of 
 {const cc=carCam;carCam=function(){const r=cc.apply(this,arguments);if(CAR.on&&CAR.inst&&!(ME.view==='third'&&!ME.bino))S3.cam.position.y-=.22;return r}}
 /* v179: a real cruiser (Sketchfab CC-BY) over every small boat; its Christmas lights stay. The old roof tree and wreath would float over the new cabin, so they go with the old hull */
 {const bn=benchy;benchy=function(L,o){const g=bn.apply(this,arguments),old=g.children.filter(q=>q.isMesh);
-  propLoad('boat_cruiser').then(s=>{if(!s)return;const m=s.clone(),K=propFit(m,[L*1.1,null,L*.33]);m.position.y-=.15*K[1];/* model keel to waterline */const w=new THREE.Group();w.rotation.y=Math.PI;/* model bow is -x */w.add(m);g.add(w);for(const q of old)q.visible=false});return g}}
+  propLoad('boat_cruiser').then(s=>{if(!s)return;const m=s.clone(),K=propFit(m,[L*1.1,null,L*.33]);m.position.y-=.15*K[1];/* model keel to waterline */const w=new THREE.Group();w.rotation.y=Math.PI;/* model bow is -x */w.add(m);g.add(w);for(const q of old)q.visible=false;
+    /* the old fairy dots sat on the hidden hull. A Polyfork C9 run follows the gunwale instead, and only at Christmas */
+    if(!(S3.sea&&S3.sea.xmas))return;
+    propLoad('pf/roofline-string-light-run-fa1160').then(ls=>{if(!ls)return;
+      let wire=0;ls.traverse(n=>{if(!n.isMesh||!n.geometry)return;if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();wire=Math.max(wire,n.geometry.boundingBox.max.y)});
+      const sy=.62,v=new THREE.Vector3();w.updateWorldMatrix(true,true);m.updateWorldMatrix(true,true);const inv=new THREE.Matrix4().copy(w.matrixWorld).invert(),pts=[];
+      m.traverse(n=>{if(!n.isMesh)return;const P=n.geometry.attributes.position,M=new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),st=Math.max(1,P.count/1200|0);for(let i=0;i<P.count;i+=st){v.fromBufferAttribute(P,i).applyMatrix4(M);pts.push(v.x,v.y,Math.abs(v.z))}});
+      let mz=0;for(let i=0;i<pts.length;i+=3)if(Math.abs(pts[i])<L*.2)mz=Math.max(mz,pts[i+2]);
+      const NB=10,by=new Array(NB).fill(-9);for(let i=0;i<pts.length;i+=3){if(Math.abs(pts[i])>L*.2||!(mz>0))continue;const k=Math.min(NB-1,(pts[i+2]/mz*NB)|0);if(pts[i+1]>by[k])by[k]=pts[i+1]}
+      let rail=NB-2;for(let k=NB-2;k>1;k--)if(by[k]>by[k+1]+.22&&by[k]>.4){rail=k;break}
+      const gy=by[rail],gz=(rail+1)/NB*mz;
+      if(!(gy>0)||!(wire>0))return;g.traverse(q=>{if(q.isPoints)q.visible=false});
+      /* modelled for a roof, so the wire is dropped onto the rail and kept off the upswept stems */
+      let x0=9,x1=-9;for(let i=0;i<pts.length;i+=3)if(pts[i+2]>mz*.5&&pts[i+1]>gy*.55){x0=Math.min(x0,pts[i]);x1=Math.max(x1,pts[i])}
+      if(!(x1-x0>1)){x0=-L*.35;x1=L*.35}else{const span=x1-x0;x0+=span*.06;x1-=span*.06}
+      const scx=(x1-x0)/4,py=gy-wire*sy;for(const sd of[-1,1]){const q=ls.clone(true);q.scale.set(scx,sy,1);q.position.set((x0+x1)/2,py,sd*(gz+.04));q.traverse(n=>{if(n.isMesh)n.frustumCulled=false});w.add(q)}})});return g}}
 /* the cruiser has its own seats: the box benches go, the seat spots stay */
 {const dw=dgWrap;dgWrap=function(hull,L){const m=dw.apply(this,arguments),bx=m.B.children.filter(q=>q.isMesh&&q.geometry===S3.boxG);propLoad('boat_cruiser').then(s=>{if(s)for(const q of bx)q.visible=false});return m}}
 /* v180: Mt. Hood rendered from real elevation data (AWS Terrain Tiles / USGS, workspace/v180-review/hood.py) replaces the painted one; it is lit by the time of day */
@@ -18276,4 +18320,49 @@ function winterGear(){const c=S3.sea||{};return c.season==='winter'||!!c.snow}
 /* sled at sp turned sr; skis at kp turned kr, top leaning towards the wall (their local -z) */
 function winterPorch(g,sp,sr,kp,kr){propPut('sled',g,sp,sr,[.95,null,null]);propPut('skis',g,kp,kr,[null,1.75,null]).rotateX(-.13)}
 {const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);try{if(winterGear())winterPorch(g,[3.6,.45,6.3],.15,[5.2,.45,5.25],0)}catch(e){console.error('winter porch',e)}return g}}
+/* camp meadow to Storybook: one grass strip. The whole kit's 92 m ground is not used. */
+const GV={built:false,ready:false,ax:1360,az:160,bx:1552,bz:44,half:16,y0:0,y1:0,tJoin:1,len:1,live:[],mix:[],walls:[],marks:[],title:null,ny:1};
+function gvGeom(){GV.dx=GV.bx-GV.ax;GV.dz=GV.bz-GV.az;GV.len=Math.hypot(GV.dx,GV.dz)||1;GV.fx=GV.dx/GV.len;GV.fz=GV.dz/GV.len;GV.rx=-GV.fz;GV.rz=GV.fx}
+function gvProj(x,z){const t=Math.max(0,Math.min(1,((x-GV.ax)*GV.dx+(z-GV.az)*GV.dz)/(GV.len*GV.len)));const px=GV.ax+GV.dx*t,pz=GV.az+GV.dz*t;return {t,px,pz,d:Math.hypot(x-px,z-pz)}}
+function gvHalf(t){const start=Math.max(0,GV.tJoin-25/GV.len);if(t<=start)return GV.half;const u=(t-start)/((GV.tJoin-start)||1),s=u*u*(3-2*u);return GV.half+(2.4-GV.half)*s}
+function gvCamp(x,z){return typeof XR!=='undefined'&&XR.built&&x>=906&&x<=1384&&z>=150&&z<=xrShore(x)-2}
+function gvGround(t){if(t>=GV.tJoin&&SB.hf){const g=sbAt(SB.hf,GV.ax+GV.dx*t,GV.az+GV.dz*t);if(!isNaN(g))return g}const span=Math.min(12,Math.max(.9,Math.abs(GV.y1-GV.y0)/.32)),t0=GV.tJoin-span/GV.len;if(t<=t0)return GV.y0;const u=Math.max(0,Math.min(1,(t-t0)/((GV.tJoin-t0)||1))),s=u*u*(3-2*u);return GV.y0+(GV.y1-GV.y0)*s}
+function gvLift(t){const span=4/GV.len,t0=GV.tJoin-span;if(t<=t0)return .02;if(t>=GV.tJoin)return 0;const u=(t-t0)/span,s=u*u*(3-2*u);return .02*(1-s)}
+function gvFeet(x,z){const q=gvProj(x,z);return gvGround(q.t)+(q.d<1.7?gvLift(q.t):0)}
+/* shortcut: a step off the strip is pulled back, because past the camp box the old clamp sends x>200 into the house. Upgrade if the gap gets its own ground. */
+function gvHold(x,z){if(!GV.built||gvCamp(x,z))return false;if(SB.built&&SB.hf&&sbIn(x,z)&&sbOk(x,z))return false;const q=gvProj(x,z);return q.d<gvHalf(q.t)+.6&&q.t>0.001&&q.t<0.999}
+function gvClamp(p){const pull=()=>{const q=gvProj(p.x,p.z),h=gvHalf(q.t);if(q.d>h){const k=h/q.d;p.x=q.px+(p.x-q.px)*k;p.z=q.pz+(p.z-q.pz)*k}};pull();
+ for(const b of GV.walls){const dx=p.x-b.x,dz=p.z-b.z,c=Math.cos(b.ry),s=Math.sin(b.ry),lx=dx*c-dz*s,lz=dx*s+dz*c,hx=b.hx+.3,hz=b.hz+.3;if(Math.abs(lx)>=hx||Math.abs(lz)>=hz)continue;const px=hx-Math.abs(lx),pz=hz-Math.abs(lz);if(px<pz){const nx=Math.sign(lx)||1;p.x+=nx*c*px;p.z+=-nx*s*px}else{const nz=Math.sign(lz)||1;p.x+=nz*s*pz;p.z+=nz*c*pz}}pull()}
+function gvSpot(t,side,off){const x=GV.ax+GV.dx*t+GV.rx*side*off,z=GV.az+GV.dz*t+GV.rz*side*off;const ry=side?Math.atan2(-side*GV.rx,-side*GV.rz):Math.atan2(GV.fx,GV.fz);return {x,z,ry}}
+function gvPlace(id,x,z,ry,clip,rec){const g=new THREE.Group();g.position.set(x,gvFeet(x,z),z);g.rotation.y=ry||0;g.userData.nobake=1;GV.g.add(g);propLoad('pf/'+id).then(s=>{if(!s)return;const o=SkeletonUtils.clone(s);o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});g.add(o);GV.n=(GV.n||0)+1;if(!clip)return;const clips=s.animations||[],c=clips.find(a=>a.name===clip);if(!c)return;const mx=new THREE.AnimationMixer(o),act=mx.clipAction(c);act.play();if(rec){rec.mx=mx;rec.idle=act;const w=clips.find(a=>a.name==='Walk');rec.walk=w?mx.clipAction(w):null;rec.cur='idle';if(rec.walk)rec.walk.timeScale=.55}else GV.mix.push(mx)});return g}
+function gvPickEnd(){let best=null;for(let lx=-58;lx<=-42;lx+=2)for(let lz=28;lz<=58;lz+=2){const x=SB.X+lx,z=SB.Z+lz;if(!sbOk(x,z))continue;const y=sbY(x,z);if(Math.abs(y)>1.2)continue;const dx=x-GV.ax,dz=z-GV.az;let bad=0;for(let s=.55;s<=1;s+=.02){const px=GV.ax+dx*s,pz=GV.az+dz*s;if(!sbIn(px,pz)||isNaN(sbAt(SB.hf,px,pz)))continue;if(!sbOk(px,pz))bad++}if(bad)continue;const d=Math.hypot(x-1550,z-46)+Math.abs(y)*6;if(!best||d<best.d)best={x,z,y,d}}if(best){GV.bx=best.x;GV.bz=best.z}gvGeom();GV.tJoin=1;GV.y1=GV.y0;for(let i=1;i<=200;i++){const t=i/200,g=sbAt(SB.hf,GV.ax+GV.dx*t,GV.az+GV.dz*t);if(!isNaN(g)){GV.tJoin=t;GV.y1=g;break}}}
+function gvRibbon(halfFn,color,pave,t1,lift){const N=Math.max(2,Math.ceil(GV.len*t1/4)),V=[],I=[];for(let i=0;i<=N;i++){const t=t1*i/N,x=GV.ax+GV.dx*t,z=GV.az+GV.dz*t,y=gvGround(t)+(typeof lift==='function'?lift(t):(lift||0)),h=halfFn(t);V.push(x-GV.rx*h,y,z-GV.rz*h,x+GV.rx*h,y,z+GV.rz*h);if(i){const k=(i-1)*2;I.push(k,k+2,k+1,k+1,k+2,k+3)}}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(V,3));geo.setIndex(I);geo.computeVertexNormals();if(geo.attributes.normal.getY(0)<0){const ix=geo.index.array;for(let i=0;i<ix.length;i+=3){const a=ix[i];ix[i]=ix[i+1];ix[i+1]=a}geo.computeVertexNormals()}const m=new THREE.MeshLambertMaterial({color,side:THREE.DoubleSide});if(pave&&typeof plTexs==='function'&&plTexs().pav){m.map=plTexs().pav;m.color.set('#ffffff')}const mesh=new THREE.Mesh(geo,m);mesh.userData.nobake=1;GV.g.add(mesh);GV.ny=geo.attributes.normal.getY(0);return mesh}
+function gvMesh(){const snow=!!(S3.sea&&S3.sea.snow),t1=Math.min(1,GV.tJoin+6/GV.len);gvRibbon(gvHalf,snow?0xe8edf2:0x526348,false,t1,0);gvRibbon(t=>Math.min(1.8,gvHalf(t)),snow?0xd8dcdd:0xb2a081,true,t1,gvLift)}
+function gvFill(){const stop=Math.max(.2,GV.tJoin-.08);const put=(id,t,side,off,hx,hz)=>{if(t>=stop)return;const p=gvSpot(t,side,off);gvPlace(id,p.x,p.z,p.ry);GV.marks.push({x:p.x,z:p.z,hx:hx||.4,hz:hz||.4,ry:p.ry});if(hx)GV.walls.push({x:p.x,z:p.z,ry:p.ry,hx,hz})};
+ put('north-pole-sign-post-a91f4d',.30,-1,4.2,.3,.2);put('candy-cane-arch-c17ce3',.34,0,0,0,0);put('letters-to-santa-mailbox-f223e5',.36,1,4,.35,.4);
+ put('hot-cocoa-stand-884f36',.40,1,5,2,2);put('candy-shop-39a917',.40,-1,5,2,2);put('garland-lamp-post-af02f0',.43,-1,3.5,.25,.25);put('snowman-18c02d',.44,-1,8,0,0);
+ put('ornament-shop-de2663',.48,1,5,2,2);put('christmas-lights-shop-62612d',.48,-1,7,4,4);put('village-christmas-tree-54277a',.52,1,9,.5,.5);
+ put('candy-cane-arch-c17ce3',.56,0,0,0,0);put('garland-lamp-post-af02f0',.58,1,3.5,.25,.25);
+ put('santa-s-workshop-58f43b',.64,1,7,6,4);put('reindeer-stable-ea3fc0',.64,-1,7,4,4);put('big-wrapped-present-57b639',.68,1,11,0,0);put('wrapped-present-pile-b2ddd9',.68,-1,10,0,0);
+ put('santa-s-sleigh-f1a047',.70,1,6,1,1.8);put('kids-snow-fort-c31153',.72,-1,9,1.4,1.15);
+ const folk=[['santa-0e0332',.64,1,3.4],['mrs-claus-e8be40',.40,1,3.3],['kid-in-a-puffy-c6164a',.72,-1,6.2],['elf-toymaker-6f2ad7',.64,-1,3.4],['caroler-e0234a',.48,1,3.3]];
+ for(const [id,t,side,off] of folk){if(t>=stop)continue;const p=gvSpot(t,side,off);gvPlace(id,p.x,p.z,p.ry,'Idle')}
+ const pine=S3.sea&&S3.sea.snow?'pine-snow':'tall-pine-tree-ab4108';
+ for(const [t,side] of [[.18,1],[.22,-1],[.76,1],[.80,-1]]){if(t>=stop)continue;const p=gvSpot(t,side,14);gvPlace(pine,p.x,p.z,p.ry);GV.walls.push({x:p.x,z:p.z,ry:0,hx:.45,hz:.45})}
+ const herd=[['reindeer-20ef93',.55,-1,12,2.4,.4],['reindeer-20ef93',.58,1,12,2.4,.4],['forest-rabbit-ea2da0',.24,-1,9,3,.35],['forest-rabbit-ea2da0',.28,1,8,3,.35],['forest-rabbit-ea2da0',.78,-1,11,3,.35],['red-fox-5c3bc0',.20,1,11,3.5,.45],['red-fox-5c3bc0',.82,-1,12,3.5,.45],['forest-deer-fe648d',.16,-1,12,4,.4],['forest-deer-fe648d',.76,1,12,4,.4],['wild-horse-047e93',.12,-1,13,3.5,.5],['wild-horse-047e93',.84,1,13,3.5,.5]];
+ for(const [id,t,side,off,rad,spd] of herd){if(t>=stop-.02)continue;const p=gvSpot(t,side,off),home={x:p.x,z:p.z},rec={home,rad,spd,t:1+Math.random()*3,mode:'idle',tx:p.x,tz:p.z};rec.g=gvPlace(id,p.x,p.z,p.ry,'Idle',rec);GV.live.push(rec)}}
+function gvBoot(){if(GV.built)return;GV.built=true;gvGeom();GV.g=new THREE.Group();GV.g.userData.nobake=1;S3.scene.add(GV.g);sbBuild();const wait=()=>{if(!SB.hf){setTimeout(wait,250);return}try{gvPickEnd();gvMesh();gvFill();GV.ready=true}catch(e){console.error('village',e)}};wait()}
+function gvTick(dt){if(!GV.built||!V3.on||!V3.pos)return;const P=V3.pos,title=document.getElementById('vTitle'),on=gvHold(P.x,P.z);if(on){if(GV.title==null)GV.title=title.textContent;title.textContent='Christmas Village'}else if(GV.title!=null&&!(SB.built&&sbIn(P.x,P.z))){title.textContent=GV.title;GV.title=null}
+ for(const a of GV.live){if(!a.g)continue;const p=a.g.position;let vx=0,vz=0;const dxp=p.x-P.x,dzp=p.z-P.z,dp=Math.hypot(dxp,dzp);
+  if(dp<2&&dp>.05){vx=dxp/dp*.7;vz=dzp/dp*.7;a.mode='walk'}else if(a.mode!=='walk'){a.t-=dt;if(a.t<=0){const ang=Math.random()*6.28,dist=Math.random()*a.rad;a.tx=a.home.x+Math.cos(ang)*dist;a.tz=a.home.z+Math.sin(ang)*dist;a.mode='walk'}}
+  else{const dx=a.tx-p.x,dz=a.tz-p.z,d=Math.hypot(dx,dz);if(d<.25){a.mode='idle';a.t=2+Math.random()*4}else{vx=dx/d*a.spd;vz=dz/d*a.spd}}
+  p.x+=vx*dt;p.z+=vz*dt;let hx=p.x-a.home.x,hz=p.z-a.home.z,hd=Math.hypot(hx,hz);if(hd>a.rad){p.x=a.home.x+hx/hd*a.rad;p.z=a.home.z+hz/hd*a.rad}
+  const q=gvProj(p.x,p.z);if(q.d<3.2){const k=3.2/Math.max(q.d,.001);p.x=q.px+(p.x-q.px)*k;p.z=q.pz+(p.z-q.pz)*k}else if(q.d>gvHalf(q.t)-.4){const k=(gvHalf(q.t)-.4)/Math.max(q.d,.001);p.x=q.px+(p.x-q.px)*k;p.z=q.pz+(p.z-q.pz)*k}
+  p.y=gvFeet(p.x,p.z);if(vx||vz){a.g.rotation.y=Math.atan2(vx,vz);if(a.cur!=='walk'&&a.walk){a.walk.reset().fadeIn(.25).play();if(a.idle)a.idle.fadeOut(.25);a.cur='walk'}}else if(a.cur!=='idle'&&a.idle){a.idle.reset().fadeIn(.25).play();if(a.walk)a.walk.fadeOut(.25);a.cur='idle'}if(a.mx)a.mx.update(dt)}
+ for(const m of GV.mix)m.update(dt)}
+{const b=wdBuild;wdBuild=function(){const r=b.apply(this,arguments);try{gvBoot()}catch(e){console.error('village',e)}return r}}
+{const wc=walkClamp;walkClamp=function(p){if(GV.built&&gvHold(p.x,p.z)){gvClamp(p);return}return wc.apply(this,arguments)}}
+{const h=hsPorchY;hsPorchY=function(x,z){if(GV.built&&gvHold(x,z))return gvFeet(x,z);return h.apply(this,arguments)}}
+{const f=meFrame;meFrame=function(dt){const r=f.apply(this,arguments);gvTick(dt);return r}}
+{const draw=vmDraw;vmDraw=function(){draw.apply(this,arguments);if(!VM.on||!GV.built)return;const el=document.getElementById('vMap'),cv=el?.querySelector('canvas');if(!cv)return;const q=cv.getContext('2d'),W=cv.clientWidth,H=cv.clientHeight,sc=VM.sc,U=z=>(z-VM.cz)*sc+W/2,V=x=>(VM.cx-x)*sc+H/2;q.strokeStyle='#6f8f55';q.lineWidth=Math.max(4,GV.half*sc*.35);q.lineCap='round';q.beginPath();q.moveTo(U(GV.az),V(GV.ax));q.lineTo(U(GV.bz),V(GV.bx));q.stroke();q.strokeStyle='#efe6cf';q.lineWidth=Math.max(2,3.2*sc);q.beginPath();q.moveTo(U(GV.az),V(GV.ax));q.lineTo(U(GV.bz),V(GV.bx));q.stroke();q.fillStyle='#8a4b35';for(const m of GV.marks){q.save();q.translate(U(m.z),V(m.x));q.rotate(-m.ry);q.fillRect(-m.hz*sc,-m.hx*sc,m.hz*2*sc,m.hx*2*sc);q.restore()}q.font='600 12px system-ui';q.textAlign='center';const tx=GV.ax+GV.dx*.5,tz=GV.az+GV.dz*.5;q.fillStyle='rgba(20,38,30,.82)';q.fillRect(U(tz)-62,V(tx)-28,124,18);q.fillStyle='#fff3d4';q.fillText('Christmas Village',U(tz),V(tx)-15)}}
 </script></body></html>

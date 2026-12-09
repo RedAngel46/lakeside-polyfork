@@ -27,6 +27,7 @@ Red Fox by Polyfork (https://polyfork.dev/asset/red-fox-5c3bc0), CC BY 4.0
 Reindeer by Polyfork (https://polyfork.dev/asset/reindeer-20ef93), CC BY 4.0
 Rink Board Run by Polyfork (https://polyfork.dev/asset/rink-board-run-59a111), CC BY 4.0
 River Paddle Steamer by Polyfork (https://polyfork.dev/asset/river-paddle-steamer-9984d3), CC BY 4.0
+Roofline String Light Run by Polyfork (https://polyfork.dev/asset/roofline-string-light-run-fa1160), CC BY 4.0
 Single-Storey Ranch House by Polyfork (https://polyfork.dev/asset/single-storey-ranch-house-3880ea), CC BY 4.0
 Snowman by Polyfork (https://polyfork.dev/asset/snowman-18c02d), CC BY 4.0
 Snowy Owl by Polyfork (https://polyfork.dev/asset/snowy-owl-9e83d6), CC BY 4.0
@@ -106,3 +107,22 @@ Nature & Forest (https://polyfork.dev/kit/nature-forest-kit-f29d6a)
 Cozy Farm (https://polyfork.dev/kit/cozy-farm-cc979f)
 Kids' Snow Fort from Christmas Village (https://polyfork.dev/asset/kids-snow-fort-c31153)
 Free child characters: Village child, Neighborhood Child, Waving Child, Beginner Kid Skater, Scooter Kid, Schoolkid, Kite Kid, Kid with a Flashlight, Child at the fun fair, Pupil Girl (each https://polyfork.dev/asset/<id>, CC BY 4.0)
+Christmas village on the camp-to-Storybook path (free kit parts, not the 92 m ground), CC BY 4.0:
+Candy Shop by Polyfork (https://polyfork.dev/asset/candy-shop-39a917), CC BY 4.0
+Christmas Lights Shop by Polyfork (https://polyfork.dev/asset/christmas-lights-shop-62612d), CC BY 4.0
+Ornament Shop by Polyfork (https://polyfork.dev/asset/ornament-shop-de2663), CC BY 4.0
+Santa's Workshop by Polyfork (https://polyfork.dev/asset/santa-s-workshop-58f43b), CC BY 4.0
+Reindeer Stable by Polyfork (https://polyfork.dev/asset/reindeer-stable-ea3fc0), CC BY 4.0
+Santa's Sleigh by Polyfork (https://polyfork.dev/asset/santa-s-sleigh-f1a047), CC BY 4.0
+Candy Cane Arch by Polyfork (https://polyfork.dev/asset/candy-cane-arch-c17ce3), CC BY 4.0
+North Pole Sign Post by Polyfork (https://polyfork.dev/asset/north-pole-sign-post-a91f4d), CC BY 4.0
+Big Wrapped Present by Polyfork (https://polyfork.dev/asset/big-wrapped-present-57b639), CC BY 4.0
+Wrapped Present Pile by Polyfork (https://polyfork.dev/asset/wrapped-present-pile-b2ddd9), CC BY 4.0
+Letters-to-Santa Mailbox by Polyfork (https://polyfork.dev/asset/letters-to-santa-mailbox-f223e5), CC BY 4.0
+Garland Lamp Post by Polyfork (https://polyfork.dev/asset/garland-lamp-post-af02f0), CC BY 4.0
+Wild Horse by Polyfork (https://polyfork.dev/asset/wild-horse-047e93), CC BY 4.0
+Santa by Polyfork (https://polyfork.dev/asset/santa-0e0332), CC BY 4.0
+Mrs Claus by Polyfork (https://polyfork.dev/asset/mrs-claus-e8be40), CC BY 4.0
+Kid in a Puffy Coat by Polyfork (https://polyfork.dev/asset/kid-in-a-puffy-c6164a), CC BY 4.0
+Elf Toymaker by Polyfork (https://polyfork.dev/asset/elf-toymaker-6f2ad7), CC BY 4.0
+Caroler by Polyfork (https://polyfork.dev/asset/caroler-e0234a), CC BY 4.0
