@@ -74,3 +74,8 @@ Stone Fire Pit by Polyfork (https://polyfork.dev/asset/stone-fire-pit-4136b0), C
 Basalt Boulder by Polyfork (https://polyfork.dev/asset/basalt-boulder-a1929c), CC BY 4.0
 Wooden Runner Sled by Polyfork (https://polyfork.dev/asset/wooden-runner-sled-30bcc1), CC BY 4.0
 Ski and Pole Stack by Polyfork (https://polyfork.dev/asset/ski-and-pole-stack-9d4d53), CC BY 4.0
+Kitchen Island by Polyfork (https://polyfork.dev/asset/kitchen-island-47f4c8), CC BY 4.0
+Hob by Polyfork (https://polyfork.dev/asset/hob-01fe88), CC BY 4.0
+Fridge Freezer by Polyfork (https://polyfork.dev/asset/fridge-freezer-fb9b5a), CC BY 4.0
+Open Kitchen Shelf by Polyfork (https://polyfork.dev/asset/open-kitchen-shelf-f751de), CC BY 4.0
+Area Rug by Polyfork (https://polyfork.dev/asset/area-rug-5c56e2), CC BY 4.0

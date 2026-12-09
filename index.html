@@ -17768,8 +17768,11 @@ function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);X
   for(const w of[-4.6,4.6]){propPut('Rockingchair_01',g,[-5.35,0,w],-Math.PI/2,[.7,null,null],propOld(g,()=>{B(xrMat('#8a5a34'),-5.4,.45,w,.6,.08,.6);B(xrMat('#8a5a34'),-5.1,.75,w,.08,.6,.6)}));campAct('porch'+i+w,cx-5.6,cz+w,'🪑 Sit on the porch',()=>campSit(cx-5.4,cz+w,-Math.PI/2,.5))}
   if(winterGear())winterPorch(g,[-5.7,0,-2],Math.PI/2,[-4.85,0,2],-Math.PI/2);
   /* kitchen along the back wall: counter, stove with burners, fridge, shelf */
-  campFront(B(xrMat('#6f4c32'),3.95,.47,-4,.8,.94,3.4),'cab');B(xrMat('#d8d0c0'),3.95,.96,-4,.86,.06,3.5);B(xrMat('#26282a'),3.95,.99,-4.6,.7,.02,.9);for(const d of[-.2,.2])for(const e of[-.2,.2])B(xrMat('#555'),3.8+d,1.01,-4.6+e,.18,.01,.18);campFront(B(white,4.05,1.0,-5.55,.8,2,.8),'fridge');B(dark,4.2,1.9,-3.4,.3,.05,1.6);
-  for(let k=0;k<4;k++)B(xrMat(['#b3121c','#e8c66e','#2e5a3a','#efe8da'][k]),4.2,2.02,-4+k*.3,.18,.18,.12);
+  /* Polyfork pieces (front +z) turned to face the room (-x); each box stand-in stays until its model loads */
+  const K=-Math.PI/2;propPut('pf/kitchen-island-47f4c8',g,[3.95,0,-3.7],K,[2.8,.94,.8],propOld(g,()=>{campFront(B(xrMat('#6f4c32'),3.95,.47,-4,.8,.94,3.4),'cab');B(xrMat('#d8d0c0'),3.95,.96,-4,.86,.06,3.5)}));
+  propPut('pf/hob-01fe88',g,[3.85,.94,-4.4],K,[.7,null,.55],propOld(g,()=>{B(xrMat('#26282a'),3.95,.99,-4.6,.7,.02,.9);for(const d of[-.2,.2])for(const e of[-.2,.2])B(xrMat('#555'),3.8+d,1.01,-4.6+e,.18,.01,.18)}));
+  propPut('pf/fridge-freezer-fb9b5a',g,[4.05,0,-5.55],K,[.75,2,.7],propOld(g,()=>campFront(B(white,4.05,1.0,-5.55,.8,2,.8),'fridge')));
+  propPut('pf/open-kitchen-shelf-f751de',g,[4.2,1.75,-3.4],K,[1.6,null,.3],propOld(g,()=>{B(dark,4.2,1.9,-3.4,.3,.05,1.6);for(let k=0;k<4;k++)B(xrMat(['#b3121c','#e8c66e','#2e5a3a','#efe8da'][k]),4.2,2.02,-4+k*.3,.18,.18,.12)}));
   const pot=xrMesh(new THREE.CylinderGeometry(.18,.16,.2,12),xrMat('#2a2a2a'),[3.85,1.1,-4.4],null,g);
   campAct('cook'+i,cx+3,cz-4.2,'🍳 Cook dinner for everyone',()=>campCook(i),1.4);
   /* dining table for six */
@@ -17792,7 +17795,7 @@ function campChalet(i,cx,cz){const g=new THREE.Group();g.position.set(cx,0,cz);X
   for(const u of[-2.2,-1.5,-.8])campAct('sofa'+i+u,cx+u,cz+4.6,'🛋️ Sit on the couch',()=>campSit(cx+u,cz+5.3,Math.PI,.5,{sofa:i}),.75);
   campAct('sofaLie'+i,cx-1.5,cz+4.4,'🛋️ Stretch out on the couch',()=>campLie(cx-2.5,cz+5.4,1,0,.5,[cx-1.5,cz+4.4],false,'🛋️ You stretch out on the couch · walk to get up'),.9);
   propPut('ArmChair_01',g,[-3.3,0,2.65],Math.PI,[.9,null,null],propOld(g,()=>{B(sofa,-3.3,.3,2.6,.85,.5,.85);B(sofa,-3.3,.75,2.95,.85,.5,.18)}));campAct('arm'+i,cx-3.3,cz+2.0,'🪑 Sit in the armchair',()=>campSit(cx-3.3,cz+2.55,Math.PI,.5),.8);
-  propPut('coffee_table',g,[-1.5,0,4.1],0,[1.1,.45,.6],propOld(g,()=>B(tw,-1.5,.4,4.1,1.1,.06,.6)));xrMesh(new THREE.CylinderGeometry(1.5,1.5,.01,24),xrMat('#7a2a2a'),[-1.5,.02,3.9],null,g);
+  propPut('coffee_table',g,[-1.5,0,4.1],0,[1.1,.45,.6],propOld(g,()=>B(tw,-1.5,.4,4.1,1.1,.06,.6)));propPut('pf/area-rug-5c56e2',g,[-1.5,.05,3.9],0,[3,.04,2.2],[xrMesh(new THREE.CylinderGeometry(1.5,1.5,.01,24),xrMat('#7a2a2a'),[-1.5,.02,3.9],null,g)]);
   B(xrMat('#202020'),-3.9,.55,-5.4,.7,1.1,.6);B(new THREE.MeshBasicMaterial({color:'#ff9a3a'}),-3.58,.5,-5.4,.02,.4,.4);B(xrMat('#202020'),-3.9,2.4,-5.4,.18,2.6,.18);
   B(warm,1,2.95,-3.6,.4,.12,.4);B(warm,-1.5,2.95,4.2,.4,.12,.4);B(warm,3.3,2.95,1.2,.4,.12,.4);
   const L=new THREE.Vector3(cx,2.5,cz);S3.glowAt(L,5,0xffc080,.25);
