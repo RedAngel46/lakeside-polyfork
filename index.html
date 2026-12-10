@@ -2435,6 +2435,41 @@ function treeSplit(im){if(!im||im.userData.split||!im.count)return;im.userData.s
   im.visible=false;im.count=0}
 function treeFar(){const P=S3.cam.position,card=treeMat();for(const c of TREE.cells){const d=Math.hypot(c.x-P.x,c.z-P.z)-c.r;if(d>500){if(c.m.visible)c.m.visible=false;continue}if(!c.m.visible)c.m.visible=true;if(d>240){if(c.m.geometry!==c.cheap){c.m.geometry=c.cheap;c.m.material=card;c.m.castShadow=false}}else if(c.m.geometry!==c.pine){c.m.geometry=c.pine;c.m.material=c.pineM;c.m.castShadow=c.sh}}
   const x=V3.pos.x,z=V3.pos.z;if(typeof SB!=='undefined'&&SB.g)SB.g.visible=Math.hypot(x-SB.X,z-SB.Z)<400;if(typeof KW!=='undefined'&&KW.g)KW.g.visible=Math.hypot(x-KW.X,z-KW.Z)<560}
+/* shortcut: scenery that holds still skips the per-frame matrix walk and is put back within 2 s if its pose changes, set userData.mxMove on anything that must never freeze */
+function v3MxSame(o){const a=o.userData.mxK;if(!a)return false;const p=o.position,q=o.quaternion,s=o.scale;return a[0]===p.x&&a[1]===p.y&&a[2]===p.z&&a[3]===q.x&&a[4]===q.y&&a[5]===q.z&&a[6]===q.w&&a[7]===s.x&&a[8]===s.y&&a[9]===s.z}
+function v3MxSave(o){const u=o.userData;let a=u.mxK;if(!a)a=u.mxK=new Float64Array(10);const p=o.position,q=o.quaternion,s=o.scale;a[0]=p.x;a[1]=p.y;a[2]=p.z;a[3]=q.x;a[4]=q.y;a[5]=q.z;a[6]=q.w;a[7]=s.x;a[8]=s.y;a[9]=s.z}
+function v3MxKeep(){const S=S3,k=new Map(),add=(o,v)=>{if(o)k.set(o,v)};
+  add(S.sky,2);add(S.hand,2);add(S.carRot,1);add(S.star,1);add(S.starG,1);add(S.tourBoat,1);
+  (S.ships||[]).forEach(o=>add(o,1));(S.horses||[]).forEach(o=>add(o,1));(S.boats||[]).forEach(o=>add(o,2));
+  if(typeof DG!=='undefined'&&DG.m)add(DG.m.g,2);
+  if(typeof PEOPLE!=='undefined')for(const p of PEOPLE.concat(typeof WALKERS!=='undefined'?WALKERS:[]))if(p&&p.g)p.g.userData.person=1;
+  if(typeof ME!=='undefined'&&ME.av&&ME.av.g)ME.av.g.userData.person=1;
+  if(typeof XR!=='undefined'&&XR.rides)for(const r of XR.rides)add(r.g,2);
+  if(typeof CAMP!=='undefined'&&CAMP.swings){for(const s of CAMP.swings){add(s.piv,1);add(s.pn,1)}if(CAMP.seesaw){add(CAMP.seesaw.plank,1);add(CAMP.seesaw.bp,1)}if(CAMP.fire&&CAMP.fire.fl)for(const m of CAMP.fire.fl)add(m,1);for(const c of CAMP.chalets||[])for(const d of c.doors||[])add(d[0],1)}
+  if(typeof SB!=='undefined'){for(const o of SB.rides||[])add(o,2);for(const a of SB.cars||[])add(a.o,2)}
+  if(typeof CAR!=='undefined'&&CAR.my&&CAR.my.m)add(CAR.my.m.g,2);
+  if(typeof CARS!=='undefined')for(const c of CARS.values())if(c.m)add(c.m.g,2);
+  if(typeof HORSES!=='undefined')for(const h of HORSES)if(h.r&&h.r.g)add(h.r.g,2);
+  S.mxKeep=k}
+function v3MxKind(o){if(o.isBone||o.isSkinnedMesh||o.isCamera||o.isLight)return 1;const u=o.userData;if(u&&(u.person||u.home||u.mxMove))return 2;const k=S3.mxKeep&&S3.mxKeep.get(o);return k||0}
+function v3MxMark(o,under){if(o===S3.scene){const ch=o.children;for(let i=0;i<ch.length;i++)v3MxMark(ch[i],false);o.userData.mxStill=0;return true}
+  const u=o.userData;let kind=under?2:v3MxKind(o);if(!kind&&u.mxLive)kind=1;if(!kind&&u.mxK&&!v3MxSame(o)){u.mxLive=1;kind=1}
+  const ch=o.children;let kid=false;for(let i=0;i<ch.length;i++)if(v3MxMark(ch[i],kind===2))kid=true;
+  if(kind){o.matrixAutoUpdate=true;u.mxStill=0;v3MxSave(o);return true}
+  if(!u.mxK){v3MxSave(o);u.mxStill=0;return true}
+  if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}
+  u.mxStill=kid?0:1;u.mxN=ch.length;if(u.mxStill)S3.mxStillN++;return kid}
+function v3MxSkin(o){if(o.bindMode==='attached')o.bindMatrixInverse.copy(o.matrixWorld).invert();const u=o.userData;if(u.mxSkin)return;o.boundingSphere=null;if(o.geometry&&o.geometry.attributes&&o.geometry.attributes.position)o.computeBoundingSphere();u.mxSkin=1}
+function v3Mx(o,force){const u=o.userData;if(u.mxStill&&!force){if((u.mxN|0)===o.children.length)return;u.mxStill=0;S3.mxDirty=1}
+  if(o.matrixAutoUpdate)o.updateMatrix();let f=force;
+  if(o.matrixWorldNeedsUpdate||f){if(o.matrixWorldAutoUpdate!==false){if(o.parent===null)o.matrixWorld.copy(o.matrix);else o.matrixWorld.multiplyMatrices(o.parent.matrixWorld,o.matrix)}o.matrixWorldNeedsUpdate=false;f=true}
+  if(o.isSkinnedMesh){if(o.bindMode==='attached')o.bindMatrixInverse.copy(o.matrixWorld).invert();if(!u.mxSkin)S3.mxSkin.push(o)}
+  const ch=o.children;for(let i=0,n=ch.length;i<n;i++)v3Mx(ch[i],f)}
+/* a model that arrives under something already frozen, however deep, gets its world position in this same call */
+function v3MxHook(){if(THREE.Object3D.prototype.add.mxLate)return;const add0=THREE.Object3D.prototype.add;const add=function(){const n=this.children.length;const r=add0.apply(this,arguments);if(this.children.length===n)return r;let p=this,still=0;while(p){if(p.userData&&p.userData.mxStill){still=1;break}p=p.parent}if(!still)return r;S3.mxDirty=1;const ch=this.children;for(let i=n;i<ch.length;i++)ch[i].updateMatrixWorld(true);return r};add.mxLate=1;THREE.Object3D.prototype.add=add}
+function v3MxFrame(){v3MxHook();const S=S3,now=performance.now();if(!S.mxT0)S.mxT0=now;if(now-S.mxT0<4000){S.scene.updateMatrixWorld();return}
+  if(!S.mxAt||S.mxDirty||now-S.mxAt>2000||S.mxSceneN!==S.scene.children.length){S.mxStillN=0;v3MxKeep();v3MxMark(S.scene,false);const dyn=[],ch=S.scene.children;for(let i=0;i<ch.length;i++)if(!ch[i].userData.mxStill)dyn.push(ch[i]);S.mxDyn=dyn;S.mxSceneN=ch.length;S.scene.updateMatrixWorld(true);S.scene.traverse(o=>{if(o.isSkinnedMesh&&!o.userData.mxSkin)v3MxSkin(o)});S.mxAt=now;S.mxDirty=0;return}
+  S.mxSkin=[];const dyn=S.mxDyn;for(let i=0;i<dyn.length;i++)v3Mx(dyn[i],false);const roots=S.scene.children;for(let i=0;i<roots.length;i++){const o=roots[i],u=o.userData;if(u.mxStill&&(u.mxN|0)!==o.children.length){u.mxStill=0;S.mxDirty=1;v3Mx(o,false)}}for(let i=0;i<S.mxSkin.length;i++)v3MxSkin(S.mxSkin[i])}
 function v3CullInit(){for(const p of PEOPLE.concat(WALKERS)){p.g.userData.person=1;try{pMerge(p)}catch(e){console.error('pMerge',e)}}let nb=0;for(const o of S3.scene.children)if(o.userData.bake)nb+=v3Bake(o);CULL.baked=nb;CULL.fr=new THREE.Frustum();CULL.pm=new THREE.Matrix4();CULL.sp=new THREE.Sphere();const S=S3,skip=new Set([S.water,S.ground,S.sky,S.hand,S.snowP,S.steamP,S.smokeP,S.bulbPts].filter(Boolean));(S.ships||[]).forEach(x=>skip.add(x));(S.lakeSkip||[]).forEach(x=>skip.add(x));
   const pp=new Map();for(const p of PEOPLE.concat(WALKERS))pp.set(p.g,p);const box=new THREE.Box3(),c=new THREE.Vector3();CULL.list=[];CULL.refl=[];
   for(const o of S.scene.children){if(skip.has(o)||o.userData.treeCell||o.isLight||o.isCamera||o.isPoints)continue;const p=pp.get(o);
@@ -3074,7 +3109,7 @@ function v3Frame(now){if(!V3.on)return;requestAnimationFrame(v3Frame);const S=S3
   v3HandUpd(dt,T);
   /* bubble */
   if(BUB&&T<BUB.t){S.cam.updateMatrixWorld();const v=new THREE.Vector3();BUB.p.g.getWorldPosition(v);v.y+=2.05*BUB.p.k;const d=v.distanceTo(S.cam.position);v.project(S.cam);if(v.z<1&&d<18){vBubEl.style.display='block';vBubEl.style.left=((v.x+1)/2*innerWidth)+'px';vBubEl.style.top=((1-v.y)/2*innerHeight)+'px';vBubEl.style.opacity=Math.min(1,(BUB.t-T)*3)}else vBubEl.style.display='none'}else vBubEl.style.display='none';
-  if(typeof mpFrame==='function'){mpFrame(dt,T);if(MP.ok)mpPos(false)}ambFrame(dt,T);hsFrame(dt,T);v3Cull();v3Adapt(dt);gqFrame(dt);S.scene.updateMatrixWorld();S.scene.matrixWorldAutoUpdate=false;const LC=v3LightPad();if(S.waterUpd&&!V3.inH&&(!S.water||!CULL.fr||CULL.fr.intersectsObject(S.water))){v3ReflHide(true);const RS=GQ.reflSkip||[];for(const o of RS){o.userData.rq=o.visible;o.visible=false}v3LightPad(LC);S.waterUpd(T);for(const o of RS)o.visible=o.userData.rq;v3ReflHide(false);v3LightPad()}try{S.ren.render(S.scene,S.cam)}finally{S.scene.matrixWorldAutoUpdate=true}}
+  if(typeof mpFrame==='function'){mpFrame(dt,T);if(MP.ok)mpPos(false)}ambFrame(dt,T);hsFrame(dt,T);v3Cull();v3Adapt(dt);gqFrame(dt);v3MxFrame();S.scene.matrixWorldAutoUpdate=false;const LC=v3LightPad();if(S.waterM){const u=S.waterM.uniforms;u.time.value=T;u.expo.value=S.ren.toneMappingExposure;u.tmOn.value=S.ren.toneMapping!==THREE.NoToneMapping?1:0}/* shortcut: the lake mirror redraws 10 times a second while the ripple clock still runs every frame, lower S.reflMs toward 16 if the reflected shore steps */if((!S.reflAt||performance.now()-S.reflAt>=(S.reflMs||100))&&S.waterUpd&&!V3.inH&&(!S.water||!CULL.fr||CULL.fr.intersectsObject(S.water))){S.reflAt=performance.now();v3ReflHide(true);const RS=GQ.reflSkip||[];for(const o of RS){o.userData.rq=o.visible;o.visible=false}v3LightPad(LC);S.waterUpd(T);for(const o of RS)o.visible=o.userData.rq;v3ReflHide(false);v3LightPad()}try{S.ren.render(S.scene,S.cam)}finally{S.scene.matrixWorldAutoUpdate=true}}
 function v3Size(){if(!S3)return;S3.ren.setSize(innerWidth,innerHeight,false);S3.cam.aspect=innerWidth/innerHeight;S3.cam.fov=innerWidth<innerHeight?72:60;S3.cam.updateProjectionMatrix();if(typeof ME!=='undefined'&&ME.bino)meBinoFov()}
 /* controls */
 const v3c=document.getElementById('v3c');let v3drag=null;
@@ -3559,8 +3594,10 @@ let meRay=null;
 function meBlocked(x,y,z,base){if(y<base+.15)return true;
   if(V3.inH){const lx=x-HS.X,lz=z-HS.Z;if(lx<.14||lx>12.86||lz<.14||lz>9.86)return true;const l=V3.hl||0,fl=l*HS.F;for(const b of HS.boxes)if((b.w||(b.t&&y<fl+2.35))&&(b.l===2||b.l===l)&&lx>b.x0-.12&&lx<b.x1+.12&&lz>b.z0-.12&&lz<b.z1+.12)return true;return false}
   if(V3.boat)return false;const q={x,z};walkClamp(q);return Math.hypot(q.x-x,q.z-z)>.06}
+/* shortcut: third-person on the Belle tests simple meshes only, raise the triangle cap if the camera pokes through a detailed wall */
+function meBoatHits(){const b=S3.tourBoat;if(!b)return [];const now=performance.now();if(ME.bh&&now-ME.bt<2000)return ME.bh;const hits=[];b.updateMatrixWorld(true);b.traverse(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry,P=g.attributes&&g.attributes.position;if(!P)return;const tris=g.index?g.index.count/3:P.count/3;if(tris>1200)return;if(!g.boundingSphere)g.computeBoundingSphere();const bs=g.boundingSphere;if(!bs)return;const e=o.matrixWorld.elements,sc=Math.max(Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10]));if(bs.radius*sc<.2)return;hits.push(o)});ME.bh=hits;ME.bt=now;ME.bn=hits.length;return hits}
 function meCamDist(tx,ty,tz,bx,by,bz,D,base){
-  if(V3.boat&&S3.tourBoat){if(!meRay)meRay=new THREE.Raycaster();meRay.camera=S3.cam;meRay.set(new THREE.Vector3(tx,ty,tz),new THREE.Vector3(bx,by,bz).normalize());meRay.far=D+.3;const h=meRay.intersectObject(S3.tourBoat,true).find(i=>!(i.object.material&&i.object.material.transparent&&i.object.material.opacity<.4)&&i.object.visible);return h?Math.max(.4,h.distance-.3):D}
+  if(V3.boat&&S3.tourBoat){if(!meRay)meRay=new THREE.Raycaster();meRay.camera=S3.cam;meRay.set(new THREE.Vector3(tx,ty,tz),new THREE.Vector3(bx,by,bz).normalize());meRay.far=D+.3;const list=meBoatHits();const raw=list.length?meRay.intersectObjects(list,false):meRay.intersectObject(S3.tourBoat,true);const h=raw.find(i=>!(i.object.material&&i.object.material.transparent&&i.object.material.opacity<.4)&&i.object.visible);return h?Math.max(.4,h.distance-.3):D}
   for(let s=.3;s<=D;s+=.08)if(meBlocked(tx+bx*s,ty+by*s,tz+bz*s,base))return Math.max(.35,s-.14);return D}
 function meCeil(x,z,y){if(!V3.inH)return 99;const lx=x-HS.X,lz=z-HS.Z;if(lx>7.3&&lx<8.4&&lz>4.25&&lz<8.3)return HS.F+2.55;return(V3.hl?HS.F+2.55:2.75)}
 function meFrame(dt,T,moving){const S=S3,P=V3.pos,cam=S.cam;if(!P)return;const hug=typeof MP!=='undefined'&&MP.my&&(MP.my.k==='hug'||MP.my.k==='kiss');
