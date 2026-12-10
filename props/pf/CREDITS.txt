@@ -142,3 +142,7 @@ Mrs Claus by Polyfork (https://polyfork.dev/asset/mrs-claus-e8be40), CC BY 4.0
 Kid in a Puffy Coat by Polyfork (https://polyfork.dev/asset/kid-in-a-puffy-c6164a), CC BY 4.0
 Elf Toymaker by Polyfork (https://polyfork.dev/asset/elf-toymaker-6f2ad7), CC BY 4.0
 Caroler by Polyfork (https://polyfork.dev/asset/caroler-e0234a), CC BY 4.0
+Dog park on the Storybook-to-Kids World path. One collie body, three coat colours. Polyfork has no dog bowl, so the bowls are plain meshes:
+Farm Dog by Polyfork (https://polyfork.dev/asset/farm-dog-723730), CC BY 4.0
+Ice Cream Kiosk on Wheels by Polyfork (https://polyfork.dev/asset/ice-cream-kiosk-on-40a568), CC BY 4.0
+Refreshment Kiosk by Polyfork (https://polyfork.dev/asset/refreshment-kiosk-406f65), CC BY 4.0

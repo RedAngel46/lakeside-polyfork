@@ -11,6 +11,7 @@ A copy of the Lakeside Christmas Tree game (a 3D Lake Oswego town with seasons, 
 - the camp hillside by the falls, a slope you walk up, with the rock wall only across the falls sheet
 - Old Town: the Kids World signs stand on the lawn beside the path, the picnic table is clear of the stall, and the canoe and kayak sit on the water. The eight boats at the docks are a mix of fishing boats, a rowboat, a skiff, a dinghy and a kayak. Each one except the kayak carries a string of Christmas lights
 - a grass path from the east side of the camp meadow to Storybook Park. Walk it and you go through the Christmas village: candy-cane arches, a candy shop, a cocoa stand, an ornament shop, a lights shop, Santa's workshop and stable, a sleigh, a snowman and presents. Santa, Mrs Claus, an elf, a child and a caroler stand by the shops. Reindeer, rabbits, foxes, deer and wild horses wander in the meadows on either side. Open the map once you are on the path and it is labelled Christmas Village. Kids still start in Kids World
+- a path from the east side of Storybook Park to Kids World, with a dog park on the right. Three collies you can pet, throw a ball for and take for a walk. An ice cream cart and a drink stand are free for everyone. The map labels the park Dog Park
 
 This copy runs offline: it doesn't connect to the original game's lobby, accounts or market.
 
@@ -36,6 +37,8 @@ These meshes are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 
 - [Red Fox](https://polyfork.dev/asset/red-fox-5c3bc0)
 - [Forest Deer](https://polyfork.dev/asset/forest-deer-fe648d)
 - [Wild Horse](https://polyfork.dev/asset/wild-horse-047e93)
+- [Farm Dog](https://polyfork.dev/asset/farm-dog-723730), the three collies in the dog park. Polyfork has no dog bowl, so the bowls are plain meshes
+- [Ice Cream Kiosk on Wheels](https://polyfork.dev/asset/ice-cream-kiosk-on-40a568) and [Refreshment Kiosk](https://polyfork.dev/asset/refreshment-kiosk-406f65), the free stands beside the path
 - [Roofline String Light Run](https://polyfork.dev/asset/roofline-string-light-run-fa1160), the Christmas lights on the fishing boats
 - [Small Fishing Boat](https://polyfork.dev/asset/small-fishing-boat-4ac0e3), [Caique Fishing Boat](https://polyfork.dev/asset/caique-fishing-boat-262c24), [Hanga Roa Fishing Boat](https://polyfork.dev/asset/hanga-roa-fishing-boat-f09534), [Rowboat](https://polyfork.dev/asset/rowboat-c42d85), [Lake Rowing Skiff](https://polyfork.dev/asset/lake-rowing-skiff-4916e7), [Rowing Dinghy](https://polyfork.dev/asset/rowing-dinghy-022673) and [Lake Kayak](https://polyfork.dev/asset/lake-kayak-930d0b), the eight boats at the Old Town docks
 - [Bay Fishing Boat](https://polyfork.dev/asset/bay-fishing-boat-16e9df), the spare boat when a dock boat is already out
