@@ -12,6 +12,8 @@ A copy of the Lakeside Christmas Tree game (a 3D Lake Oswego town with seasons, 
 - Old Town: the Kids World signs stand on the lawn beside the path, the picnic table is clear of the stall, and the canoe and kayak sit on the water. The eight boats at the docks are a mix of fishing boats, a rowboat, a skiff, a dinghy and a kayak. Each one except the kayak carries a string of Christmas lights
 - a grass path from the east side of the camp meadow to Storybook Park. Walk it and you go through the Christmas village: candy-cane arches, a candy shop, a cocoa stand, an ornament shop, a lights shop, Santa's workshop and stable, a sleigh, a snowman and presents. Santa, Mrs Claus, an elf, a child and a caroler stand by the shops. Reindeer, rabbits, foxes, deer and wild horses wander in the meadows on either side. Open the map once you are on the path and it is labelled Christmas Village. Kids still start in Kids World
 - a path from the east side of Storybook Park to Kids World, with a dog park on the right. Three collies you can pet, throw a ball for and take for a walk. An ice cream cart and a drink stand are free for everyone. The map labels the park Dog Park
+- logging in at your house on Birchwood Lane, and walking into a new area, no longer leaves you stuck while the place draws in. Each area arrives in pieces, and scenery that is standing still is placed once
+- Old Town: the street and the market plaza go up to the shop walls, including the gaps between the stalls. The alley beside 2 Lakeshore Lane is open cobble, up to the shop, the fence and the house
 
 This copy runs offline: it doesn't connect to the original game's lobby, accounts or market.
 
