@@ -146,3 +146,36 @@ Dog park on the Storybook-to-Kids World path. One collie body, three coat colour
 Farm Dog by Polyfork (https://polyfork.dev/asset/farm-dog-723730), CC BY 4.0
 Ice Cream Kiosk on Wheels by Polyfork (https://polyfork.dev/asset/ice-cream-kiosk-on-40a568), CC BY 4.0
 Refreshment Kiosk by Polyfork (https://polyfork.dev/asset/refreshment-kiosk-406f65), CC BY 4.0
+
+Ranch, pond, pumpkin farm and picnic (free, CC BY 4.0):
+Picnic sandwiches, lemonade and juice boxes are Kenney's Food Kit (https://kenney.nl/assets/food-kit), CC0. Models: sandwich, soda-glass, carton-small.
+Open Stable by Polyfork (https://polyfork.dev/asset/open-stable-dbf2d5), CC BY 4.0
+Corral Fence Run by Polyfork (https://polyfork.dev/asset/corral-fence-run-163ad7), CC BY 4.0
+Split-Rail Fence Run by Polyfork (https://polyfork.dev/asset/split-rail-fence-run-87da39), CC BY 4.0
+Water Trough by Polyfork (https://polyfork.dev/asset/water-trough-df3ced), CC BY 4.0
+Hay Bale by Polyfork (https://polyfork.dev/asset/hay-bale-079e8c), CC BY 4.0
+Windmill by Polyfork (https://polyfork.dev/asset/windmill-3aad49), CC BY 4.0
+Farm Gate by Polyfork (https://polyfork.dev/asset/farm-gate-8ab320), CC BY 4.0
+Horse by Polyfork (https://polyfork.dev/asset/horse-base), CC BY 4.0
+Saddled Horse by Polyfork (https://polyfork.dev/asset/saddled-horse-da86d3), CC BY 4.0
+Cow by Polyfork (https://polyfork.dev/asset/cow-base), CC BY 4.0
+Cowboy extra by Polyfork (https://polyfork.dev/asset/cowboy-extra-base), CC BY 4.0
+Farmer by Polyfork (https://polyfork.dev/asset/farmer-base), CC BY 4.0
+Lily Pads by Polyfork (https://polyfork.dev/asset/lily-pads-b0c5d0), CC BY 4.0
+Cattail Reed by Polyfork (https://polyfork.dev/asset/cattail-reed-6abbb3), CC BY 4.0
+Duck by Polyfork (https://polyfork.dev/asset/duck-base), CC BY 4.0
+Frog by Polyfork (https://polyfork.dev/asset/frog-base), CC BY 4.0
+Pumpkin by Polyfork (https://polyfork.dev/asset/pumpkin-5f977e), CC BY 4.0
+Pumpkin Crop by Polyfork (https://polyfork.dev/asset/pumpkin-crop-7de137), CC BY 4.0
+Pumpkin Patch Tile by Polyfork (https://polyfork.dev/asset/pumpkin-patch-tile-b5e5de), CC BY 4.0
+Scarecrow by Polyfork (https://polyfork.dev/asset/scarecrow-334079), CC BY 4.0
+Hayride Wagon by Polyfork (https://polyfork.dev/asset/hayride-wagon-1641de), CC BY 4.0
+Pumpkin Patch Farm Stand by Polyfork (https://polyfork.dev/asset/pumpkin-patch-farm-stand-5c30be), CC BY 4.0
+Picnic-table by Polyfork (https://polyfork.dev/asset/picnic-table-4ee33a), CC BY 4.0
+Slatted Park Bench by Polyfork (https://polyfork.dev/asset/slatted-park-bench-24b90b), CC BY 4.0
+Throw Blanket by Polyfork (https://polyfork.dev/asset/throw-blanket-f1ab26), CC BY 4.0
+Basket of Produce by Polyfork (https://polyfork.dev/asset/basket-of-produce-7420cf), CC BY 4.0
+Baguette by Polyfork (https://polyfork.dev/asset/baguette-4eb3a2), CC BY 4.0
+Bread Loaf by Polyfork (https://polyfork.dev/asset/bread-loaf-0e0ab5), CC BY 4.0
+Red Barn by Polyfork (https://polyfork.dev/asset/red-barn-d41683), CC BY 4.0
+Neighborhood Child by Polyfork (https://polyfork.dev/asset/neighborhood-child-8cc5ac), CC BY 4.0
