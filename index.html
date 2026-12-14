@@ -5828,7 +5828,7 @@ function srAlignEntrance(slot){const h=SR.hs.get(slot);if(!h)return;const g=h.g;
   if(SR.root)SR.root.traverse(o=>{if(o.userData&&o.userData.srPath===slot&&o.userData.srPathX!==x){o.position.x+=x-o.userData.srPathX;o.userData.srPathX=x}});
   const m=h.d.side==='s'?-1:1,lx=(x-h.d.cx)*m;h.d.doorX=lx;
   const steps=g.userData.steps;if(steps)steps.position.x=lx;
-  const chair=g.userData.chair;if(chair){const cx=Math.abs(lx+1.7)<6.15?lx+1.7:lx-1.7;chair.position.x=cx;chair.userData.lx=cx}
+  const chair=g.userData.chair;if(chair){const cx=Math.abs(lx+2.2)<5.6?lx+2.2:lx-2.2;chair.position.x=cx;chair.userData.lx=cx}
   const plate=g.userData.plaque;if(plate)plate.position.set(lx+(lx+2.05<5.8?2.05:-2.05),1.9,5.05);
   srPorchRails(h);srSeatMove(h)}
 function srPorchY(d,x,z){if(!d||d.cx==null)return 0;const m=d.side==='s'?-1:1,lx=(x-d.cx)*m,lz=(z-(d.hz0+d.hz1)/2)*m,dx=d.doorX||0;
@@ -5855,16 +5855,17 @@ function srPorch(d,g){const S=S3,wood=new THREE.MeshLambertMaterial({color:'#7a5
   const steps=new THREE.Group();g.add(steps);g.userData.steps=steps;
   const riser=(y1,z0,z1)=>{const o=new THREE.Mesh(S.boxG,stone);o.scale.set(1.5,y1,z1-z0);o.position.set(0,y1/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;steps.add(o)};
   riser(.36,7.02,7.6);riser(.18,7.42,8.55);
-  const chair=pfPut('porch-rocking-chair-89b2d7',[-1.6,.36,5.9],0,null,g);chair.userData.lx=-1.6;g.userData.chair=chair;
+  const chair=pfPut('wooden-bench-02e2c8',[-1.6,.36,5.9],0,null,g);chair.userData.lx=-1.6;g.userData.chair=chair;
   const c=cvs(128,64),q=c.getContext('2d');q.fillStyle='#1d1f22';q.fillRect(0,0,128,64);q.strokeStyle='#b9975a';q.lineWidth=6;q.strokeRect(6,6,116,52);q.fillStyle='#e8d6a8';q.textAlign='center';q.font='700 40px Georgia,serif';q.fillText(String(d.n),64,44);
   const plate=new THREE.Mesh(S.planeG,new THREE.MeshBasicMaterial({map:tex(c)}));plate.scale.set(.78,.38,1);plate.position.set(.9,1.9,5.1);plate.name='sr-plaque';g.add(plate);g.userData.plaque=plate;
   const mid=(d.hz0+d.hz1)/2,lip=d.side==='n'?mid+8.2:mid-8.2;srPorchRails({d,g});
   if(SR.root)SR.root.traverse(o=>{if(!o.userData||o.userData.srPath!==d.slot)return;const far=d.side==='n'?20.3:24.2,z0=Math.min(lip,far),z1=Math.max(lip,far);o.scale.y=Math.max(.4,z1-z0);o.position.z=(z0+z1)/2})}
 function srSeatMove(h){const d=h.d,ch=h.g.userData.chair;if(!ch)return;const lx=ch.position.x,lz=ch.position.z||5.9,sh=.81,[x,z]=srW(d,lx,lz),[ux,uz]=srW(d,lx,lz+.85),yaw=d.side==='s'?0:Math.PI;
   let a=SR.acts.find(q=>q.id==='srSeat'&&q.slot===d.slot);
-  const go=()=>{V3.gy=.36;hsSeat({k:'sit',l:0,x:x-HS.X,z:z-HS.Z,sh,yaw,up:[ux-HS.X,uz-HS.Z],ov:1,porch:1,msg:'🪑 You sit on the porch and watch the street · walk to stand up'})};
-  if(!a){a={id:'srSeat',slot:d.slot,p:new THREE.Vector3(ux,0,uz),r:.7,lab:'🪑 Sit in the porch chair',go};ACTS.push(a);SR.acts.push(a)}else{a.p.set(ux,0,uz);a.go=go}
-  SR.obst=SR.obst.filter(o=>!(o.chair&&o.slot===d.slot));const [cx,cz]=srW(d,lx,lz);SR.obst.push({x:cx,z:cz,r:.34,chair:1,slot:d.slot})}
+  const go=()=>{V3.gy=.36;hsSeat({k:'sit',l:0,x:x-HS.X,z:z-HS.Z,sh,yaw,up:[ux-HS.X,uz-HS.Z],ov:1,porch:1,msg:'🪑 You sit on the porch bench and watch the street · walk to stand up'})};
+  if(!a){a={id:'srSeat',slot:d.slot,p:new THREE.Vector3(ux,0,uz),r:.7,lab:'🪑 Sit on the porch bench',go};ACTS.push(a);SR.acts.push(a)}else{a.p.set(ux,0,uz);a.go=go}
+  SR.obst=SR.obst.filter(o=>!(o.chair&&o.slot===d.slot));
+  d.rails=(d.rails||[]).filter(b=>!b.bench);const seat=srBox(d,lx-.9,lz-.28,lx+.9,lz+.28);seat.bench=1;d.rails.push(seat);srRailSync()}
 /* ===== v88: the dinghy · up to 50 knots, an anchor on Space, a lake current, stepping ashore ===== */
 const DG_MAX=25.7;/* m/s ≈ 50 kn */
 /* the lake current: a slow, swirling flow, the same for everyone (seeded by the day, driven by the clock) */
