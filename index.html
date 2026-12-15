@@ -3430,7 +3430,7 @@ function hsBuild(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
     bx(g,sof,sx+.68,sx+.95,.42,.95,3.8,6.2);for(let i=0;i<3;i++){const z0=3.82+i*.79;bx(g,sof,sx+.55,sx+.72,.56,.9,z0+.02,z0+.77)}bx(g,sof,sx,sx+.95,.42,.68,3.6,3.82);bx(g,sof,sx,sx+.95,.42,.68,6.18,6.4);
     for(const [z,c] of[[3.93,'#a8552f'],[6.07,'#2f4a3c']]){/* pillows in the corners, clear of the three seats */const cu=bc(g,fab(c),.14,.42,.42,sx+.55,.56,z);cu.rotation.z=.2}
     bx(g,L('#d9cdb6'),sx+.25,sx+.85,.68,.73,6.19,6.39);/* folded throw on the armrest, not on a seat */ob(sx,sx+.95,3.6,6.4,0);
-    const chair=(x,z,ry)=>{const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;g.add(c);const lth=SM('#7a4a2a',.55,0);bx(c,walnut,-.38,.38,0,.12,-.38,.38);bx(c,lth,-.4,.4,.12,.42,-.42,.4);bx(c,lth,-.36,.36,.42,.52,-.32,.34);bx(c,lth,-.4,.4,.42,1.0,.26,.42);bx(c,lth,-.42,-.3,.42,.66,-.42,.4);bx(c,lth,.3,.42,.42,.66,-.42,.4);bc(c,cream,.5,.12,.04,0,.85,.2)};
+    const chair=(x,z,ry)=>{const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;g.add(c);const lth=SM('#7a4a2a',.55,0);bx(c,walnut,-.38,.38,0,.12,-.22,.38);bx(c,lth,-.4,.4,.12,.42,-.24,.4);bx(c,lth,-.36,.36,.42,.52,-.16,.34);bx(c,lth,-.4,.4,.42,1.0,.26,.42);bx(c,lth,-.42,-.3,.42,.66,-.24,.4);bx(c,lth,.3,.42,.42,.66,-.24,.4);bc(c,cream,.5,.12,.04,0,.85,.2)};
     chair(1.85,2.55,-Math.PI*.78);chair(2.95,7.4,-Math.PI*.4);ob(1.4,2.3,2.1,3.0,0);ob(2.55,3.35,7.0,7.8,0);/* v127: tighter box, 60 cm to the sofa end so you can walk past */
     bx(g,walnut,1.55,2.5,.4,.45,4.4,5.6);for(const [x,z] of[[1.6,4.45],[2.45,4.45],[1.6,5.55],[2.45,5.55]])bx(g,walnut,x-.025,x+.025,0,.4,z-.025,z+.025);bx(g,walnut,1.6,2.45,.12,.14,4.45,5.55);
     for(let i=0;i<3;i++)bx(g,matC(['#2f3b4a','#d8c7a6','#6a2c2c'][i]),1.75,2.1,.45+i*.035,.48+i*.035,4.6+i*.02,4.85+i*.02);cy(g,glass,.07,.12,2.25,.45,5.25);cy(g,cream,.05,.08,2.25,.45,5.25);sp(g,glow('#ffd28a'),.01,.02,.01,2.25,.56,5.25);
@@ -3481,14 +3481,7 @@ function hsBuild(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
     bx(g,matC('#efe9de'),5.55,5.75,.82,.86,3.6,3.95);
     for(const [z,y] of[[5.0,2.6],[9.0,2.6]]){cy(g,brass,.05,.03,6.35,2.87,z);cy(g,black,.005,.3,6.35,2.57,z);sp(g,L('#f6ead2',{emissive:'#ffd9a0',emissiveIntensity:.8,transparent:true,opacity:.9}),.11,.13,.11,6.35,2.5,z);lamp(0,6.35,2.4,z,.8,6)}
     pl(g,ARTS[3],.7,.5,7.25,1.55,3.3,0,-Math.PI/2);
-    /* coat rack on the hall wall: a coat and boots you put on over the outfit you already have */
-    const wool=fab('#6b4e3a'),boot=L('#241c16');
-    cy(g,walnut,.04,1.55,5.58,0,7.05);bx(g,walnut,5.5,5.66,1.48,1.54,6.55,7.55);
-    const rack=[
-      bx(g,wool,5.50,5.70,.38,1.46,6.55,7.00),bx(g,wool,5.50,5.70,.42,1.46,7.08,7.52),
-      bx(g,boot,5.66,5.82,.02,.18,6.58,6.80),bx(g,boot,5.66,5.82,.02,.18,6.82,7.02),
-      bx(g,boot,5.66,5.82,.02,.18,7.10,7.30),bx(g,boot,5.66,5.82,.02,.18,7.32,7.52)];
-    for(const o of rack)o.name='hs-rack';HS.rack=rack;ob(5.46,5.84,6.5,7.6,0);
+    /* the coat rack used to stand here, in the middle of the hall beside her */
   }
   /* ---------- WC ---------- */
   {const g=D0;bx(g,subway,5.47,8.33,0,1.2,.07,.1,.5);cy(g,white,.19,.4,7.7,0,.45);bx(g,white,7.48,7.92,.4,.75,.07,.22);sp(g,white,.2,.05,.25,7.7,.42,.5);
@@ -3592,7 +3585,7 @@ function hsBuild(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
   /* ---------- places to sit and lie down ---------- */
   /* one routine for every seat. top is the cushion, measured on that piece. nest pulls her back toward the backrest. The placement then puts the pelvis 20 cm above the cushion, which rests the hips on it. */
   const seat=(s,lab)=>{if(s.top!=null){if(s.nest!=null)s.fw=-s.nest;s.sh=s.top+.10-(s.fw||0)*.15}s.up=s.up||[s.x-Math.sin(s.yaw)*.75,s.z-Math.cos(s.yaw)*.75];ACTS.push({id:'hsSeat',hl:s.l,p:new THREE.Vector3(X+s.up[0],0,Z+s.up[1]),r:s.r||.6,lab,go:()=>hsSeat(s)})};
-  for(const z of[4.2,5.0,5.8])seat({k:'sit',l:0,x:3.80,z,yaw:Math.PI/2,top:.56,sofa:1,/* cushion top .56, back at x 4.23, anchor already against it */up:[3.0,z],r:.7},'🛋️ Sit on the sofa');
+  for(const z of[4.2,5.0,5.8])seat({k:'sit',l:0,x:3.80,z,yaw:Math.PI/2,top:.51,sofa:1,/* cushion is still .56; this seat alone sits 5 cm lower so the hip joint is about 14 cm over it */up:[3.0,z],r:.7},'🛋️ Sit on the sofa');
   HS.sofaLie={k:'lie',l:0,hx:3.84,hz:6.05,dx:0,dz:-1,sh:.58,sofa:1,up:[3.0,5.0],msg:'🛋️ You stretch out on the sofa · walk to get up'};
   for(const [x,z,ry] of[[1.85,2.55,-Math.PI*.78],[2.95,7.4,-Math.PI*.4]])seat({k:'sit',l:0,x,z,yaw:ry,top:.52,nest:.08,r:.55},'🪑 Sit in the armchair');
   for(const x of[10.2,10.8,11.4]){seat({k:'sit',l:0,x,z:6.5,yaw:Math.PI,top:.50,nest:.04,dine:1,up:[x,5.85],r:.45},'🪑 Sit at the table');seat({k:'sit',l:0,x,z:8.3,yaw:0,top:.50,nest:.04,dine:1,up:[x,8.95],r:.45},'🪑 Sit at the table')}
@@ -5410,7 +5403,7 @@ function hxCurtains(){const geo=new THREE.BoxGeometry(1,1,1);geo.translate(.5,.5
   HX_WIN.forEach(([l,ax,c,s,e,ins,col,bot],i)=>{bot=bot||.07;const m=mats[col]||(mats[col]=new THREE.MeshLambertMaterial({map:hxCurtTex(col),side:THREE.DoubleSide})),y0=l*HS.F,w=(e-s)/2+.11,off=c+ins*.17,W={l,ax,s,e,w,k:0,t:0,ps:[]};
     for(const side of[0,1]){const p=new THREE.Mesh(geo,m);const a=side?e+.1:s-.1,dir=side?-1:1;p.scale.set(.001,2.45-bot,.025);p.position.y=y0+bot;
       if(ax==='z'){p.position.set(HS.X+off,y0+bot,HS.Z+a);p.rotation.y=-dir*Math.PI/2}else{p.position.set(HS.X+a,y0+bot,HS.Z+off);p.rotation.y=dir>0?0:Math.PI}
-      p.visible=false;p.userData.noBake=1;S3.scene.add(p);W.ps.push(p)}
+      p.visible=false;p.userData.noBake=1;p.userData.nobake=1;p.userData.mxMove=1;S3.scene.add(p);W.ps.push(p)}
     const mid=(s+e)/2,cx=ax==='z'?c+ins*.9:mid,cz=ax==='z'?mid:c+ins*.9;
     W.act={id:'hxCur',hl:l,p:new THREE.Vector3(HS.X+cx,0,HS.Z+cz),r:.85,lab:'🪟 Close the curtains',go:()=>hxCurt(W)};ACTS.push(W.act);HS.cur.push(W)})}
 function hxCurt(W){W.t=W.t?0:1;W.act.lab=W.t?'🪟 Open the curtains':'🪟 Close the curtains';V3.near=undefined;if(AC&&AC.state==='running')nz('bandpass',1800,.03,.7)}
@@ -5422,7 +5415,7 @@ function hxSwitches(){const seen=new Set();for(const [a,b,pts] of HS.doors)for(c
     for(const [x,z,l] of[[2.65,5.8,1],[4.15,1.6,1]])ACTS.push({id:'hxWard',hl:l,p:new THREE.Vector3(HS.X+x,0,HS.Z+z),r:.8,lab:'👗 Open the wardrobe',go:hxWardrobe})}catch(e){console.error('house extras',e)}return r}}
 /* every frame inside: curtains glide, the room you're in gets dark when its lights are off */
 {const _f=hsFrame;hsFrame=function(dt,T){_f.apply(this,arguments);if(!V3.inH)return;
-  for(const W of HS.cur){if(W.k!==W.t){W.k+=Math.sign(W.t-W.k)*Math.min(Math.abs(W.t-W.k),dt*.9);const e=W.k*W.k*(3-2*W.k),w=Math.max(.001,W.w*(.08+.92*e));W.ps.forEach(p=>{p.scale.x=w;p.visible=W.k>.001})}}
+  for(const W of HS.cur){if(W.k!==W.t){W.k+=Math.sign(W.t-W.k)*Math.min(Math.abs(W.t-W.k),dt*.9);const e=W.k*W.k*(3-2*W.k),w=Math.max(.001,W.w*(.08+.92*e));W.ps.forEach(p=>{p.scale.x=w;p.visible=W.k>.001;p.updateMatrixWorld()})}}
   const P=V3.pos,l=V3.hl||0,r=hxR(hsRoom(P.x,P.z,l)||''),day=(typeof seaNow!=='undefined'&&seaNow)?seaNow.day:0,dark=HS.off.has(r);
   let shut=0,n=0;for(const W of HS.cur){if(W.l!==l)continue;const c=W.act.p;if(hxR(hsRoom(c.x,c.z,l)||'')===r){n++;shut+=W.k}}const sh=n?shut/n:0;
   const tgt=dark?(.12+.75*day*(1-.8*sh)):1.05;if(S3.hemi){S3.hemi.intensity+=(tgt-S3.hemi.intensity)*Math.min(1,dt*4)}
@@ -5545,7 +5538,7 @@ function hxFir(x,z,k){const S=S3,H=10.5*k,snow=S.sea&&S.sea.snow,root=new THREE.
 const HX_ST={};
 const hxKey=()=>(typeof HS!=='undefined'&&HS.owner)||(typeof LB!=='undefined'&&LB.id)||'me';
 function hxState(){return{off:[...HS.off],cur:HS.cur.map(W=>W.t?1:0)}}
-function hxCurSnap(W){W.k=W.t;W.act.lab=W.t?'🪟 Open the curtains':'🪟 Close the curtains';const w=Math.max(.001,W.w*(.08+.92*W.k));W.ps.forEach(p=>{p.scale.x=w;p.visible=W.k>.001})}
+function hxCurSnap(W){W.k=W.t;W.act.lab=W.t?'🪟 Open the curtains':'🪟 Close the curtains';const w=Math.max(.001,W.w*(.08+.92*W.k));W.ps.forEach(p=>{p.scale.x=w;p.visible=W.k>.001;p.updateMatrixWorld()})}
 function hxApply(st,snap){if(!st)return;const ok=new Set(Object.values(HX_RN).length?Object.keys(HX_RN).map(hxR):[]);
   HS.off=new Set((Array.isArray(st.off)?st.off:[]).filter(r=>typeof r==='string'&&ok.has(r)));
   (Array.isArray(st.cur)?st.cur:[]).forEach((t,i)=>{const W=HS.cur[i];if(!W)return;W.t=t?1:0;if(snap)hxCurSnap(W);else W.act.lab=W.t?'🪟 Open the curtains':'🪟 Close the curtains'});
@@ -8058,7 +8051,7 @@ function srGarage(d,g){const S=S3,T=plTexs(),snow=!!S.sea.snow,L=(c,o)=>new THRE
   try{v3Bake(st)}catch(e){}
   /* the sectional door rolls up into the header */
   const dm=plMat('srgdoor',()=>{const c=cvs(256,256),q=c.getContext('2d');q.fillStyle='#efebe3';q.fillRect(0,0,256,256);for(let i=0;i<4;i++){q.fillStyle='rgba(0,0,0,.18)';q.fillRect(0,i*64+62,256,2);for(let k=0;k<4;k++){q.strokeStyle='rgba(0,0,0,.1)';q.lineWidth=2;q.strokeRect(k*64+8,i*64+10,48,42)}}return L('#ffffff',{map:tex(c)})});
-  const door=new THREE.Mesh(S.boxG,dm);const dh=H-.22;door.scale.set(W-.8,dh,.06);door.position.set(cx+.03,.02+dh/2,z1-.12);g.add(door);door.userData={h:dh,y0:.02,k:0};GAR.doors.push({door,d});return door}
+  const door=new THREE.Mesh(S.boxG,dm);const dh=H-.22;door.scale.set(W-.8,dh,.06);door.position.set(cx+.03,.02+dh/2,z1-.12);g.add(door);door.userData={h:dh,y0:.02,k:0,mxMove:1,nobake:1};GAR.doors.push({door,d});return door}
 /* the fenced back yard: a cedar privacy fence round the back with a gate on the path side */
 function srFence(d,g){const S=S3,c=plMat('srfence',()=>{const t=tex(rkPlank(512,128,['#8a6446','#7f5b3f','#946c4c','#86603f'],'rgba(30,18,10,.7)',null));t.wrapS=THREE.RepeatWrapping;return new THREE.MeshLambertMaterial({map:t})}),
     post=plMat('srfpost',()=>new THREE.MeshLambertMaterial({color:'#6a4a30'}));const st=new THREE.Group();g.add(st);const FH=1.8,LZ=-11.1,SX=11.9;
@@ -8071,7 +8064,7 @@ function srFence(d,g){const S=S3,c=plMat('srfence',()=>{const t=tex(rkPlank(512,
   const R=(xa,za,xb,zb)=>{const [a,b]=srW(d,xa,za),[c2,e]=srW(d,xb,zb);return[Math.min(a,c2)-.12,Math.min(b,e)-.12,Math.max(a,c2)+.12,Math.max(b,e)+.12]};
   return[R(-SX,LZ,SX,LZ),R(-SX,LZ,-SX,0),R(SX,LZ,SX,-2),R(-SX,0,-8.75,0),R(-7.15,0,-6.62,0),R(GAR.x1,-2,SX,-2),R(-8.7,-1.45,-8.6,0),
     R(GAR.x1-.15,GAR.z0,GAR.x1,GAR.z1),R(GAR.x0,GAR.z0,GAR.x1,GAR.z0+.15),R(GAR.x0,GAR.z1-.15,GAR.x0+.46,GAR.z1),R(GAR.x1-.4,GAR.z1-.15,GAR.x1,GAR.z1)]}
-/* 1401 and 1402: patio, table, chairs, grill, flowers and a swing. 1403 and 1404: two trees. All inside the fence. */
+/* 1401 and 1402: patio, table, chairs, grill and flowers. 1403 and 1404: two trees. All inside the fence. */
 function srYard(d,g){const n=d.n,full=n===1401||n===1402,trees=n===1403||n===1404;if(!full&&!trees)return;const S=S3,st=new THREE.Group();st.name='sr-yard';g.add(st);
   const box=(m,x0,x1,y0,y1,z0,z1)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(x1-x0,y1-y0,z1-z0);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;st.add(o);return o};
   const stone=new THREE.MeshLambertMaterial({color:'#b7b1a4'}),soil=new THREE.MeshLambertMaterial({color:'#6b4a32'});
@@ -8090,10 +8083,7 @@ function srYard(d,g){const n=d.n,full=n===1401||n===1402,trees=n===1403||n===140
   box(soil,-3.4,10.5,0,.16,-10.72,-10.2);d.yardBoxes.push([-3.4,10.5,-10.72,-10.2]);
   for(const x of[-2.4,.6,3.8,7.6])pfPut('round-bush-cd2ac0',[x,.16,-10.46],0,null,st);
   for(const x of[-3.0,-1.2,.0,1.6,2.8,5.0,6.4,8.8])pfPut('wildflower-68d3a1',[x,.16,-10.48],(x*1.7)%6,null,st);
-  oak(-8.6,-8.85,.3);
-  pfPut('backyard-swing-set-38637e',[6.0,0,-8.35],0,null,st);
-  d.yardBoxes.push([4.2,4.6,-9.15,-7.6],[7.4,7.8,-9.15,-7.6]);
-  for(const x of[-.7,.7])d.yardSeats.push({lx:6+x,lz:-8.35,face:1,top:.45,lab:'🪑 Sit on the swing',msg:'🪑 You sit on the swing · walk to stand up'})}
+  oak(-8.6,-8.85,.3)}
 function srYardActs(h){const d=h.d;if(!d.yardSeats)return;for(const s of d.yardSeats){const [x,z]=srW(d,s.lx,s.lz),[ux,uz]=srW(d,s.lx+(s.side||0),s.lz+(s.side?0:s.face*.85));let yaw=(d.side==='s'?0:Math.PI)+(s.face<0?Math.PI:0);const sh=s.top+.10;
   const go=()=>{V3.gy=0;hsSeat({k:'sit',l:0,x:x-HS.X,z:z-HS.Z,sh,yaw,up:[ux-HS.X,uz-HS.Z],ov:1,msg:s.msg})};
   const a={id:'srYard',slot:d.slot,p:new THREE.Vector3(ux,0,uz),r:.75,lab:s.lab,go};ACTS.push(a);SR.acts.push(a)}}
@@ -8104,7 +8094,7 @@ srCarSpot=function(){if(SR.mine==null)return null;const d=srLot(SR.mine),cx=(GAR
 {const _c=srCar;srCar=function(){if(FD.on||FD.away)return;return _c.apply(this,arguments)}}
 /* garage doors open when you (or your car) come near */
 setInterval(()=>{try{if(typeof V3==='undefined'||!V3.on)return;const P=FD.on&&MYCAR?MYCAR.g.position:V3.pos;for(const G of GAR.doors){const dr=G.door;if(!dr.parent)continue;const [x,z]=srW(G.d,(GAR.x0+GAR.x1)/2,GAR.z1),near=Math.hypot(P.x-x,P.z-z)<(FD.on?11:6);
-    const u=dr.userData,t=near?1:0;if(Math.abs(u.k-t)<.01)continue;u.k+=Math.sign(t-u.k)*.12;u.k=Math.max(0,Math.min(1,u.k));const h=Math.max(.06,u.h*(1-u.k));dr.scale.y=h;dr.position.y=u.y0+u.h-h/2}}catch(e){}},50);
+    const u=dr.userData,t=near?1:0;if(Math.abs(u.k-t)<.01)continue;u.k+=Math.sign(t-u.k)*.12;u.k=Math.max(0,Math.min(1,u.k));const h=Math.max(.06,u.h*(1-u.k));dr.scale.y=h;dr.position.y=u.y0+u.h-h/2;dr.matrixAutoUpdate=true;dr.updateMatrixWorld()}}catch(e){}},50);
 /* windows glow only when it's getting dark */
 setInterval(()=>{try{if(typeof trNight!=='function'||typeof plMat!=='function')return;const n=trNight();for(const [k,a,b] of[['glass',0,.42],['srglow',.15,1.6]]){const m=plMat(k,()=>null);if(!m)continue;const v=a+(b-a)*n;m.emissiveIntensity=v;const c=typeof LTX!=='undefined'&&LTX.conv&&LTX.conv.get(m);if(c&&c!==m)c.emissiveIntensity=v}}catch(e){}},1000);
 /* ---------- drive your own car anywhere ---------- */
@@ -8742,13 +8732,13 @@ function attBuild(){if(ATT.g||!S3||!S3.scene)return;const F=HS.F,X=HS.X,Z=HS.Z,A
   bx(L('#222'),6.495,6.505,A+1.95,A+R-.24,4.995,5.005);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),new THREE.MeshBasicMaterial({color:'#fff1d0'}));bulb.position.set(6.5,A+1.9,5);g.add(bulb);
   HS.lamps[1].push({p:new THREE.Vector3(X+6.5,A+1.85,Z+5),k:.9,d:9,r:'attic'});
   /* the ladder: a hinged hatch board with a sliding pine ladder on it, pivoting at the hatch's far edge */
-  const P=new THREE.Group();P.position.set(X+(hx0+hx1)/2,C0,Z+hz0);S3.scene.add(P);ATT.lad=P;
+  const P=new THREE.Group();P.position.set(X+(hx0+hx1)/2,C0,Z+hz0);P.userData.mxMove=1;P.userData.nobake=1;S3.scene.add(P);ATT.lad=P;
   bx(white,-.63,.63,-.79,-.01,0,.04,P);bx(L('#333'),-.005,.005,-.7,-.69,-.3,0,P);bx(brass,-.02,.02,-.72,-.68,-.34,-.3,P);
   const LD=new THREE.Group();P.add(LD);ATT.ld=LD;const len=2.7/Math.cos(ATT.th),ladM=L('#6b4224');
   bx(ladM,-.36,-.22,-len,0,-.02,.16,LD);bx(ladM,.22,.36,-len,0,-.02,.16,LD);for(let y=-.28;y>-len+.08;y-=.28)bx(ladM,-.22,.22,y-.035,y+.035,-.02,.18,LD);
   attActs();attPose()}
 function attPose(){const P=ATT.lad;if(!P)return;const e=x=>x*x*(3-2*x),a=e(Math.min(1,ATT.t/.45)),b=e(Math.max(0,(ATT.t-.35)/.65));
-  P.rotation.x=-Math.PI/2+(ATT.th+Math.PI/2)*a;ATT.ld.scale.y=.27+.73*b}
+  P.rotation.x=-Math.PI/2+(ATT.th+Math.PI/2)*a;ATT.ld.scale.y=.27+.73*b;P.matrixAutoUpdate=true;P.updateMatrixWorld()}
 {const _b=hsBuild;hsBuild=function(){_b.apply(this,arguments);try{attBuild()}catch(e){console.error('attic',e)}}}
 {const _y=hsY;hsY=function(P){return V3.hl===2&&!V3.pose?ATT.A:_y.apply(this,arguments)}}
 {const _c=hsClamp;hsClamp=function(p){if(V3.hl!==2)return _c.apply(this,arguments);const r=.26;let lx=Math.max(.5,Math.min(12.5,p.x-HS.X)),lz=Math.max(2.75,Math.min(7.25,p.z-HS.Z));
@@ -17443,7 +17433,7 @@ function rgFem(po){const m=RG.g,B=RG.fb||(RG.fb={});const b=n=>B[n]||(B[n]=m.get
 /* v144: guests and other players as their own Rocketbox character (their own GLB per player, so nobody's look is shared or swapped) */
 /* v163: stall sellers are real people: the players' Rocketbox characters in winter coats, one GLB per look shared by clones; the old figure stays as the hidden anchor the stall schedule moves */
 const VEND={v:['m2_leather','8_lbrown_c','m7_denim','15_black_c','m8_own','m20_leather'],g:{},n:0};
-function vendMk(p,g){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});const mx=new THREE.AnimationMixer(m),c=g.animations.find(a=>a.name==='Idle');if(c)mx.clipAction(c).play();mx.update(Math.random()*5);m.scale.setScalar(p.rv[0]==='m'?1:1.047);m.visible=false;S3.scene.add(m);p.rg=m;p.rmx=mx}
+function vendMk(p,g){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});const mx=new THREE.AnimationMixer(m),c=g.animations.find(a=>a.name==='Idle');if(c)mx.clipAction(c).play();mx.update(Math.random()*5);m.scale.setScalar(p.rv[0]==='m'?1:1.047);m.visible=false;m.userData.mxMove=1;m.userData.nobake=1;m.userData.person=1;S3.scene.add(m);p.rg=m;p.rmx=mx}
 /* v163: a seller you walk up to turns toward you (within reach of the counter) and waves once; VEND.w = right-arm bone turns at the top of the wave */
 VEND.w=[['Bip01_R_UpperArm','y',1.2],['Bip01_R_UpperArm','x',1.5],['Bip01_R_Forearm','z',-1.6]];
 function vendHi(p,m,W,dt){const P=V3.pos,F=new THREE.Vector3(0,0,1).applyQuaternion(m.quaternion),dx=P.x-W.x,dz=P.z-W.z,d=Math.hypot(dx,dz),near=V3.mode==='walk'&&d<4.5;
@@ -17454,8 +17444,8 @@ function vendHi(p,m,W,dt){const P=V3.pos,F=new THREE.Vector3(0,0,1).applyQuatern
 function vendRig(dt){const P=S3.cam.position,W=new THREE.Vector3();for(const p of PEOPLE){if(!p.stall)continue;
   if(!p.rv){const v=p.rv=VEND.v[VEND.n++%VEND.v.length];if(!VEND.g[v]){VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('rig/rb'+v+'.glb',g=>{rbInPlace(g.animations);const L=VEND.g[v];VEND.g[v]=g;for(const q of L)vendMk(q,g)},undefined,e=>console.error('seller rig',e))}
     if(Array.isArray(VEND.g[v]))VEND.g[v].push(p);else vendMk(p,VEND.g[v])}
-  const m=p.rg;if(!m)continue;for(const c of p.g.children)c.visible=false;p.g.getWorldPosition(W);
-  m.visible=!p.away&&p.g.parent.visible&&Math.hypot(W.x-P.x,W.z-P.z)<45;if(!m.visible)continue;m.position.copy(W);p.g.getWorldQuaternion(m.quaternion);p.rmx.update(dt);vendHi(p,m,W,dt)}}
+  const m=p.rg;if(!m)continue;if(!p.bv)p.bv=p.g.children.map(c=>c.visible);p.g.getWorldPosition(W);
+  m.visible=!p.away&&p.g.parent.visible&&Math.hypot(W.x-P.x,W.z-P.z)<45;if(!m.visible){p.bv.forEach((v,i)=>{if(p.g.children[i])p.g.children[i].visible=v});continue}for(const c of p.g.children)c.visible=false;m.position.copy(W);p.g.getWorldQuaternion(m.quaternion);p.rmx.update(dt);vendHi(p,m,W,dt);m.matrixAutoUpdate=true;m.updateMatrixWorld()}}
 /* v187: a player's own Rocketbox model (geometry, textures, ~2 MB of GPU memory) is freed when they change look or leave; the shared RBT textures stay */function rbFree(m){if(!m)return;if(m.parent)m.parent.remove(m);const keep=new Set(Object.values(RBT));m.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const M of [].concat(o.material)){for(const k in M){const t=M[k];if(t&&t.isTexture&&!keep.has(t))t.dispose()}M.dispose()}})}
 function rbPeer(q,dt){const a=q.av,v=q.lk&&a&&a.g.visible&&(q.pl==='town'||q.pl==='boat')&&!q.dg&&!q.dc?rbVar(q.lk):''
 if(q.rgv!==v){rbFree(q.rg)
@@ -17492,7 +17482,7 @@ function pfPlant(g,po){if(window.__noPlant||!g||!po||po.k!=='sit')return;const L
       g.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.skeleton)return;const pos=o.geometry.attributes.position,si=o.geometry.attributes.skinIndex,sw=o.geometry.attributes.skinWeight;if(!pos||!si)return;const names=o.skeleton.bones.map(b=>b.name),step=Math.max(1,pos.count/600|0);for(let i=0;i<pos.count;i+=step){let bi=0,bw=-1;for(let n=0;n<si.itemSize;n++){const w=sw?sw.getComponent(i,n):1;if(w>bw){bw=w;bi=si.getComponent(i,n)}}if(!/Foot|Toe/.test(names[bi]||''))continue;v.fromBufferAttribute(pos,i);if(o.applyBoneTransform)o.applyBoneTransform(i,v);v.applyMatrix4(o.matrixWorld);ys.push(v.y)}});
       ys.sort((a,b)=>a-b);return{y:ys.length?ys[Math.min(4,ys.length-1)]:9,p:Math.atan2(t.y,Math.hypot(t.x,t.z))}};
     apply(0);let best=0,yBest=info().y;
-    if(yBest>ground+.02){for(let th=.05;th<=.7;th+=.05){apply(th);const m=info();if(m.p<-.42||m.y<ground-.01||m.y>yBest-.003)break;best=th;yBest=m.y;if(m.y<=ground+.02)break}if(yBest>ground+.18)best=0}
+    if(yBest>ground+.02){const lim=s.sofa?-.58:-.42,step=s.sofa?.02:.05,done=s.sofa?ground+.004:ground+.02;for(let th=step;th<=.7;th+=step){apply(th);const m=info();if(m.p<lim||m.y<ground-.008||m.y>yBest-.003)break;best=th;yBest=m.y;if(m.y<=done)break}if(yBest>ground+.18)best=0}
     g.userData.pfTh=best;window.__pf={th:best,foot:+yBest.toFixed(3),ground}}
   apply(g.userData.pfTh||0)}
 /* the sit clip leaves a shoe over the rim. Put that clip back each frame, then point the knees, feet and hands into the tub once so it cannot stack. */
@@ -18409,7 +18399,7 @@ function crowdWarm(r,i){const K=['#7a1f24','#24344f','#3d4a3a','#d8d2c4','#5a463
   const hat=new THREE.Group(),sc=new THREE.Group(),M=(g,m,par,p,s)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);if(s)o.scale.set(...s);par.add(o);return o};
   M(new THREE.SphereGeometry(.1,18,9,0,Math.PI*2,0,Math.PI/2),a,hat,[0,.125,.0],[1.05,1.15,1.12]);M(new THREE.CylinderGeometry(.104,.104,.045,18,1,true),b,hat,[0,.14,.0],[1.05,1,1.12]);if(i%2)M(new THREE.SphereGeometry(.032,10,8),b,hat,[0,.25,0]);
   M(new THREE.TorusGeometry(.072,.032,8,20),b,sc,[0,0,.01],[1,1,.85]).rotation.x=Math.PI/2;M(new THREE.BoxGeometry(.07,.26,.02),b,sc,[.045,-.13,.085]).rotation.z=.08;
-  hat.visible=sc.visible=false;S3.scene.add(hat,sc);r.hat=hat;r.scarf=sc;r.hb=r.m.getObjectByName('Bip01_Head');r.nb=r.m.getObjectByName('Bip01_Neck')}
+  hat.visible=sc.visible=false;hat.userData.mxMove=sc.userData.mxMove=1;hat.userData.nobake=sc.userData.nobake=1;hat.userData.person=sc.userData.person=1;S3.scene.add(hat,sc);r.hat=hat;r.scarf=sc;r.hb=r.m.getObjectByName('Bip01_Head');r.nb=r.m.getObjectByName('Bip01_Neck')}
 function crowdWarmAt(r){const on=!!(S3.sea&&(S3.sea.smoke||S3.sea.snow))&&r.m.visible&&r.hb&&r.nb;r.hat.visible=r.scarf.visible=on;if(!on)return;r.hb.getWorldPosition(r.hat.position);r.nb.getWorldPosition(r.scarf.position);r.scarf.position.y-=.06;r.hat.quaternion.copy(r.m.quaternion);r.scarf.quaternion.copy(r.m.quaternion);r.hat.scale.setScalar(r.m.scale.x);r.scarf.scale.setScalar(r.m.scale.x)}
 /* v178: the townspeople walking and chatting nearest you become real people (the sellers' Rocketbox winter looks, so no extra download); the old figure stays the hidden anchor that the town moves, and farther away it is shown as before */
 const TOWNRIG={n:14,on:new Set(),pool:{}};
@@ -18420,7 +18410,7 @@ function crowdKid(p){const c=S3.sea||{},L=['k_cf2','k_cm1'].concat(c.season==='w
 /* v181: riverboat passengers (TOUR.crowd) are not in PEOPLE, so they get a stable index of their own */
 function crowdIx(p){const i=PEOPLE.indexOf(p);return i>=0?i:p.ix??(p.ix=PEOPLE.length+TOUR.crowd.indexOf(p))}
 function crowdOn(p){const v=p.k&&p.k<.85?crowdKid(p):crowdLook(VEND.v[(crowdIx(p)*7)%VEND.v.length]),g=crowdG(v);if(!g)return;let r=(TOWNRIG.pool[v]||(TOWNRIG.pool[v]=[])).pop();
-  if(!r){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});m.scale.setScalar(v[0]==='m'?1:1.047);const mx=new THREE.AnimationMixer(m),A={};for(const c of g.animations)A[c.name]=mx.clipAction(c);S3.scene.add(m);r={v,m,mx,A}}
+  if(!r){const m=SkeletonUtils.clone(g.scene);m.traverse(o=>{if(o.isMesh)rbMat(o)});m.scale.setScalar(v[0]==='m'?1:1.047);const mx=new THREE.AnimationMixer(m),A={};for(const c of g.animations)A[c.name]=mx.clipAction(c);m.userData.mxMove=1;m.userData.nobake=1;m.userData.person=1;S3.scene.add(m);r={v,m,mx,A}}
   if(!r.hat)crowdWarm(r,crowdIx(p));r.cur=null;r.m.visible=true;p.cr=r;p.cvis=p.g.children.map(c=>c.visible);TOWNRIG.on.add(p)}
 /* v180: the sellers' jackets only when it's cool; in spring and summer the same people wear their own shirts and lighter tops */
 function crowdLook(v){const c=S3.sea||{};return c.season==='summer'||c.season==='spring'&&!c.smoke?v.replace('_leather','_own').replace(/_c$/,''):v}
@@ -18432,7 +18422,7 @@ function crowdRig(dt){if(!S3||!S3.cam)return;const P=S3.cam.position,W=new THREE
     const lg=p.legs&&p.legs[0];p.sit=!!(lg&&Math.abs(lg.rotation.x)>.9);if(V3T-(p.cw||-99)>4&&!p.sit&&!(lg&&Math.abs(lg.rotation.x)<.3&&Math.abs(lg.rotation.z)<.3))continue;p.g.getWorldPosition(W);const d=Math.hypot(W.x-P.x,W.z-P.z);if(d<40)cand.push([d,p])}
   cand.sort((a,b)=>a[0]-b[0]);const keep=new Set(cand.slice(0,TOWNRIG.n).map(c=>c[1]));for(const p of[...TOWNRIG.on])if(!keep.has(p))crowdOff(p);
   for(const p of keep){if(!p.cr)crowdOn(p);const r=p.cr;if(!r)continue;for(const c of p.g.children)c.visible=false;p.g.getWorldPosition(r.m.position);p.g.getWorldQuaternion(r.m.quaternion);
-    const nm=p.sit&&r.A.Sit?'Sit':p.cv>.25&&r.A.Walk?'Walk':'Idle',ac=r.A[nm];if(ac&&r.cur!==ac){ac.reset().fadeIn(.3).play();if(r.cur)r.cur.fadeOut(.3);r.cur=ac}if(nm==='Walk')ac.timeScale=Math.min(1.5,Math.max(.6,p.cv/1.3));r.mx.update(dt);if(nm==='Sit')crowdSeat(p,r);crowdWarmAt(r)}}
+    const nm=p.sit&&r.A.Sit?'Sit':p.cv>.25&&r.A.Walk?'Walk':'Idle',ac=r.A[nm];if(ac&&r.cur!==ac){ac.reset().fadeIn(.3).play();if(r.cur)r.cur.fadeOut(.3);r.cur=ac}if(nm==='Walk')ac.timeScale=Math.min(1.5,Math.max(.6,p.cv/1.3));r.mx.update(dt);if(nm==='Sit')crowdSeat(p,r);crowdWarmAt(r);r.m.matrixAutoUpdate=true;r.m.updateMatrixWorld();if(r.hat){r.hat.matrixAutoUpdate=r.scarf.matrixAutoUpdate=true;r.hat.updateMatrixWorld();r.scarf.updateMatrixWorld()}}}
 /* v181: seated figures (salon diners, café, benches) become real people too: the Sit clip, pelvis moved onto the old figure's hips */
 function crowdSeat(p,r){const pb=r.pb||(r.pb=r.m.getObjectByName('Bip01_Pelvis'));if(!pb)return;const a=new THREE.Vector3(),b=new THREE.Vector3();p.legs[0].getWorldPosition(a);if(p.legs[1]){p.legs[1].getWorldPosition(b);a.add(b).multiplyScalar(.5)}r.m.updateMatrixWorld(true);pb.getWorldPosition(b);r.m.position.add(a.sub(b))}
 {const vr=vendRig;vendRig=function(dt){const r=vr.apply(this,arguments);try{crowdRig(dt);horseTick(dt)}catch(e){console.error('crowd',e)}return r}}
