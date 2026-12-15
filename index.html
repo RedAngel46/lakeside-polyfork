@@ -3481,6 +3481,14 @@ function hsBuild(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
     bx(g,matC('#efe9de'),5.55,5.75,.82,.86,3.6,3.95);
     for(const [z,y] of[[5.0,2.6],[9.0,2.6]]){cy(g,brass,.05,.03,6.35,2.87,z);cy(g,black,.005,.3,6.35,2.57,z);sp(g,L('#f6ead2',{emissive:'#ffd9a0',emissiveIntensity:.8,transparent:true,opacity:.9}),.11,.13,.11,6.35,2.5,z);lamp(0,6.35,2.4,z,.8,6)}
     pl(g,ARTS[3],.7,.5,7.25,1.55,3.3,0,-Math.PI/2);
+    /* coat rack on the hall wall: a coat and boots you put on over the outfit you already have */
+    const wool=fab('#6b4e3a'),boot=L('#241c16');
+    cy(g,walnut,.04,1.55,5.58,0,7.05);bx(g,walnut,5.5,5.66,1.48,1.54,6.55,7.55);
+    const rack=[
+      bx(g,wool,5.50,5.70,.38,1.46,6.55,7.00),bx(g,wool,5.50,5.70,.42,1.46,7.08,7.52),
+      bx(g,boot,5.66,5.82,.02,.18,6.58,6.80),bx(g,boot,5.66,5.82,.02,.18,6.82,7.02),
+      bx(g,boot,5.66,5.82,.02,.18,7.10,7.30),bx(g,boot,5.66,5.82,.02,.18,7.32,7.52)];
+    for(const o of rack)o.name='hs-rack';HS.rack=rack;ob(5.46,5.84,6.5,7.6,0);
   }
   /* ---------- WC ---------- */
   {const g=D0;bx(g,subway,5.47,8.33,0,1.2,.07,.1,.5);cy(g,white,.19,.4,7.7,0,.45);bx(g,white,7.48,7.92,.4,.75,.07,.22);sp(g,white,.2,.05,.25,7.7,.42,.5);
@@ -3556,8 +3564,8 @@ function hsBuild(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
   /* ---------- main bedroom (south-west) ---------- */
   {const g=B1;accent(g,'z',0,4.66,9.94,'#5d6f60',1);bed(g,1,.12,7.3,Math.PI/2,1.8,2.1,fab('#f1ede6'),fab('#4a5a4e'),fab('#a8552f'));nst(g,1,.3,6.05,true);nst(g,1,.3,8.55,true);
     rugP(g,1,1.7,7.3,2.6,3.2,'#d8cdb8','#8a7a62');ward(g,1,1.4,3.9,4.67,5.3,L('#e3ddd2'));
-    {const c=new THREE.Group();c.position.set(4.6,F,9.3);c.rotation.y=Math.PI*.8;g.add(c);const v=fab('#2f4a3c');bx(c,v,-.38,.38,.12,.45,-.4,.38);bx(c,v,-.38,.38,.45,1.0,.22,.4);bx(c,v,-.4,-.28,.45,.68,-.4,.38);bx(c,v,.28,.4,.45,.68,-.4,.38);bx(c,walnut,-.36,.36,0,.12,-.36,.36)}ob(4.1,5.1,8.8,9.8,1);
-    {const x=3.9,z=9.55;cy(g,black,.13,.03,x,F,z);cy(g,black,.012,1.4,x,F,z);cy(g,shadeM.clone(),.15,.25,x,F+1.38,z,.11);lamp(1,x,F+1.4,z,.45,4)}
+    {const c=new THREE.Group();c.position.set(3.5,F,8.7);c.rotation.y=Math.PI;g.add(c);const v=fab('#2f4a3c');bx(c,v,-.38,.38,.12,.45,-.18,.38);bx(c,v,-.38,.38,.45,1.0,.22,.4);bx(c,v,-.4,-.28,.45,.68,-.18,.38);bx(c,v,.28,.4,.45,.68,-.18,.38);bx(c,walnut,-.34,.34,0,.12,-.16,.34)}ob(3.08,3.92,8.26,9.12,1);
+    {const x=4.85,z=9.78;cy(g,black,.13,.03,x,F,z);cy(g,black,.012,1.4,x,F,z);cy(g,shadeM.clone(),.15,.25,x,F+1.38,z,.11);lamp(1,x,F+1.4,z,.45,4)}
     bx(g,walnut,.07,.11,F+1.3,F+2.2,6.62,7.98);pl(g,ARTS[0],1.2,.8,.115,F+1.75,7.3,0,Math.PI/2);ceilLamp(g,1,2.6,7.3,.9);const curt=fab('#d8cdb8');drape(g,'x',10,1.5,3.9,F,-1,curt)}
   /* ---------- bedroom 2 (north-west): a guest room with a desk ---------- */
   {const g=B1;accent(g,'z',0,.06,4.54,'#76889a',1);bed(g,1,.12,2.4,Math.PI/2,1.4,2.05,fab('#efe9de'),fab('#3a4656'),fab('#c9b48e'));nst(g,1,.3,1.35,true);nst(g,1,.3,3.45,false);
@@ -3590,7 +3598,7 @@ function hsBuild(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
   for(const x of[10.2,10.8,11.4]){seat({k:'sit',l:0,x,z:6.5,yaw:Math.PI,top:.50,nest:.04,dine:1,up:[x,5.85],r:.45},'🪑 Sit at the table');seat({k:'sit',l:0,x,z:8.3,yaw:0,top:.50,nest:.04,dine:1,up:[x,8.95],r:.45},'🪑 Sit at the table')}
   for(const x of[10.35,10.9,11.45])seat({k:'sit',l:0,x,z:3.88,yaw:0,top:.74,up:[x,4.5],r:.4},'🪑 Sit at the island');
   seat({k:'sit',l:1,x:6.9,z:.36,yaw:Math.PI,top:.48,nest:.06,up:[6.9,1.05],r:.6,msg:'🪟 You curl up on the window seat · snow is falling outside'},'🪟 Sit on the window seat');
-  seat({k:'sit',l:1,x:4.6,z:9.3,yaw:Math.PI*.8,top:.45,nest:.08,up:[3.5,8.6],r:.6},'🪑 Sit in the armchair');
+  seat({k:'sit',l:1,x:3.5,z:8.7,yaw:Math.PI,top:.45,nest:.02,up:[3.5,9.5],r:.6},'🪑 Sit in the armchair');
   seat({k:'sit',l:1,x:3.4,z:1.05,yaw:0,top:.50,nest:.04,up:[4.3,1.55],r:.55},'🪑 Sit at the desk');
   const lie=(s,lab)=>{ACTS.push({id:'hsBed',hl:s.l,p:new THREE.Vector3(X+s.up[0],0,Z+s.up[1]),r:s.r||.6,lab,go:()=>hsSeat(s),more:s.bed?[{lab:'😴 Go to sleep',go:()=>{hsSeat(s);setTimeout(hsSleep,600)}}]:null})};
   for(const z of[7.05,7.55])lie({k:'lie',l:1,hx:.42,hz:z,cz:7.3,dx:1,dz:0,sh:.62,bed:1,up:[2.75,z]},'🛏️ Lie down on the bed');
@@ -3840,9 +3848,7 @@ function carModel(col,opt){opt=opt||{};const S=S3,M=CARM||(CARM=carMats()),g=new
     box(M.seat,1.4,.16,.5,0,.42,1.05);box(M.seat,1.4,.6,.13,0,.8,1.36,.12);box(M.dash,1.5,.18,.42,0,.88,-.86);box(M.dash,1.5,.05,.3,0,.985,-.95);
     const ga=new THREE.Mesh(S.planeG,M.gauge);ga.scale.set(.3,.11,1);ga.position.set(-.37,.93,-.645);B.add(ga);const sw=new THREE.Mesh(new THREE.TorusGeometry(.18,.022,8,22),M.dark);sw.position.set(-.37,.9,-.42);sw.rotation.x=-.5;sw.scale.setScalar(.92);B.add(sw);box(M.dark,.04,.04,.3,-.37,.95,-.6,-.42);box(M.dark,.15,.05,.025,0,1.45,-.42);
     for(const [x,z,m,s] of[[-.4,1.75,0,.36],[.25,1.8,1,.42],[.05,2.1,2,.3]]){box(M.gifts[m],s,s*.8,s,x,.4+s*.4,z);box(M.rib,s+.01,s*.8+.01,.04,x,.4+s*.4,z);box(M.rib,.04,s*.8+.01,s+.01,x,.4+s*.4,z)}}
-  if(opt.tree!==false){for(const sx of[-1,1]){box(M.chrome,.035,.035,1.9,sx*.6,1.62,.95);for(const z of[.15,1.75])box(M.dark,.05,.05,.06,sx*.6,1.595,z)}box(M.dark,1.3,.04,.05,0,1.62,.25);box(M.dark,1.3,.04,.05,0,1.62,1.65);
-    for(let k=0;k<7;k++){const r=.44-k*.054,len=.5,z=1.86-k*.235;const tr=new THREE.Mesh(CARM.firG,M.fir);tr.scale.set(r,len,r*.8);tr.rotation.set(-Math.PI/2,0,k*.9);tr.position.set(0,1.95,z-len/2);B.add(tr)}const tk=new THREE.Mesh(S.cylG,M.bark);tk.scale.set(.06,.18,.06);tk.rotation.x=Math.PI/2;tk.position.set(0,1.96,1.95);B.add(tk);
-    for(const [z,r] of[[1.45,.36],[.6,.26]]){const s=new THREE.Mesh(new THREE.TorusGeometry(r,.022,6,16),M.strap);s.position.set(0,1.98,z);s.scale.y=.85;B.add(s)}}
+
   v3Bake(B);
   const tireG=CARM.tireG||(CARM.tireG=new THREE.CylinderGeometry(.34,.34,.23,20).rotateZ(Math.PI/2)),rimG=CARM.rimG||(CARM.rimG=new THREE.CylinderGeometry(.21,.21,.24,16).rotateZ(Math.PI/2));const wheels=[];
   for(const [x,z,fr] of[[-.8,-1.42,1],[.8,-1.42,1],[-.8,1.38,0],[.8,1.38,0]]){const piv=new THREE.Group();piv.position.set(x,.34,z);const sp=new THREE.Group();piv.add(sp);sp.add(new THREE.Mesh(tireG,M.tire),new THREE.Mesh(rimG,M.chrome));for(const sx of[-1,1]){const ww=new THREE.Mesh(CARM.wwG||(CARM.wwG=new THREE.TorusGeometry(.27,.03,6,24)),M.white);ww.rotation.y=Math.PI/2;ww.position.x=sx*.112;sp.add(ww);const hc=new THREE.Mesh(CARM.hcG||(CARM.hcG=new THREE.CylinderGeometry(.08,.11,.03,12).rotateZ(Math.PI/2)),M.dark);hc.position.x=sx*.125;sp.add(hc);const lug=new THREE.Mesh(S.boxG,M.dark);lug.scale.set(.02,.03,.16);lug.position.x=sx*.121;sp.add(lug)}g.add(piv);wheels.push({piv,sp,fr})}
@@ -5772,6 +5778,8 @@ function srBuild(){const S=S3;if(!S||!PL.built)return;const T=plTexs(),snow=!!S.
   try{v3Bake(root)}catch(e){}
   srHouses()}
 function srHouses(){if(!SR.root)return;const want=new Map();for(const r of SR.list)want.set(r.slot,r);
+  /* 1401, 1402, 1404 and 1403 stay on the street even when nobody has claimed the fourth lot */
+  if(SR.mine!=null){const mine=SR.mine,i=mine>>1;for(const k of[mine^1,((i+1)<<1)|(mine&1),((i+1)<<1)|((mine&1)^1)])if(!want.has(k))want.set(k,{slot:k,player:'',name:'Neighbour'})}
   for(const [slot,h] of SR.hs){const r=want.get(slot);if(!r||h.k!==r.name+'|'+r.player){SR.root.remove(h.g);h.g.traverse(o=>{if(o.isMesh&&o.geometry!==S3.boxG&&o.geometry!==S3.planeG&&o.geometry!==PL.prism)o.geometry.dispose()});SR.hs.delete(slot)}}
   for(const [slot,r] of want){if(SR.hs.has(slot))continue;const d=srLot(slot);if(d.x1>SR.xE)continue;d.owner=r.name;const g=srHouse(d);g.userData.nobake=1;SR.root.add(g);SR.hs.set(slot,{g,d,r,k:r.name+'|'+r.player})}
   srActs()}
@@ -5854,7 +5862,7 @@ function srPorchRails(h){const d=h.d,g=h.g,S=S3;if(!g)return;const old=g.userDat
   const postM=g.userData.postM||(g.userData.postM=new THREE.MeshLambertMaterial({color:'#5c4030'})),railM=g.userData.railM||(g.userData.railM=new THREE.MeshLambertMaterial({color:'#e7dcc8'}));
   const grp=new THREE.Group();g.add(grp);g.userData.rails=grp;const x0=-6.55,x1=6.55,z1=7.05,dx=d.doorX||0;
   const box=(m,xA,xB,yA,yB,zA,zB)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(Math.abs(xB-xA)||.02,Math.abs(yB-yA)||.02,Math.abs(zB-zA)||.02);o.position.set((xA+xB)/2,(yA+yB)/2,(zA+zB)/2);o.castShadow=o.receiveShadow=true;grp.add(o)};
-  const post=(x,z)=>box(postM,x-.06,x+.06,.36,2.50,z-.06,z+.06),zb=4.62;
+  const post=(x,z)=>box(postM,x-.06,x+.06,.36,3.30,z-.06,z+.06),zb=4.62;
   post(x0+.14,zb);post(x1-.14,zb);post(x0+.14,z1);post(x1-.14,z1);
   const gap0=Math.max(x0+.4,dx-.95),gap1=Math.min(x1-.4,dx+.95);post(gap0,z1);post(gap1,z1);
   for(const x of[-3.3,-.2,3.3])if(x<gap0-.7||x>gap1+.7)post(x,z1);
@@ -5863,9 +5871,10 @@ function srPorchRails(h){const d=h.d,g=h.g,S=S3;if(!g)return;const old=g.userDat
 function srPorch(d,g){const S=S3,wood=new THREE.MeshLambertMaterial({color:'#7a5a3e'}),stone=new THREE.MeshLambertMaterial({color:'#8d867b'}),roofM=new THREE.MeshLambertMaterial({color:'#3c3834'}),postM=new THREE.MeshLambertMaterial({color:'#5c4030'});
   const slab=(m,x0,x1,y0,y1,z0,z1)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(x1-x0,y1-y0,z1-z0);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;g.add(o);return o};
   slab(wood,-6.55,6.55,0,.28,4.40,7.16);slab(wood,-6.55,6.55,.28,.36,4.40,7.16);
-  const beam=(xA,xB,zA,zB)=>slab(postM,xA,xB,2.44,2.62,zA,zB);
+  /* beam and roof clear the front door (top 3.0) and the ground-floor window (top 3.10) */
+  const beam=(xA,xB,zA,zB)=>slab(postM,xA,xB,3.24,3.42,zA,zB);
   beam(-6.62,6.62,6.97,7.13);beam(-6.62,6.62,4.54,4.70);beam(-6.62,-6.48,4.54,7.13);beam(6.48,6.62,4.54,7.13);
-  slab(roofM,-6.75,6.75,2.60,2.76,4.36,7.32);
+  slab(roofM,-6.75,6.75,3.40,3.56,4.36,7.32);
   const steps=new THREE.Group();g.add(steps);g.userData.steps=steps;
   const riser=(y1,z0,z1)=>{const o=new THREE.Mesh(S.boxG,stone);o.scale.set(1.5,y1,z1-z0);o.position.set(0,y1/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;steps.add(o)};
   riser(.36,7.02,7.6);riser(.18,7.42,8.55);
@@ -8002,11 +8011,7 @@ function cr2Model(col,opt){opt=opt||{};const S=S3,M=CARM||(CARM=carMats()),G=cr2
   if(!opt.npc){box(M.carpet,1.5,.06,3.0,0,.33,.5);box(M.dash,1.6,.22,.42,0,.86,-.78);box(M.dash,1.6,.05,.3,0,.98,-.85);box(M.liner,1.4,.02,1.0,0,1.43,.45);box(M.dash,.24,.3,.5,0,.48,-.35);
     for(const sx of[-1,1]){box(M.seat,.5,.14,.52,sx*.37,.45,.12);box(M.seat,.5,.66,.12,sx*.37,.84,.42,.12);box(M.seat,.28,.18,.1,sx*.37,1.24,.47,.12)}box(M.seat,1.4,.14,.5,0,.45,1.05);box(M.seat,1.4,.58,.12,0,.8,1.34,.12);
     const ga=new THREE.Mesh(S.planeG,M.gauge);ga.scale.set(.3,.11,1);ga.position.set(-.37,.93,-.6);B.add(ga);const sw=new THREE.Mesh(new THREE.TorusGeometry(.18,.022,8,22),M.dark);sw.position.set(-.37,.9,-.42);sw.rotation.x=-.5;sw.scale.setScalar(.92);B.add(sw)}
-  /* a Christmas tree tied to the roof for the holiday trip */
-  if(opt.tree!==false&&!opt.npc&&S.sea&&S.sea.xmas){for(const sx of[-1,1])box(X.blk,.04,.04,1.0,sx*.55,1.5,.45);
-    const tr=new THREE.Mesh(wdFirCrown(0),firVol().m[0]);tr.scale.set(.72,1.15,.72);tr.rotation.x=Math.PI/2;tr.position.set(0,1.42,.05);B.add(tr);
-    const tk=new THREE.Mesh(S.cylG,M.bark);tk.scale.set(.04,.22,.04);tk.rotation.x=Math.PI/2;tk.position.set(0,1.62,-.08);B.add(tk);
-    for(const [z,rad] of[[.32,.08],[.68,.05]]){const s=new THREE.Mesh(new THREE.TorusGeometry(rad,.01,6,18),M.strap);s.position.set(0,1.5,z);B.add(s)}}
+
   try{v3Bake(B)}catch(e){}
   /* wheels: tyre, five-spoke alloy, brake disc and caliper */
   const wheels=[];for(const [x,z,fr] of[[-.8,-1.42,1],[.8,-1.42,1],[-.8,1.38,0],[.8,1.38,0]]){const piv=new THREE.Group();piv.position.set(x,.34,z);const sp=new THREE.Group();piv.add(sp);
@@ -8034,10 +8039,11 @@ function srGarage(d,g){const S=S3,T=plTexs(),snow=!!S.sea.snow,L=(c,o)=>new THRE
   B(stone,.17,.25,D+.1,x1-.075,.125,cz);B(stone,W+.1,.25,.17,cx,.125,z0+.075);B(stone,.42,.25,.17,x0+.26,.125,z1-.075);B(stone,.42,.25,.17,x1-.2,.125,z1-.075);B(wallM,.15,H,D,x1-.075,.25+H/2,cz);B(wallM,W,H,.15,cx,.25+H/2,z0+.075);
   B(wallM,.4,H,.15,x0+.2+.06,.25+H/2,z1-.075);B(wallM,.4,H,.15,x1-.2,.25+H/2,z1-.075);B(wallM,W,.45,.15,cx,.25+H-.225,z1-.075);
   B(trim,.08,H-.45,.18,x0+.48,.25+(H-.45)/2,z1-.05);B(trim,.08,H-.45,.18,x1-.42,.25+(H-.45)/2,z1-.05);B(trim,W-.8,.08,.18,cx,.25+H-.45,z1-.05);
-  B(conc,W-.2,.02,D-.2,cx,.012,cz);
-  /* the house eave sits metres above the garage. A lean-to follows that eave, tucked under it, so the side is not open to the sky. Heights are the cottage roof at local x 6.7, minus a little so the new roof stays underneath. */
-  const eave=[[-2.4,8.21],[-2,8.46],[-1.6,8.71],[-1.2,8.96],[-.8,9.21],[-.4,9.45],[0,9.64],[.4,9.45],[.8,9.21],[1.2,8.96],[1.6,8.71],[2,8.46],[2.4,8.21],[2.8,7.97],[3.2,7.72],[3.6,7.47],[4,7.22],[4.4,6.97],[4.8,6.73],[5.2,6.48],[5.4,6.17]];
-  const xIn=6.35,xOut=11.05,yOut=3.28,th=.16,nE=eave.length,pos=[],idx=[];
+  /* concrete under the walls, beside the car and behind it, so the lawn cannot show inside */
+  const fx0=6.35,fx1=10.70,fz0=z0-.22,fz1=z1+.28,fw=fx1-fx0,fmx=(fx0+fx1)/2;B(conc,fw,.05,fz1-fz0,fmx,.018-.025,(fz0+fz1)/2);
+  /* a low shed on the walls, just above the door. The edge against the house is lower than the old eave, not higher. */
+  const yTop=.25+H,th=.16,xIn=6.45,xOut=10.88,zA=z0-.15,zB=z1+.12,yIn=yTop+th-.05,yOut=yTop+th-.08;
+  const eave=[[zA,yIn],[zB,yIn]],nE=eave.length,pos=[],idx=[];
   for(let i=0;i<nE;i++){const z=eave[i][0],y=eave[i][1];pos.push(xIn,y,z,xOut,yOut,z,xIn,y-th,z,xOut,yOut-th,z)}
   for(let i=0;i<nE-1;i++){const a=i*4;idx.push(a,a+4,a+1,a+1,a+4,a+5,a+2,a+3,a+6,a+3,a+7,a+6,a,a+2,a+4,a+2,a+6,a+4,a+1,a+5,a+3,a+3,a+5,a+7)}
   idx.push(0,1,2,1,3,2,(nE-1)*4,(nE-1)*4+2,(nE-1)*4+1,(nE-1)*4+1,(nE-1)*4+2,(nE-1)*4+3);
@@ -8047,8 +8053,8 @@ function srGarage(d,g){const S=S3,T=plTexs(),snow=!!S.sea.snow,L=(c,o)=>new THRE
   /* carriage lights either side of the door */
   const lm=plMat('srglow',()=>L('#ffe2b0',{emissive:'#ffcf86',emissiveIntensity:.3}));for(const x of[x0+.3,x1-.25]){B(dark,.16,.26,.1,x,2.0,z1+.06);B(lm,.11,.16,.08,x,2.0,z1+.1)}
   /* driveway */
-  const north=d.side==='n',cz0=(d.hz0+d.hz1)/2,zc=north?(20.35-cz0):(cz0-24.0);const dw=new THREE.Mesh(S.planeG,conc);dw.rotation.x=-Math.PI/2;dw.scale.set(3.6,zc-z1,1);dw.position.set(cx,.018,(z1+zc)/2);st.add(dw);
-  for(let z=z1+2.2;z<zc-.4;z+=2.4)B(plMat('srjoint',()=>L('#8e8a82')),3.6,.005,.03,cx,.022,z);
+  const north=d.side==='n',cz0=(d.hz0+d.hz1)/2,zc=north?(20.35-cz0):(cz0-24.0);const dw=new THREE.Mesh(S.planeG,conc);dw.rotation.x=-Math.PI/2;dw.scale.set(fw,zc-z1,1);dw.position.set(fmx,.018,(z1+zc)/2);st.add(dw);
+  for(let z=z1+2.2;z<zc-.4;z+=2.4)B(plMat('srjoint',()=>L('#8e8a82')),fw,.005,.03,fmx,.022,z);
   try{v3Bake(st)}catch(e){}
   /* the sectional door rolls up into the header */
   const dm=plMat('srgdoor',()=>{const c=cvs(256,256),q=c.getContext('2d');q.fillStyle='#efebe3';q.fillRect(0,0,256,256);for(let i=0;i<4;i++){q.fillStyle='rgba(0,0,0,.18)';q.fillRect(0,i*64+62,256,2);for(let k=0;k<4;k++){q.strokeStyle='rgba(0,0,0,.1)';q.lineWidth=2;q.strokeRect(k*64+8,i*64+10,48,42)}}return L('#ffffff',{map:tex(c)})});
@@ -8065,8 +8071,34 @@ function srFence(d,g){const S=S3,c=plMat('srfence',()=>{const t=tex(rkPlank(512,
   const R=(xa,za,xb,zb)=>{const [a,b]=srW(d,xa,za),[c2,e]=srW(d,xb,zb);return[Math.min(a,c2)-.12,Math.min(b,e)-.12,Math.max(a,c2)+.12,Math.max(b,e)+.12]};
   return[R(-SX,LZ,SX,LZ),R(-SX,LZ,-SX,0),R(SX,LZ,SX,-2),R(-SX,0,-8.75,0),R(-7.15,0,-6.62,0),R(GAR.x1,-2,SX,-2),R(-8.7,-1.45,-8.6,0),
     R(GAR.x1-.15,GAR.z0,GAR.x1,GAR.z1),R(GAR.x0,GAR.z0,GAR.x1,GAR.z0+.15),R(GAR.x0,GAR.z1-.15,GAR.x0+.46,GAR.z1),R(GAR.x1-.4,GAR.z1-.15,GAR.x1,GAR.z1)]}
+/* 1401 and 1402: patio, table, chairs, grill, flowers and a swing. 1403 and 1404: two trees. All inside the fence. */
+function srYard(d,g){const n=d.n,full=n===1401||n===1402,trees=n===1403||n===1404;if(!full&&!trees)return;const S=S3,st=new THREE.Group();st.name='sr-yard';g.add(st);
+  const box=(m,x0,x1,y0,y1,z0,z1)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(x1-x0,y1-y0,z1-z0);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;st.add(o);return o};
+  const stone=new THREE.MeshLambertMaterial({color:'#b7b1a4'}),soil=new THREE.MeshLambertMaterial({color:'#6b4a32'});
+  d.yardBoxes=[];d.yardTrunks=[];d.yardSeats=[];
+  const oak=(x,z,ry)=>{pfPut('broadleaf-oak-997c22',[x,0,z],ry,null,st);d.yardTrunks.push([x,z,.38])};
+  if(trees){oak(-6.4,-8.7,.5);oak(6.1,-8.4,-.7);return}
+  for(const [x0,x1] of [[-1.55,-.52],[-.42,.42],[.52,1.55]])for(const [z0,z1] of [[-8.15,-6.95],[-6.85,-5.75]])box(stone,x0,x1,.012,.04,z0,z1);
+  const py=.04;pfPut('bistro-table-877a6d',[0,py,-7.05],0,null,st);d.yardBoxes.push([-.4,.4,-7.45,-6.65]);
+  const chair=(x,z,ry,face)=>{pfPut('painted-taverna-chair-f4e97e',[x,py,z],ry,null,st);d.yardBoxes.push([x-.28,x+.28,z-.26,z+.26]);d.yardSeats.push({lx:x,lz:z,face,top:py+.46,lab:'🪑 Sit at the patio table',msg:'🪑 You sit at the patio table · walk to stand up'})};
+  chair(0,-6.22,Math.PI,-1);chair(0,-7.88,0,1);for(const s of d.yardSeats)s.side=.8;
+  const grill=new THREE.Group();grill.position.set(2.4,0,-6.35);st.add(grill);
+  const add=(geo,col,sx,sy,sz,x,y,z)=>{const o=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:col}));o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;grill.add(o)};
+  add(S.cylG,'#3a3d42',.28,.24,.28,0,.62,0);add(S.sphG,'#2c2f33',.3,.14,.3,0,.78,0);add(S.cylG,'#1e2024',.02,.14,.02,0,.9,0);add(S.sphG,'#1e2024',.045,.045,.045,0,.98,0);
+  for(const sx of[-1,1])for(const sz of[-1,1])add(S.cylG,'#1e2024',.028,.5,.028,sx*.18,.25,sz*.18);
+  add(S.boxG,'#5a4030',.34,.015,.34,0,.7,0);add(S.boxG,'#3a3d42',.2,.035,.26,.46,.6,0);d.yardBoxes.push([2.05,2.95,-6.7,-6.0]);
+  box(soil,-3.4,10.5,0,.16,-10.72,-10.2);d.yardBoxes.push([-3.4,10.5,-10.72,-10.2]);
+  for(const x of[-2.4,.6,3.8,7.6])pfPut('round-bush-cd2ac0',[x,.16,-10.46],0,null,st);
+  for(const x of[-3.0,-1.2,.0,1.6,2.8,5.0,6.4,8.8])pfPut('wildflower-68d3a1',[x,.16,-10.48],(x*1.7)%6,null,st);
+  oak(-8.6,-8.85,.3);
+  pfPut('backyard-swing-set-38637e',[6.0,0,-8.35],0,null,st);
+  d.yardBoxes.push([4.2,4.6,-9.15,-7.6],[7.4,7.8,-9.15,-7.6]);
+  for(const x of[-.7,.7])d.yardSeats.push({lx:6+x,lz:-8.35,face:1,top:.45,lab:'🪑 Sit on the swing',msg:'🪑 You sit on the swing · walk to stand up'})}
+function srYardActs(h){const d=h.d;if(!d.yardSeats)return;for(const s of d.yardSeats){const [x,z]=srW(d,s.lx,s.lz),[ux,uz]=srW(d,s.lx+(s.side||0),s.lz+(s.side?0:s.face*.85));let yaw=(d.side==='s'?0:Math.PI)+(s.face<0?Math.PI:0);const sh=s.top+.10;
+  const go=()=>{V3.gy=0;hsSeat({k:'sit',l:0,x:x-HS.X,z:z-HS.Z,sh,yaw,up:[ux-HS.X,uz-HS.Z],ov:1,msg:s.msg})};
+  const a={id:'srYard',slot:d.slot,p:new THREE.Vector3(ux,0,uz),r:.75,lab:s.lab,go};ACTS.push(a);SR.acts.push(a)}}
 {const _h=srHouse;srHouse=function(d){return _h.apply(this,arguments)}}
-{const _a=srActs;srActs=function(){_a.apply(this,arguments);for(const h of SR.hs.values())if(h.d.fence)SR.extra.push(...h.d.fence)}}
+{const _a=srActs;srActs=function(){_a.apply(this,arguments);SR.obst=SR.obst.filter(o=>!o.yard);for(const h of SR.hs.values()){if(h.d.fence)SR.extra.push(...h.d.fence);for(const [x0,x1,z0,z1] of h.d.yardBoxes||[]){const b=srBox(h.d,x0,z0,x1,z1);delete b.porch;SR.extra.push(b)}for(const [lx,lz,r] of h.d.yardTrunks||[]){const [x,z]=srW(h.d,lx,lz);SR.obst.push({x,z,r,yard:1})}srYardActs(h)}}}
 /* your car lives in the garage now */
 srCarSpot=function(){if(SR.mine==null)return null;const d=srLot(SR.mine),cx=(GAR.x0+GAR.x1)/2,[x,z]=srW(d,cx,1.3),[ex,ez]=srW(d,cx-2.3,6.4),n=d.side==='n';return{x,z,yaw:n?Math.PI:0,sz:ez,sx:ex,sy:n?Math.PI:0}};
 {const _c=srCar;srCar=function(){if(FD.on||FD.away)return;return _c.apply(this,arguments)}}
@@ -17463,6 +17495,15 @@ function pfPlant(g,po){if(window.__noPlant||!g||!po||po.k!=='sit')return;const L
     if(yBest>ground+.02){for(let th=.05;th<=.7;th+=.05){apply(th);const m=info();if(m.p<-.42||m.y<ground-.01||m.y>yBest-.003)break;best=th;yBest=m.y;if(m.y<=ground+.02)break}if(yBest>ground+.18)best=0}
     g.userData.pfTh=best;window.__pf={th:best,foot:+yBest.toFixed(3),ground}}
   apply(g.userData.pfTh||0)}
+/* the sit clip leaves a shoe over the rim. Put that clip back each frame, then point the knees, feet and hands into the tub once so it cannot stack. */
+function pfTub(g){if(!g||window.__noTub)return;const names=['Bip01_L_Thigh','Bip01_R_Thigh','Bip01_L_Calf','Bip01_R_Calf','Bip01_L_Foot','Bip01_R_Foot','Bip01_L_UpperArm','Bip01_R_UpperArm','Bip01_L_Forearm','Bip01_R_Forearm','Bip01_L_Hand','Bip01_R_Hand'],B=names.map(n=>g.getObjectByName(n));if(B.some(b=>!b))return;
+  if(!g.userData.pfTQ)g.userData.pfTQ=B.map(b=>b.quaternion.clone());
+  B.forEach((b,i)=>b.quaternion.copy(g.userData.pfTQ[i]));
+  const V=THREE.Vector3,cz=(HS.Z||0)+.55,pel=g.getObjectByName('Bip01_Pelvis');if(!pel)return;
+  const aim=(bone,child,to)=>{g.updateMatrixWorld(true);const o=bone.getWorldPosition(new V()),len=child.getWorldPosition(new V()).distanceTo(o);if(len<.05)return;xrAim(bone,child,o.clone().add(to.clone().sub(o).normalize().multiplyScalar(len)))};
+  for(const sd of['L','R']){const th=g.getObjectByName('Bip01_'+sd+'_Thigh'),ca=g.getObjectByName('Bip01_'+sd+'_Calf'),ft=g.getObjectByName('Bip01_'+sd+'_Foot'),z=cz+(sd==='R'?.02:-.02);const hp=th.getWorldPosition(new V());aim(th,ca,new V(hp.x+.34,HS.F+.46,z));aim(ca,ft,new V(hp.x+.08,HS.F+.36,z))}
+  const hip=pel.getWorldPosition(new V());
+  for(const sd of['L','R']){const ua=g.getObjectByName('Bip01_'+sd+'_UpperArm'),fa=g.getObjectByName('Bip01_'+sd+'_Forearm'),ha=g.getObjectByName('Bip01_'+sd+'_Hand'),z=cz+(sd==='R'?.06:-.06);const sh=ua.getWorldPosition(new V());aim(ua,fa,new V(sh.x,HS.F+.36,z));aim(fa,ha,new V(sh.x,HS.F+.42,z))}}
 function pfLap(g){if(!g||window.__noLap)return;const V=THREE.Vector3,loc=o=>g.worldToLocal(o.getWorldPosition(new V())),world=v=>g.localToWorld(v.clone());
   for(const sd of['L','R']){const ua=g.getObjectByName('Bip01_'+sd+'_UpperArm'),fa=g.getObjectByName('Bip01_'+sd+'_Forearm'),ha=g.getObjectByName('Bip01_'+sd+'_Hand'),th=g.getObjectByName('Bip01_'+sd+'_Thigh'),ca=g.getObjectByName('Bip01_'+sd+'_Calf');if(!ua||!fa||!ha||!th||!ca)return;
     g.updateMatrixWorld(true);const sh=loc(ua),sign=sh.x<0?-1:1;
@@ -17501,11 +17542,16 @@ function rbPose(m,P){if(P&&P.r){m.rotateY(P.r);m.position.y+=P.dy||0}if(P&&P.o)m
 {const _m=mpFrame;mpFrame=function(dt,T){const r=_m.apply(this,arguments);if(typeof MP!=='undefined')for(const q of MP.peers.values())try{rbPeer(q,dt)}catch(e){console.error('peer rig',e)}return r}
 const _d=mpDrop;mpDrop=function(id){const q=MP.peers.get(id);if(q&&q.rg&&q.rg.parent)q.rg.parent.remove(q.rg);if(q)q.rgv='x';return _d.apply(this,arguments)}}
 function rgPlay(n,f){const a=RG.act[n];if(!a||RG.cur===a)return;const t=f==null?.25:f;a.reset().setEffectiveWeight(1);if(t)a.fadeIn(t);a.play();if(RG.cur){if(t)RG.cur.fadeOut(t);else RG.cur.stop()}RG.cur=a}
+/* a backpack or something in a hand is part of the outfit mesh. Hide those while she sits, and bring them back when she stands. */
+function pfCarry(g,sit){if(!g)return;g.traverse(o=>{if(!o.isMesh)return;if(/^attach-(back|hands|lefthand|righthand)-mesh$/.test(o.name))o.visible=!sit;if(o.name==='attach-neck-mesh'&&g.userData.pfWrist)o.visible=!sit})}
+/* coat over the current outfit is not hooked up yet: bone boxes read as boards, and the other coat mesh does not fit this skeleton */
+function pfOver(){}
 {const _f=meFrame;meFrame=function(dt,T,moving){const r=_f.apply(this,arguments);if(!RG.on)return r;rgLoad();if(RG.g)rbTex(RG.g,LOOK);const a=ME.av;if(a&&!RG.g){a.g.visible=false;return r}/* v134: no old body flash while the human loads */if(!RG.g||!a)return r;rgLook();
   const po=V3.pose,lie=po&&po.k!=='sit',show=a.g.visible;/* v134: always the human character; shortcut: the rig has one outfit (tinted to your outfit colours), real wardrobe meshes on the rig later */RG.g.visible=show;if(!show)return r;a.g.visible=false;
   RG.g.position.copy(a.g.position);RG.g.rotation.set(0,a.g.rotation.y,0);if(lie){RG.g.rotation.copy(a.g.rotation);RG.g.position.y-=DVK.sink;rbPose(RG.g,hsLp(po))}/* v145: lie down as yourself, laid flat like the old body (same feet origin); v146: sunk into the soft mattress */else if(po&&RG.pel){const s=po.s,k=a.k||1,fy=po.ay-s.sh+.9*k-.04,c=Math.cos(po.ry),n=Math.sin(po.ry),P=RG.pel.clone().multiplyScalar(RG.g.scale.x);/* hips on the seat centre, sit bones ~10 cm under the pelvis joint */const f=s.fw||0;/* v132: deep armchair, hips forward so the calves clear the cushion */const fb=f,dy=0/* Polyfork copy: the Rocketbox sofa and seat nudges floated the low-poly body in front of the cushion *//* sofa: hips toward the open side and up, so the calves hang in front of the cushion *//* v138: Rocketbox pelvis sits higher above the sit bones and the clip leans forward */;RG.g.position.set(po.ax+n*fb-(P.x*c+P.z*n),fy+s.sh-P.y+.1+f*.15+dy,po.az+c*fb-(-P.x*n+P.z*c))}
   rgPlay(po?(lie?'Idle_Loop':'Sitting_Idle_Loop'):(moving||MP.folMv)?(V3.keys.run?'Jog_Fwd_Loop':'Walk_Loop'):'Idle_Loop',po?0:undefined);if(RG.fu)for(const [o,q,v] of RG.fu){o.quaternion.copy(q);o.position.copy(v)}RG.fu=null;RG.mx.update(dt);if(!po)rbStair(RG.g);else if(po.k==='sit'){if(po.tub)pfTub(RG.g);else{pfPlant(RG.g,po);pfLap(RG.g)}}/* one thigh bend from the sit clip, restored each frame so it cannot stack into a crouch */if(lie){pfFlat(RG.g);rbLie(RG.g,hsLp(po));pfLift(RG.g,po,a.g.position.y-.17)}if(RG.ld==='f'&&!RG.rb)rgFem(po);
-  const h=V3.held;if(h&&RG.hand&&!po){if(h.g.parent!==RG.hand)RG.hand.add(h.g);h.g.position.set(0,.09,.03);h.g.rotation.set(0,0,Math.PI/2);h.g.visible=true}
+  pfCarry(RG.g,!!po);pfOver(RG.g,!!V3.over);
+  const hand=RG.hand||RG.g.getObjectByName('Bip01_R_Hand'),h=V3.held;if(h){if(po||!hand)h.g.visible=false;else{if(h.g.parent!==hand)hand.add(h.g);h.g.position.set(0,.09,.03);h.g.rotation.set(0,0,Math.PI/2);h.g.visible=true}}
   return r}}
 
 </script><script type="module">/**
@@ -18182,7 +18228,7 @@ sfAdd=function(){};
 {const ch=church;church=function(){const S=S3,old=propOld(S.scene,()=>ch());for(const o of old)if(o.isGroup)pfHide(o);else if(o.isMesh&&o.material.blending!==THREE.AdditiveBlending)o.visible=false;
   const g=new THREE.Group();g.position.set(0,0,-189);S.scene.add(g);pfFit('brick-church-322885',g,[16,null,30])}}
 {const ph=plHouse;plHouse=function(d){const g=ph.apply(this,arguments);pfHide(g);pfFit(pfPick(PF_HOME,d.cx,d.hz0),g,[d.hw,null,d.hz1-d.hz0]);return g}}
-{const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);pfHide(g);try{srGarage(d,g);d.fence=srFence(d,g)}catch(e){console.error('garage',e)}srPorch(d,g);const w=pfFit(pfPick(['two-storey-family-house-c63c4a','split-level-house-40fe1a','porch-front-cottage-620c29'],d.cx,d.hz0),g,[13,null,10],0,0,()=>srAlignEntrance(d.slot));w.userData.moon=1;/* PBR vertex colours go black under the moon; this lane has no square lamps */return g}}
+{const sh=srHouse;srHouse=function(d){const g=sh.apply(this,arguments);pfHide(g);try{srGarage(d,g);d.fence=srFence(d,g)}catch(e){console.error('garage',e)}srPorch(d,g);try{srYard(d,g)}catch(e){console.error('yard',e)}const w=pfFit(pfPick(['two-storey-family-house-c63c4a','split-level-house-40fe1a','porch-front-cottage-620c29'],d.cx,d.hz0),g,[13,null,10],0,0,()=>srAlignEntrance(d.slot));w.userData.moon=1;/* PBR vertex colours go black under the moon; this lane has no square lamps */return g}}
 {const c0=chalet0;chalet0=function(x,z,rot,name,kind){const gp=c0.apply(this,arguments);if(gp&&gp.isGroup){pfHide(gp);pfFit((kind==='drink'?'hot-cocoa-stand':'christmas-market-stall')+(S3.sea.snow?(kind==='drink'?'-884f36':'-e0ebe9'):'-clear'),gp,[3.8,null,3],-1.2)}return gp}}
 /* the instanced hill firs keep their spots and sizes (scale h/2, h, h/2 of a 1×1×1 tree), only the tree changes */
 function pfInst(ims,n){propLoad('pf/'+n).then(s=>{if(!s)return;const {geo,mesh}=propUnit(s),m=mesh.material.clone();for(const im of ims){if(!im||im.userData.snowCopy||im.userData.fern)continue;const g0=im.geometry;g0.computeBoundingBox();const b=g0.boundingBox,d=b.getSize(new THREE.Vector3()),g=geo.clone();/* the Polyfork tree fills the old tree's own box, so every instance matrix still fits */g.scale(d.x,d.y,d.z);g.translate((b.min.x+b.max.x)/2,b.min.y,(b.min.z+b.max.z)/2);im.geometry=g;im.material=m;im.instanceColor=null;if(im.userData.farTree)treeSplit(im)}})}
@@ -18494,21 +18540,24 @@ function pfQuatAt(track,t){let ip=PF_ARM_I.get(track);if(!ip){ip=track.createInt
 function pfSleeveUpper(root){const top=root.getObjectByName('attach-top-mesh');if(!top||!top.isSkinnedMesh)return false;if(top.userData.pfSleeve)return true;const si=top.geometry.attributes.skinIndex,sw=top.geometry.attributes.skinWeight;if(!si||!sw)return false;const hist={};
   for(let i=0;i<si.count;i++){let best=0,bw=-1;for(let k=0;k<si.itemSize;k++){const w=sw.getComponent(i,k);if(w>bw){bw=w;best=si.getComponent(i,k)}}const nm=(top.skeleton.bones[best]||{}).name||'';if(/Arm|Hand/.test(nm))hist[nm]=1}
   return !!(hist.LeftArm&&!hist.LeftForeArm&&!hist.LeftHand)}
-/* the plaid shirt's sleeves end on the upper arm, so both forearms are bare. A tube on the forearm bone runs from the elbow to the wrist and uses the shirt's own cuff colour. */
-function pfCuffUV(root,side){const top=root.getObjectByName('attach-top-mesh');if(!top||!top.geometry.attributes.uv||!top.geometry.attributes.skinIndex)return null;const uv=top.geometry.attributes.uv,si=top.geometry.attributes.skinIndex,sw=top.geometry.attributes.skinWeight,names=top.skeleton.bones.map(b=>b.name),armI=names.indexOf(side+'Arm');if(armI<0||!sw)return null;let u=0,v=0,n=0;for(let i=0;i<si.count&&n<48;i+=2){let best=0,bw=-1;for(let k=0;k<si.itemSize;k++){const w=sw.getComponent(i,k);if(w>bw){bw=w;best=si.getComponent(i,k)}}if(best!==armI)continue;u+=uv.getX(i);v+=uv.getY(i);n++}return n?[u/n,v/n]:null}
-function pfShirtInk(top){const col=top.geometry&&top.geometry.attributes.color;if(!col)return[0.55,0.78,0.72];let r=0,g=0,b=0,n=0;for(let i=0;i<col.count;i+=4){const R=col.getX(i),G=col.getY(i),B=col.getZ(i);if(R>G+0.04&&R>.4)continue;if(R+G+B<.2)continue;r+=R;g+=G;b+=B;n++}return n?[r/n,g/n,b/n]:[0.55,0.78,0.72]}
-function pfSleeveExtend(root){if(!root||root.userData.pfCuff||!root.userData.pfWrist)return;const top=root.getObjectByName('attach-top-mesh');if(!top)return;root.updateMatrixWorld(true);const ink=pfShirtInk(top);let made=0;
-  for(const side of['Left','Right']){const fore=root.getObjectByName(side+'ForeArm'),hand=root.getObjectByName(side+'Hand');if(!fore||!hand)continue;
-    fore.updateWorldMatrix(true,true);const F=fore.getWorldPosition(new THREE.Vector3()),H=hand.getWorldPosition(new THREE.Vector3()),span=H.clone().sub(F),full=span.length();if(full<.05)continue;span.multiplyScalar(1/full);
-    const a=F.clone().addScaledVector(span,.04),b=F.clone().addScaledVector(span,full*.94),len=a.distanceTo(b),dir=b.clone().sub(a).normalize();
-    const geo=new THREE.CylinderGeometry(.058,.074,len,8,6,true);
-    const m=new THREE.Matrix4().compose(a.clone().lerp(b,.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir),new THREE.Vector3(1,1,1));
-    geo.applyMatrix4(fore.matrixWorld.clone().invert().multiply(m));
-    const cu=pfCuffUV(root,side);if(cu){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,cu[0],cu[1]);uv.needsUpdate=true}
-    const arr=new Float32Array(geo.attributes.position.count*3);for(let i=0;i<geo.attributes.position.count;i++){const stripe=(i%8)<3,k=stripe?1:0.82;arr[i*3]=stripe?.93:ink[0]*k;arr[i*3+1]=stripe?.96:ink[1]*k;arr[i*3+2]=stripe?.93:ink[2]*k}
-    geo.setAttribute('color',new THREE.BufferAttribute(arr,3));
-    const src=Array.isArray(top.material)?top.material[0]:top.material,mat=src.clone();mat.map=mat.emissiveMap=mat.normalMap=null;mat.vertexColors=true;if(mat.color)mat.color.setRGB(1,1,1);if(mat.emissive)mat.emissive.setRGB(0,0,0);mat.side=THREE.DoubleSide;
-    const mesh=new THREE.Mesh(geo,mat);mesh.name='pf-cuff';mesh.castShadow=true;fore.add(mesh);made++}
+/* the plaid shirt stops on the upper arm. Two cloth tubes, in that shirt's own green and white, run from the cuff to the wrist. Each tube stays on its bone, so the cuff follows the forearm. */
+function pfPlaid(top,side){const si=top.geometry.attributes.skinIndex,sw=top.geometry.attributes.skinWeight,pos=top.geometry.attributes.position,col=top.geometry.attributes.color;if(!si||!col)return null;
+  const names=top.skeleton.bones.map(b=>b.name),armI=names.indexOf(side+'Arm');if(armI<0)return null;const inv=top.skeleton.boneInverses[armI],bm=top.bindMatrix,hist=new Map(),v=new THREE.Vector3();let n=0,rad=0,lo=9,hi=-9;
+  for(let i=0;i<si.count;i++){let best=0,bw=-1;for(let k=0;k<si.itemSize;k++){const w=sw.getComponent(i,k),b=si.getComponent(i,k);if(w>bw){bw=w;best=b}}if(best!==armI)continue;
+    v.fromBufferAttribute(pos,i).applyMatrix4(bm).applyMatrix4(inv);n++;rad+=Math.hypot(v.y,v.z);lo=Math.min(lo,v.x);hi=Math.max(hi,v.x);
+    const key=[col.getX(i),col.getY(i),col.getZ(i)].map(x=>x.toFixed(2)).join(',');hist.set(key,(hist.get(key)||0)+1)}
+  if(!n)return null;const ranked=[...hist.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k])=>{const c=k.split(',').map(Number);return{c,y:c[0]*.3+c[1]*.59+c[2]*.11}});
+  const light=ranked.reduce((a,b)=>b.y>a.y?b:a),main=ranked.find(c=>c!==light)||ranked[0];return{rad:rad/n,lo,hi,cols:[main.c,light.c]}}
+function pfSleeveTube(bone,x0,x1,r0,r1,cols,mat){const len=Math.abs(x1-x0);if(len<.02)return;const geo=new THREE.CylinderGeometry(r1,r0,len,12,Math.max(3,Math.round(len/.03)),true);
+  const dir=x1>=x0?1:-1,mid=(x0+x1)/2;geo.applyMatrix4(new THREE.Matrix4().makeRotationZ(dir>0?-Math.PI/2:Math.PI/2));geo.translate(mid,0,0);
+  const pos=geo.attributes.position,arr=new Float32Array(pos.count*3),step=.05;
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),ang=Math.atan2(pos.getZ(i),pos.getY(i));const check=(Math.floor(x/step)+Math.floor((ang+Math.PI)/(Math.PI/2)))&1,c=cols[check];arr[i*3]=c[0];arr[i*3+1]=c[1];arr[i*3+2]=c[2]}
+  geo.setAttribute('color',new THREE.BufferAttribute(arr,3));const mesh=new THREE.Mesh(geo,mat);mesh.name='pf-cuff';mesh.castShadow=true;bone.add(mesh)}
+function pfSleeveExtend(root){if(!root||root.userData.pfCuff||!root.userData.pfWrist)return;const top=root.getObjectByName('attach-top-mesh');if(!top||!top.isSkinnedMesh)return;root.updateMatrixWorld(true);
+  const src=Array.isArray(top.material)?top.material[0]:top.material,mat=src.clone();mat.vertexColors=true;mat.side=THREE.DoubleSide;if(mat.emissive)mat.emissive.setRGB(0,0,0);let made=0;
+  for(const side of['Left','Right']){const arm=root.getObjectByName(side+'Arm'),fore=root.getObjectByName(side+'ForeArm'),hand=root.getObjectByName(side+'Hand'),pl=pfPlaid(top,side);if(!arm||!fore||!hand||!pl)continue;
+    const sign=Math.sign(fore.position.x)||1,cuff=sign>0?pl.hi:pl.lo,elbow=fore.position.x,wrist=hand.position.x,wsign=Math.sign(wrist)||sign,rad=pl.rad||.09;
+    pfSleeveTube(arm,cuff-sign*.02,elbow,rad*1.04,rad*.96,pl.cols,mat);pfSleeveTube(fore,-wsign*.03,wrist*.97,rad*.96,Math.max(.084,rad*.9),pl.cols,mat);made++}
   if(made)root.userData.pfCuff=1}
 /* cuff verts (the outer half of the upper arm) take the forearm bone, so the hem turns with the elbow. Bind pose stays put: both bones agree until the elbow bends. */
 function pfSleeveSkin(root){const top=root.getObjectByName('attach-top-mesh');if(!top||top.userData.pfSleeve)return 0;const si=top.geometry.attributes.skinIndex,sw=top.geometry.attributes.skinWeight,pos=top.geometry.attributes.position;if(!si||!sw)return 0;
@@ -18539,13 +18588,30 @@ async function pfArmFix(G){if(!pfArmFlat(G))return;const src=await pfArmSrc();if
       for(let i=0;i<n;i++){const u=i/(n-1);times.push(mine.duration*u);const d=rs[b].clone().invert().multiply(pfQuatAt(st,Math.min(theirs.duration,u*theirs.duration)));let neu=rm[b].clone().multiply(d);if(prev&&prev.dot(neu)<0)neu.set(-neu.x,-neu.y,-neu.z,-neu.w);prev=neu;vals.push(neu.x,neu.y,neu.z,neu.w)}
       const tr=new THREE.QuaternionKeyframeTrack(b+'.quaternion',times,vals),i=mine.tracks.findIndex(t=>t.name===b+'.quaternion');if(i>=0)mine.tracks[i]=tr;else mine.tracks.push(tr)}
     const chk=mine.tracks.find(t=>t.name==='LeftArm.quaternion');if(chk&&pfQuatAt(chk,0).angleTo(pfQuatAt(chk,mine.duration*.35))<.05)console.warn('arm swing still flat',name)}
-  if(sleeve)pfSleeveSkin(G.scene)}/* pale wrist tubes stay off until the sleeve length is chosen */
+  if(sleeve){pfSleeveSkin(G.scene);if(G.scene.userData.pfWrist)pfSleeveExtend(G.scene)}}
 /* no sitting clip comes with them: Sit = Idle with thighs forward and shins down, turned in world space from their rest pose (they face +z) */
 function pfSit(G){const s=G.scene,Q=THREE.Quaternion,X=new THREE.Vector3(1,0,0),I=G.animations.find(c=>c.name==='Idle'),tr=[],keep=[];s.updateMatrixWorld(true);
   const turn=(n,a)=>{const b=s.getObjectByName(n);if(!b)return;keep.push([b,b.quaternion.clone()]);const w=b.getWorldQuaternion(new Q());b.quaternion.multiply(w.clone().invert().multiply(new Q().setFromAxisAngle(X,a)).multiply(w));b.updateMatrixWorld(true);tr.push(new THREE.QuaternionKeyframeTrack(n+'.quaternion',[0],b.quaternion.toArray()))};
   for(const sd of['Left','Right']){turn(sd+'UpLeg',-Math.PI/2);turn(sd+'Leg',Math.PI/2)}for(const[b,q]of keep.reverse())b.quaternion.copy(q);s.updateMatrixWorld(true);
   const n=new Set(tr.map(t=>t.name)),c=I.clone();c.name='Sit';c.tracks=c.tracks.filter(t=>!n.has(t.name)).concat(tr);return c}
-function pfPerson(v){if(VEND.g[v])return;VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('props/pf/people/'+v+'.glb',G=>{G.scene.userData.pfWrist=/family-road-tripper/.test(v);
+/* women's mittens become one relaxed hand on the same wrist: fingers together with a light curl, thumb out, palm toward the body */
+const PF_WOMAN=new Set(['spectator-d086fe','diner-waitress-60f6a1','pool-guest-78b655','hiker-visitor-d10aa5','family-traveller-9af47e','family-road-tripper-247570','graduate-student-945ef0','passenger-ac425a','holidaymaker-in-a-sun-2ba5e5','townswoman-5ca8b5']);
+function pfHandBox(bone,mat,sx,sy,sz,x,y,z,rx,ry,rz){const g=new THREE.BoxGeometry(sx,sy,sz);if(sx)g.translate(Math.sign(x||1)*sx/2,0,0);const m=new THREE.Mesh(g,mat);m.name='pf-hand';m.position.set(x,y,z);m.rotation.order='YZX';m.rotation.set(rx||0,ry||0,rz||0);m.castShadow=true;m.frustumCulled=false;bone.add(m)}
+function pfOpenHand(root){if(!root||root.userData.pfHand)return;const body=root.getObjectByName('body');if(!body||!body.isSkinnedMesh)return;const geo=body.geometry,si=geo.attributes.skinIndex,sw=geo.attributes.skinWeight,pos=geo.attributes.position,col=geo.attributes.color;if(!si||!pos)return;
+  const names=body.skeleton.bones.map(b=>b.name),bm=body.bindMatrix,v=new THREE.Vector3();let cr=0,cg=0,cb=0,cn=0;
+  for(const side of['Left','Right']){const bi=names.indexOf(side+'Hand');if(bi<0)continue;const sign=side==='Left'?1:-1,toLocal=new THREE.Matrix4().copy(body.skeleton.boneInverses[bi]).multiply(bm),toMesh=new THREE.Matrix4().copy(toLocal).invert();
+    for(let i=0;i<si.count;i++){let best=0,bw=-1;for(let k=0;k<si.itemSize;k++){const w=sw.getComponent(i,k);if(w>bw){bw=w;best=si.getComponent(i,k)}}if(best!==bi)continue;
+      if(col){cr+=col.getX(i);cg+=col.getY(i);cb+=col.getZ(i);cn++}
+      v.fromBufferAttribute(pos,i).applyMatrix4(toLocal);v.x=sign*Math.min(Math.abs(v.x),.012);v.y*=.22;v.z*=.22;v.applyMatrix4(toMesh);pos.setXYZ(i,v.x,v.y,v.z)}}
+  pos.needsUpdate=true;geo.computeBoundingBox();geo.computeBoundingSphere();
+  const src=Array.isArray(body.material)?body.material[0]:body.material,mat=src.clone();mat.vertexColors=false;mat.color.setRGB(cn?cr/cn:.76,cn?cg/cn:.45,cn?cb/cn:.28);if(mat.emissive)mat.emissive.setRGB(0,0,0);mat.userData.pf=1;mat.side=THREE.FrontSide;
+  for(const side of['Left','Right']){const bone=root.getObjectByName(side+'Hand');if(!bone)continue;const s=side==='Left'?1:-1;
+    const wrist=new THREE.Mesh(new THREE.BoxGeometry(.034,.048,.068),mat);wrist.name='pf-hand';wrist.position.set(s*.002,0,0);wrist.castShadow=true;wrist.frustumCulled=false;bone.add(wrist);
+    const palm=new THREE.Mesh(new THREE.BoxGeometry(.06,.024,.07),mat);palm.name='pf-hand';palm.position.set(s*.044,-.004,0);palm.castShadow=true;palm.frustumCulled=false;bone.add(palm);
+    pfHandBox(bone,mat,.052,.018,.056,s*.072,-.006,0,0,0,-s*.7);
+    pfHandBox(bone,mat,.046,.018,.02,s*.028,-.008,.03,-.2,-s*1.15,0)}
+  root.userData.pfHand=1}
+function pfPerson(v){if(VEND.g[v])return;VEND.g[v]=[];rigLibs();new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('props/pf/people/'+v+'.glb',G=>{G.scene.userData.pfWrist=/family-road-tripper/.test(v);if(PF_WOMAN.has(v))pfOpenHand(G.scene);
   const dress=()=>{G.scene.traverse(o=>{if(o.isBone&&PF_BONE[o.name])o.name=PF_BONE[o.name];if(o.isMesh)o.material.userData.pf=1});
   for(const c of G.animations)for(const t of c.tracks){const i=t.name.indexOf('.'),b=t.name.slice(0,i);if(PF_BONE[b])t.name=PF_BONE[b]+t.name.slice(i)}
   rbInPlace(G.animations);G.animations.push(pfSit(G));if(pfSleeveUpper(G.scene))pfHang(G);const L=VEND.g[v];VEND.g[v]=G;for(const q of L)vendMk(q,G)};
@@ -18561,13 +18627,14 @@ for(const[sd,S]of[['Left','L'],['Right','R']])Object.assign(PF_RIG,{[sd+'Shoulde
 /* new outfits: each is its own Polyfork person (clothes are baked in), worn from the wardrobe or picked on the character screen */
 const PF_FIT={hike:['f','hiker-visitor-d10aa5','🥾','Hiking shirt & sun hat','Sage shirt, shorts and a backpack'],travel:['f','family-traveller-9af47e','🧥','Green field jacket','Field jacket and olive cargo pants'],
   road:['f','family-road-tripper-247570','🕶️','Plaid shirt & capris','Bandana, sunglasses and a camera'],duster:['f','graduate-student-945ef0','🥼','Long white coat','A white duster over jeans'],
-  trench:['f','passenger-ac425a','🧳','Camel trench coat','Trench coat, cloche hat and a suitcase'],kimono:['f','townswoman-5ca8b5','👘','Patchwork kimono','Long wrap robe with a sash'],sunhat:['f','holidaymaker-in-a-sun-2ba5e5','👒','Straw hat & linen','Wide straw hat, linen shirt and trousers'],
+  trench:['f','passenger-ac425a','🧳','Camel trench coat','Trench coat, cloche hat and a suitcase'],sunhat:['f','holidaymaker-in-a-sun-2ba5e5','👒','Straw hat & linen','Wide straw hat, linen shirt and trousers'],
   trucker:['m','trucker-9266a8','🧢','Flannel, cap & jeans','Red check shirt and sunglasses'],apron:['m','shopkeeper-be5547','🧺','Shop apron & cap','Light blue shirt under a dark apron'],
   parka:['m','hiker-3d1a41','🎒','Red parka & backpack','Trail parka, shorts, boots and a hiking pole'],olive:['m','traveller-92f20c','🧳','Olive jacket & jeans','Utility jacket with a rolling suitcase'],
   suit:['m','check-in-agent-229fce','👔','Teal suit','Suit, tie and a name badge'],overalls:['m','gas-station-attendant-38bd86','🧢','Teal overalls & cap','Work overalls, red bandana and a white cap']};
 for(const[k,[g,,e,n,d]]of Object.entries(PF_FIT)){LK_O.fit.push([k,n]);(HX_W.find(x=>x[0]==='New looks')||HX_W[HX_W.push(['New looks',[]])-1])[1].push([k,e,n,d,g])}
 LK_T[2][1].unshift(['fit','Outfit']);
 if(LOOK)try{const j=JSON.parse(localStorage.getItem('lakeTreeLook'));if(j&&PF_FIT[j.fit])LOOK.fit=j.fit}catch(_){}/* the earlier reload dropped fits it didn't know yet */
+if(LOOK&&LOOK.fit==='kimono')LOOK.fit='road';
 {const rv=rbVar;rbVar=function(L){const p=L&&PF_FIT[L.fit];if(p&&RG.rb&&p[0]===(L.g==='m'?'m':'f'))return'pf_'+p[1];const v=rv.apply(this,arguments),id=v&&pfMe(v);
   const H=x=>/^#[0-9a-f]{6}$/.test(x);return(id===PF_ME.f||id===PF_ME.m)&&H(L.co)&&H(L.pa)&&H(L.sh)?'c'+L.co.slice(1)+L.pa.slice(1)+L.sh.slice(1)+(H(L.sc)?L.sc.slice(1):'------')+(L.ht!=='none'&&H(L.hk)?L.hk.slice(1):'------')+'-'+v:v}}/* the coat people wear your coat, trouser, boot, scarf and hat colours (------ = none): they ride in the file name so each combination loads (and caches) on its own */
 /* tint the coat: the biggest mesh is the coat, plus any mesh above the knees in its colour (his sleeves); shading kept as a brightness ratio.
@@ -18589,7 +18656,7 @@ function pfMe(v){v=v.replace(/^c[0-9a-f]{18}[0-9a-f-]{12}-/,'');if(v.startsWith(
 {const rl=rigLibs;rigLibs=window.rigLibs=function(){const r=rl.apply(this,arguments),P=GLTFLoader.prototype;if(P.pfMe)return r;P.pfMe=1;const ld=P.load;
   P.load=function(url,onLoad,...rest){const m=/rig\/rb(.+)\.glb$/.exec(url);if(!m)return ld.call(this,url,onLoad,...rest);
     const cc=/^c([0-9a-f]{6})([0-9a-f]{6})([0-9a-f]{6})([0-9a-f-]{6})([0-9a-f-]{6})-/.exec(m[1]),X=h=>h[0]==='-'?'':'#'+h,he=pfMe(m[1])===PF_ME.m&&cc&&(X(cc[4])||X(cc[5]));
-    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.scene.userData.pfWrist=/family-road-tripper/.test(pfMe(m[1]));const go=()=>{const finish=()=>{G.animations.push(pfSit(G));if(pfSleeveUpper(G.scene))pfHang(G);if(cc)pfCoat(G.scene,'#'+cc[1],'#'+cc[2],'#'+cc[3],X(cc[4]),pfMe(m[1])===PF_ME.f||he?X(cc[5]):undefined);
+    return ld.call(this,'props/pf/people/'+pfMe(m[1])+'.glb',G=>{G.scene.userData.pfWrist=/family-road-tripper/.test(pfMe(m[1]));if(PF_WOMAN.has(pfMe(m[1])))pfOpenHand(G.scene);const go=()=>{const finish=()=>{G.animations.push(pfSit(G));if(pfSleeveUpper(G.scene))pfHang(G);if(cc)pfCoat(G.scene,'#'+cc[1],'#'+cc[2],'#'+cc[3],X(cc[4]),pfMe(m[1])===PF_ME.f||he?X(cc[5]):undefined);
       G.scene.traverse(o=>{if(o.isBone&&PF_RIG[o.name])o.name=PF_RIG[o.name];if(o.isMesh)o.material.userData.pf=1});
       for(const c of G.animations)for(const t of c.tracks){const i=t.name.indexOf('.'),b=t.name.slice(0,i);if(PF_RIG[b])t.name=PF_RIG[b]+t.name.slice(i)}
       onLoad(G)};pfArmFix(G).then(finish,e=>{console.error('arms',e);finish()})};if(!he)return go();
