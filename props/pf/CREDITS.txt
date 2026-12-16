@@ -137,7 +137,7 @@ Park Bench by Polyfork (https://polyfork.dev/asset/park-bench-3059dc), CC BY 4.0
 Piano Bench by Polyfork (https://polyfork.dev/asset/piano-bench-93e2b4), CC BY 4.0
 Ship's Wheel by Polyfork (https://polyfork.dev/asset/ship-s-wheel-7e7426), CC BY 4.0
 Table Lamp by Polyfork (https://polyfork.dev/asset/table-lamp-e25998), CC BY 4.0
-Santa by Polyfork (https://polyfork.dev/asset/santa-0e0332), CC BY 4.0
+Santa by Polyfork (https://polyfork.dev/asset/santa-0e0332), CC BY 4.0. His sitting pose is CC0 1.0, Quaternius Universal Animation Library, retargeted by Polyfork.
 Mrs Claus by Polyfork (https://polyfork.dev/asset/mrs-claus-e8be40), CC BY 4.0
 Kid in a Puffy Coat by Polyfork (https://polyfork.dev/asset/kid-in-a-puffy-c6164a), CC BY 4.0
 Elf Toymaker by Polyfork (https://polyfork.dev/asset/elf-toymaker-6f2ad7), CC BY 4.0
