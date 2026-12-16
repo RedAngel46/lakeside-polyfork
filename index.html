@@ -8250,10 +8250,10 @@ function srGarage(d,g){const S=S3,T=plTexs(),snow=!!S.sea.snow,L=(c,o)=>new THRE
   B(trim,.08,H-.45,.18,x0+.48,.25+(H-.45)/2,z1-.05);B(trim,.08,H-.45,.18,x1-.42,.25+(H-.45)/2,z1-.05);B(trim,W-.8,.08,.18,cx,.25+H-.45,z1-.05);
   /* concrete under the walls, beside the car and behind it, so the lawn cannot show inside */
   const fx0=6.35,fx1=10.70,fz0=z0-.22,fz1=z1+.28,fw=fx1-fx0,fmx=(fx0+fx1)/2;B(conc,fw,.05,fz1-fz0,fmx,.018-.025,(fz0+fz1)/2);
-  /* a low shed on the walls, just above the door. The edge against the house is lower than the old eave, not higher. */
-  const yTop=.25+H,th=.16,xIn=6.45,xOut=10.88,zA=z0-.15,zB=z1+.12,yIn=yTop+th-.05,yOut=yTop+th-.08;
-  const eave=[[zA,yIn],[zB,yIn]],nE=eave.length,pos=[],idx=[];
-  for(let i=0;i<nE;i++){const z=eave[i][0],y=eave[i][1];pos.push(xIn,y,z,xOut,yOut,z,xIn,y-th,z,xOut,yOut-th,z)}
+  /* a low shed on the walls, just above the door. The edge against the house is lower than the old eave, not higher. That edge runs a little further at the door so it meets the porch corner. */
+  const yTop=.25+H,th=.16,xIn=6.45,xOut=10.88,zA=z0-.15,zB=z1+.12,yIn=yTop+th-.05,yOut=yTop+th-.08,zWall=z1+.95;
+  const eave=[[zA,zA,yIn],[zWall,zB,yIn]],nE=eave.length,pos=[],idx=[];
+  for(let i=0;i<nE;i++){const zi=eave[i][0],zo=eave[i][1],y=eave[i][2];pos.push(xIn,y,zi,xOut,yOut,zo,xIn,y-th,zi,xOut,yOut-th,zo)}
   for(let i=0;i<nE-1;i++){const a=i*4;idx.push(a,a+4,a+1,a+1,a+4,a+5,a+2,a+3,a+6,a+3,a+7,a+6,a,a+2,a+4,a+2,a+6,a+4,a+1,a+5,a+3,a+3,a+5,a+7)}
   idx.push(0,1,2,1,3,2,(nE-1)*4,(nE-1)*4+2,(nE-1)*4+1,(nE-1)*4+1,(nE-1)*4+2,(nE-1)*4+3);
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
