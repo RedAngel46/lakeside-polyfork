@@ -18823,8 +18823,19 @@ function pfSleeveSkin(root){const top=root.getObjectByName('attach-top-mesh');if
       else{const victim=slots.filter(s=>s[0]!==armSlot).sort((a,c)=>a[2]-c[2])[0];sw.setComponent(i,armSlot,keep+victim[2]);si.setComponent(i,victim[0],foreI);sw.setComponent(i,victim[0],give)}
       n++}}
   si.needsUpdate=sw.needsUpdate=true;top.userData.pfSleeve=1;if(!n)console.warn('sleeve cuff not weighted');return n}
-/* this blouse's standing idle holds the elbow bent, so her arms are up the moment she puts it on. Leave a small bend on Idle only. Sit is cloned first, and walking keeps its own elbow, so the hands stay in front when she sits or walks. */
+/* this blouse's standing idle holds the elbow bent and the upper arm swept back, so the cuff sticks out behind her the moment she puts it on. Hang the upper arm beside the body, a little forward. Leave a small bend on the forearm only. Sit is cloned first, and walking keeps its own elbow, so the hands stay in front when she sits or walks. */
 function pfHang(G){const id=new THREE.Quaternion(),q=new THREE.Quaternion(),n=new THREE.Quaternion(),clip=G.animations.find(c=>c.name==='Idle');if(!clip)return;
+  const s=G.scene,V=THREE.Vector3;s.updateMatrixWorld(true);
+  const up=new V(0,1,0),Lsh=s.getObjectByName('LeftShoulder'),Rsh=s.getObjectByName('RightShoulder');
+  let fwd=Lsh&&Rsh?new V().crossVectors(Lsh.getWorldPosition(new V()).sub(Rsh.getWorldPosition(new V())).setY(0),up):new V(0,0,1);fwd.y=0;if(fwd.lengthSq()<1e-6)fwd.set(0,0,1);fwd.normalize();
+  const put=(tr,local)=>{const stride=tr.values.length/tr.times.length,off=stride===12?4:0;for(let i=0;i<tr.times.length;i++)local.toArray(tr.values,i*stride+off)};
+  for(const side of['Left','Right']){const sh=s.getObjectByName(side+'Shoulder'),tr=clip.tracks.find(t=>t.name===side+'Shoulder.quaternion');if(sh&&tr)put(tr,sh.quaternion)}
+  for(const side of['Left','Right']){const arm=s.getObjectByName(side+'Arm'),fore=s.getObjectByName(side+'ForeArm'),tr=clip.tracks.find(t=>t.name===side+'Arm.quaternion');if(!arm||!fore||!arm.parent||!tr)continue;
+    const sign=Math.sign(fore.position.x)||1,rest=new V(sign,0,0).applyQuaternion(arm.getWorldQuaternion(new THREE.Quaternion())).normalize(),out=rest.clone();
+    out.y=0;out.addScaledVector(fwd,-out.dot(fwd));if(out.lengthSq()<1e-4)out.crossVectors(fwd,up);out.normalize();
+    const want=up.clone().multiplyScalar(-1).addScaledVector(out,.28).addScaledVector(fwd,.2).normalize();
+    const local=arm.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(new THREE.Quaternion().setFromUnitVectors(rest,want).multiply(arm.getWorldQuaternion(new THREE.Quaternion())));
+    put(tr,local)}
   for(const b of['LeftForeArm','RightForeArm']){const t=clip.tracks.find(t=>t.name===b+'.quaternion');if(!t)continue;const stride=t.values.length/t.times.length,off=stride===12?4:0;
     for(let i=0;i<t.times.length;i++){q.fromArray(t.values,i*stride+off);if(q.w<0)q.set(-q.x,-q.y,-q.z,-q.w);n.identity().slerpQuaternions(id,q,.12);n.toArray(t.values,i*stride+off)}}}
 let PF_SWING=null;
@@ -18836,7 +18847,7 @@ async function pfArmFix(G){if(!pfArmFlat(G))return;const src=await pfArmSrc();if
       for(let i=0;i<n;i++){const u=i/(n-1);times.push(mine.duration*u);const d=rs[b].clone().invert().multiply(pfQuatAt(st,Math.min(theirs.duration,u*theirs.duration)));let neu=rm[b].clone().multiply(d);if(prev&&prev.dot(neu)<0)neu.set(-neu.x,-neu.y,-neu.z,-neu.w);prev=neu;vals.push(neu.x,neu.y,neu.z,neu.w)}
       const tr=new THREE.QuaternionKeyframeTrack(b+'.quaternion',times,vals),i=mine.tracks.findIndex(t=>t.name===b+'.quaternion');if(i>=0)mine.tracks[i]=tr;else mine.tracks.push(tr)}
     const chk=mine.tracks.find(t=>t.name==='LeftArm.quaternion');if(chk&&pfQuatAt(chk,0).angleTo(pfQuatAt(chk,mine.duration*.35))<.05)console.warn('arm swing still flat',name)}
-  if(sleeve){pfSleeveSkin(G.scene);if(G.scene.userData.pfWrist)pfSleeveExtend(G.scene)}}
+  if(sleeve)pfSleeveSkin(G.scene)}
 /* no sitting clip comes with them: Sit = Idle with thighs forward and shins down, turned in world space from their rest pose (they face +z) */
 function pfSit(G){const s=G.scene,Q=THREE.Quaternion,X=new THREE.Vector3(1,0,0),I=G.animations.find(c=>c.name==='Idle'),tr=[],keep=[];s.updateMatrixWorld(true);
   const turn=(n,a)=>{const b=s.getObjectByName(n);if(!b)return;keep.push([b,b.quaternion.clone()]);const w=b.getWorldQuaternion(new Q());b.quaternion.multiply(w.clone().invert().multiply(new Q().setFromAxisAngle(X,a)).multiply(w));b.updateMatrixWorld(true);tr.push(new THREE.QuaternionKeyframeTrack(n+'.quaternion',[0],b.quaternion.toArray()))};
