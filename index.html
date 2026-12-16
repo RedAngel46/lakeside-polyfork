@@ -2196,7 +2196,7 @@ function* pfLakeGen(){const S=S3,scene=S.scene,W0=-19,WL=-.55;
   /* real lengths, shore end at x=-20.2 so the stern stays off the quay. ±3.4 is the measured side offset. Bow yaw alternates, and the two docks are not the same order. */
   const pack=(z,rows,flip)=>{let end=-20.2;rows.forEach((r,i)=>{const id=r[0],len=r[1],side=r[2];if(i)end-=.6;const cx=end-len/2;end-=len;boat(cx,z+side*3.4,len,(i+flip)%2?-Math.PI/2:Math.PI/2,id,id.indexOf('kayak')<0,z)})};
   pack(-70,[['rowboat-c42d85',3.18,1],['lake-kayak-930d0b',3.2,-1],['rowing-dinghy-022673',3.59,1],['hanga-roa-fishing-boat-f09534',7.5,-1]],0);
-  pack(-90,[['small-fishing-boat-4ac0e3',6.85,-1],['caique-fishing-boat-262c24',7.32,1],['lake-rowing-skiff-4916e7',3.81,-1],['small-fishing-boat-4ac0e3',6.85,1]],1);
+  pack(-90,[['small-fishing-boat-4ac0e3',6.85,-1],['caique-fishing-boat-262c24',7.32,1],['lake-rowing-skiff-4916e7',3.81,-1],['small-fishing-boat-4ac0e3',6.85,-1]],1);
   yield;
   /* floating homes */
   const wc2=cvs(64,72),w2=wc2.getContext('2d'),wq=w2.createLinearGradient(0,0,0,72);wq.addColorStop(0,'#ffd99a');wq.addColorStop(1,'#d9822f');w2.fillStyle='#e8e4da';w2.fillRect(0,0,64,72);w2.fillStyle=wq;w2.fillRect(5,5,54,62);w2.fillStyle='rgba(110,50,15,.45)';w2.fillRect(5,5,10,62);w2.fillRect(49,5,10,62);w2.fillStyle='#e8e4da';w2.fillRect(30,5,4,62);w2.fillRect(5,30,54,4);const winT=tex(wc2);
@@ -2524,7 +2524,7 @@ function v3HandUpd(dt,T){const S=S3;if(!HREST)HREST=new THREE.Vector3(.17,-.15,-
         if(h.heart){h.heart.scale.multiplyScalar(.78);h.heart.position.y-=.008}
         if(h.cane){h.cane.scale.y*=.8}
         v3Msg(h.n>0?I[0]+' '+pick3(I[4]):I[5],2600);v3HoldUI()}
-      if(u>=1){h.anim=null;if(h.n<=0){H.remove(h.g);V3.held=null;V3.hold=null;v3HoldUI();vChime([84,88])}}}
+      if(u>=1){h.anim=null;if(h.n<=0){if(h.g.parent)h.g.parent.remove(h.g);V3.held=null;V3.hold=null;v3HoldUI();vChime([84,88])}}}
     if(inH){h.g.position.copy(p);h.g.rotation.set(rx,-.35,rz)}}}
 function v3Browse(a,line,said){v3Say(a.v,said);v3Msg('👀 '+line)}
 function vTreatsUI(){document.querySelectorAll('#vTreats span').forEach((el,i)=>el.classList.toggle('on',prog.vil.t.includes(TREATS[i][0])))}
@@ -2690,7 +2690,7 @@ function v3Adapt(dt){const S=S3;CULL.ft.push(dt);if(CULL.ft.length<90)return;con
   if(a>.026&&pr>lo){S.ren.setPixelRatio(Math.max(lo,pr-.25));v3Size()}else if(a<.0185&&pr<max){S.ren.setPixelRatio(Math.min(max,pr+.25));v3Size()}}
 const LAKE_POLY=[[-1588,-4549],[-1603,-4358],[-1531,-4270],[-1519,-4169],[-1446,-4079],[-1450,-3930],[-1417,-3894],[-1613,-3911],[-1725,-3893],[-1916,-4095],[-1726,-3872],[-1603,-3882],[-1414,-3808],[-1367,-3612],[-1610,-3726],[-1626,-3694],[-1522,-3640],[-1436,-3553],[-1450,-3535],[-1499,-3545],[-1502,-3500],[-1655,-3497],[-1802,-3655],[-1996,-3740],[-2068,-3811],[-2013,-3724],[-1831,-3631],[-1678,-3452],[-1479,-3450],[-1438,-3350],[-1391,-3338],[-1352,-3258],[-1386,-3226],[-1281,-3059],[-1241,-3057],[-1270,-2959],[-1088,-2711],[-1098,-2650],[-1183,-2596],[-1117,-2418],[-952,-2321],[-950,-2190],[-884,-2079],[-886,-1988],[-846,-1976],[-856,-1947],[-767,-1803],[-600,-1606],[-619,-1419],[-555,-1251],[-664,-1133],[-717,-1114],[-722,-1046],[-696,-1066],[-661,-998],[-710,-880],[-691,-753],[-762,-511],[-720,-383],[-772,-240],[-718,-210],[-678,-52],[-620,-34],[-625,-147],[-590,-150],[-642,-236],[-641,-372],[-576,-620],[-488,-793],[-524,-879],[-433,-904],[-363,-757],[-285,-742],[-387,-648],[-345,-559],[-274,-499],[-354,-390],[-324,-193],[-148,43],[-16,73],[19,61],[37,90],[-44,-158],[-97,-177],[-92,-345],[-130,-347],[-173,-425],[-142,-698],[-210,-521],[-276,-560],[-290,-605],[-262,-619],[-292,-610],[-321,-669],[-214,-738],[-209,-813],[-177,-800],[-148,-822],[-196,-840],[-292,-1018],[-282,-1117],[-161,-1170],[-220,-1220],[-182,-1384],[-238,-1372],[-203,-1425],[-276,-1529],[-238,-1577],[-256,-1667],[-191,-1784],[-352,-1916],[-356,-1953],[-271,-1993],[-289,-2052],[-385,-2047],[-492,-2092],[-531,-2211],[-606,-2300],[-663,-2248],[-696,-2253],[-664,-2318],[-718,-2349],[-711,-2415],[-685,-2414],[-718,-2628],[-692,-2848],[-833,-2970],[-819,-3102],[-846,-3101],[-925,-3190],[-909,-3408],[-959,-3464],[-987,-3612],[-1155,-3936],[-1226,-3975],[-1270,-4058],[-1326,-4062],[-1369,-4114],[-1483,-4142],[-1469,-4282],[-1361,-4302],[-1302,-4261],[-1388,-4364],[-1569,-4461],[-1588,-4549]];
 const LAKE_HOLES=[[[-1349.1,-4026.5],[-1324.6,-4016.9],[-1335.9,-4000.3],[-1349.1,-4026.5]],[[-1610.1,-3695.3],[-1592.2,-3698.9],[-1592.8,-3690.5],[-1610.1,-3695.3]],[[-326.4,-1828.4],[-247.1,-1801.1],[-249.4,-1725.1],[-273.1,-1690.4],[-339.8,-1677.4],[-424.1,-1799.5],[-411.9,-1820.9],[-326.4,-1828.4]]];
-const TOUR_W=[[-52.5,-94],[-70,-125],[-128,-185],[-215,-300],[-245,-420],[-243,-505],[-308,-558],[-352,-648],[-302,-705],[-255,-775],[-320,-900],[-380,-1150],[-420,-1500],[-475,-1790],[-680,-2170],[-830,-2500],[-930,-2800],[-1030,-3150],[-1110,-3500],[-1180,-3780],[-1290,-3880],[-1370,-3760],[-1290,-3500],[-1180,-3150],[-1080,-2800],[-970,-2500],[-790,-2150],[-545,-1810],[-500,-1500],[-450,-1250],[-380,-1000],[-330,-890],[-265,-775],[-308,-705],[-357,-655],[-312,-565],[-250,-512],[-262,-420],[-262,-300],[-218,-175],[-195,-50],[-130,12],[-82,-12],[-62,-55]];
+const TOUR_W=[[-55,-94],[-70,-125],[-128,-185],[-215,-300],[-245,-420],[-243,-505],[-308,-558],[-352,-648],[-302,-705],[-255,-775],[-320,-900],[-380,-1150],[-420,-1500],[-475,-1790],[-680,-2170],[-830,-2500],[-930,-2800],[-1030,-3150],[-1110,-3500],[-1180,-3780],[-1290,-3880],[-1370,-3760],[-1290,-3500],[-1180,-3150],[-1080,-2800],[-970,-2500],[-790,-2150],[-545,-1810],[-500,-1500],[-450,-1250],[-380,-1000],[-330,-890],[-265,-775],[-308,-705],[-357,-655],[-312,-565],[-250,-512],[-262,-420],[-262,-300],[-218,-175],[-195,-50],[-130,12],[-82,-12],[-62,-55]];
 /* ===== Oswego Lake at real scale: OpenStreetMap outline (relation 4046990) in game metres, x = north, z = east, origin Millennium Plaza ===== */
 const LK={WL:-.55};
 function lkRect(x,z,x0,x1,z0,z1){const dx=Math.max(x0-x,0,x-x1),dz=Math.max(z0-z,0,z-z1);if(dx>0||dz>0)return Math.hypot(dx,dz);return -Math.min(x-x0,x1-x,z-z0,z1-z)}
@@ -3144,17 +3144,19 @@ function BAND_BPS(){bandSeason();return BAND.songs[BAND.i].bpm/60}
 
 const _v3C=v3Consume;v3Consume=function(){const d=V3.dinner;if(d&&V3.seat&&d.bites.length){const b=d.bites.pop();b.visible=false;if(AC&&AC.state==='running'){const t=AC.currentTime;for(let i=0;i<3;i++)nz('bandpass',1800+Math.random()*1500,.05,.05,null,t+.15+i*.12)}
   v3Msg(d.bites.length?pick3(['🍽️ The turkey is juicy and perfectly seasoned','🍽️ Crispy herbed potatoes — wonderful','🍽️ A little cranberry sauce with every bite','🍽️ You watch the shore lights drift past between bites']):'🍽️ That was wonderful — compliments to the chef!',2600);if(!d.bites.length)vChime([84,88]);return}_v3C()};
-const _wc0=walkClamp;walkClamp=function(p){if(p===V3.pos&&V3.boat&&TOUR.B)return boatClamp(p);if(p===V3.pos){V3.gyo=null;if(TOUR.B&&tourPontoon(p))return}return _wc0(p)};
+/* feet follow the gangway snow, then the boarding plank, then the dock snow */
+function pfDockY(p){const rz=.19,c=Math.cos(rz),s=Math.sin(rz),WL=LK.WL;for(const d of DOCKS){const cx=-19.15,cy=.08,hx=.7,hy=.015,lx=((p.x-cx)+hy*s)/c;if(Math.abs(p.z-d.z)<.72&&Math.abs(lx)<=hx+.08)return cy+lx*s+hy*c}const gw=TOUR.gw;if(gw&&gw.visible){const hx=gw.scale.x/2;if(Math.abs(p.x-gw.position.x)<=hx+.08&&Math.abs(p.z-gw.position.z)<=.62)return gw.position.y+.035}for(const d of DOCKS)if(p.x<=-19.02&&p.x>=d.x1+.15&&Math.abs(p.z-d.z)<.82)return WL+.48;return null}
+const _wc0=walkClamp;walkClamp=function(p){if(p===V3.pos&&V3.boat&&TOUR.B)return boatClamp(p);if(p===V3.pos){V3.gyo=null;if(TOUR.B&&tourPontoon(p))return}const r=_wc0(p);if(p===V3.pos&&!V3.boat){const h=pfDockY(p);if(h!=null)V3.gyo=h}return r};
 /* a floating pontoon beside the berth, and a gangway onto the aft deck */
 const PON={x0:-45.9,x1:-44.5,z0:-90.6,z1:-78.9};
 /* pontoon: walk along it, climb the boarding steps to a landing level with the deck, cross the short bridge aboard */
 const PST={z0:-84.6,z1:-81.6,n:5,top:.87};
 function tourPonH(z){if(z<=PST.z0)return 0;if(z>=PST.z1)return PST.top;return Math.ceil((z-PST.z0)/(PST.z1-PST.z0)*PST.n-.001)*PST.top/PST.n}
-function tourPontoon(p){if(!(p.x<PON.x1+.35&&p.x>PON.x0-1.75&&p.z>PON.z0-.15&&p.z<PON.z1+.5))return false;if(p.z<-89.3&&p.x>PON.x1-.2)return false;
+function tourPontoon(p){const near=p.z>PST.z1&&p.z<-79.05;if(!(p.x<PON.x1+.35&&p.x>PON.x0-(near?4.2:1.75)&&p.z>PON.z0-.15&&p.z<PON.z1+.5))return false;if(p.z<-89.3&&p.x>PON.x1-.2)return false;
   const open=TOUR.st!=='cruise',land=p.z>PST.z1+.05&&p.z<-79.05;
   if(open&&land){if(p.x<PON.x0){let [lx,lz]=tourL(p.x,p.z);if(lx<-16.1||lx>-13.9){lx=Math.max(-16.1,Math.min(-13.9,lx));const w=tourW(lx,lz);p.x=w[0];p.z=w[1]}if(lz<4.05){V3.boat=true;V3.lv=0;V3.bl={x:lx,z:lz};V3.seat=null;const w=tourW(lx,lz);p.x=w[0];p.z=w[1];V3.floor=1.3;V3.gyo=null;if(TOUR.st==='dock'){TOUR.st='boarding';TOUR.dep=Infinity;TOUR.ann=0;v3Msg('🛥️ Welcome aboard the Lakeside Belle'+N()+'! '+TOUR.count+' other guests tonight · look around, then '+(COARSE?'tap ⚓ Cast off':'press G or ⚓ Cast off')+' when you’re ready to sail',6000);vChime([67,72,76])}return true}}
-    p.x=Math.max(PON.x0-1.6,p.x);p.z=Math.max(PST.z1+.05,Math.min(-79.05,p.z))}
-  else p.x=Math.max(PON.x0+.12,p.x);p.x=Math.min(PON.x1-.12,p.x);p.z=Math.max(PON.z0,Math.min(PON.z1-.12,p.z));V3.gyo=-.12+tourPonH(p.z);return true}
+    p.x=Math.max(PON.x0-4.2,p.x);p.z=Math.max(PST.z1+.05,Math.min(-79.05,p.z))}
+  else p.x=Math.max(PON.x0+.12,p.x);p.x=Math.min(PON.x1-.12,p.x);p.z=Math.max(PON.z0,Math.min(PON.z1-.12,p.z));V3.gyo=(LK.WL+.455)+(tourPonH(p.z)?0:.015)+tourPonH(p.z);return true}
 function tourGangway(){const S=S3,WL=LK.WL,pl=new THREE.MeshLambertMaterial({color:'#4a3a2c'}),tr=new THREE.MeshLambertMaterial({color:'#6a4e36'}),wh=new THREE.MeshLambertMaterial({color:'#eef0f2',emissive:'#2a2e36',emissiveIntensity:.35}),g=new THREE.Group();S.scene.add(g);(S.lakeSkip=S.lakeSkip||[]).push(g);
   const b=(m,sx,sy,sz,x,y,z,p2)=>{const o=new THREE.Mesh(S.boxG,m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);(p2||g).add(o);return o},X0=PON.x0,X1=PON.x1,XC=(X0+X1)/2,W=X1-X0,Y0=WL+.455,H=PST.top,dz=(PST.z1-PST.z0)/PST.n;
   /* float and its snowy deck */
@@ -3264,7 +3266,7 @@ function v3Frame(now){if(!V3.on)return;requestAnimationFrame(v3Frame);if(V3.boot
     if(!V3.pose)walkClamp(P);if(V3.tgt&&moving&&!(f||st)){const mv=Math.hypot(P.x-(V3.lx??P.x),P.z-(V3.lz??P.z));V3.stk=mv<.25*1.9*dt?(V3.stk||0)+dt:0;if(V3.stk>.6){V3.tgt=null;V3.path=null;V3.pend=null;V3.stk=0}}V3.lx=P.x;V3.lz=P.z;if(moving){const rn=k.run&&(k.f||k.b||k.sl||k.sr);V3.bob+=dt*(rn?13:9);V3.step+=dt;if(V3.step>(rn?.3:.5)){V3.step=0;ambStep(rn)}}}
   if(V3.jy>0){V3.jv-=11*dt;V3.jy+=V3.jv*dt;if(V3.jy<=0){V3.jy=0;V3.jv=0;if(AC&&AC.state==='running')ksLand()}}if(V3.mode!=='walk')V3.jy=0;
   if(!isFinite(V3.bob))V3.bob=0;if(!isFinite(V3.jy)){V3.jy=0;V3.jv=0}
-  V3.gy=(V3.gy||0)+((V3.inH?hsY(P):V3.boat&&TOUR.B?TOUR.B.RB.position.y+(V3.floor||1.3)-(V3.seat?(V3.lv===1?.6:.48):0)+(V3.dance>T?Math.abs(Math.sin(T*4.4))*.05:0):V3.ovl?(V3.pose?V3.pose.gy:OV.y):V3.mode==='walk'&&P.x<-18.9?(V3.gyo!=null?V3.gyo:-.12):(typeof hsPorchY==='function'&&V3.mode==='walk'&&!V3.boat&&!V3.inH?hsPorchY(P.x,P.z):0))-(V3.gy||0))*Math.min(1,dt*(V3.inH&&V3.onSt?40/* v148: on the stairs follow the treads closely (14 lagged 12 cm = feet in the steps) */:V3.boat||V3.inH?14:8));if(!isFinite(V3.gy))V3.gy=0;
+  V3.gy=(V3.gy||0)+((V3.inH?hsY(P):V3.boat&&TOUR.B?TOUR.B.RB.position.y+(V3.floor||1.3)-(V3.seat?(V3.lv===1?.6:.48):0)+(V3.dance>T?Math.abs(Math.sin(T*4.4))*.05:0):V3.ovl?(V3.pose?V3.pose.gy:OV.y):V3.mode==='walk'&&V3.gyo!=null?V3.gyo:V3.mode==='walk'&&P.x<-18.9?-.12:(typeof hsPorchY==='function'&&V3.mode==='walk'&&!V3.boat&&!V3.inH?hsPorchY(P.x,P.z):0))-(V3.gy||0))*Math.min(1,dt*(V3.inH&&V3.onSt?40/* v148: on the stairs follow the treads closely (14 lagged 12 cm = feet in the steps) */:V3.boat||V3.inH?14:8));if(!isFinite(V3.gy))V3.gy=0;
   let ey=1.62+(!V3.pose&&!V3.seat&&typeof ME!=='undefined'&&ME.av&&ME.av.p6H||0)+(V3.mode==='walk'?V3.gy:0)+(moving&&!(V3.jy>0)?Math.sin(V3.bob)*(k.run?.05:.035):0)+(V3.jy||0),cx=P.x,cz=P.z,yaw=V3.yaw;
   if(V3.mode==='skate'){const u=(T-V3.t0)/16,a=u*6.28*1.6,r=4.4;cx=10+Math.cos(a)*r;cz=-88+Math.sin(a)*r;yaw=Math.atan2(Math.sin(a),-Math.cos(a))*-1;yaw=-a;ey=1.6+Math.sin(T*3)*.03;if(u>=1){V3.mode='walk';P.set(10-7.2,0,-86.5);V3.yaw=-Math.PI/2;v3Msg('That was fun! ⛸️')}else{V3.yaw=yaw}}
   if(V3.mode==='ride'){const u=(T-V3.t0)/14,a=S.carRot.rotation.y+Math.PI*.15,r=3.75;cx=-10+Math.cos(-a)*r;cz=-68+Math.sin(-a)*r;yaw=-a+Math.PI;ey=2.55+Math.sin(T*2.2)*.24;if(u>=1){V3.mode='walk';P.set(-10+6.2,0,-66.5);V3.yaw=Math.PI/2+.3}else V3.yaw=yaw}
@@ -3709,7 +3711,7 @@ function* pfHouseGen(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
     bx(g,L('#d4d8dc'),12.45,12.85,h-.02,h+.002,1.45,2.35);bx(g,L('#a7adb3'),12.48,12.82,h-.2,h-.02,1.48,2.32);cy(g,brass,.015,.32,12.86,h,1.9);const sp1=bx(g,brass,12.68,12.88,h+.3,h+.33,1.885,1.915);
     /* island with stools and two pendants */
     bx(g,cab,10.0,11.8,.1,h-ct,2.6,3.4);bx(g,cabD,10.05,11.75,0,.1,2.65,3.35);bx(g,marble,9.95,11.85,h-ct,h,2.55,3.55);ob(9.95,11.85,2.55,3.55,0);
-    for(const x of[10.35,10.9,11.45]){cy(g,walnut,.19,.04,x,.7,3.85);for(const [a,b] of[[-.12,-.12],[.12,-.12],[-.12,.12],[.12,.12]])bx(g,black,x+a-.012,x+a+.012,0,.7,3.85+b-.012,3.85+b+.012)}
+    for(const x of[10.35,10.9,11.45]){cy(g,walnut,.19,.04,x,.7,4.03);for(const [a,b] of[[-.12,-.12],[.12,-.12],[-.12,.12],[.12,.12]])bx(g,black,x+a-.012,x+a+.012,0,.7,4.03+b-.012,4.03+b+.012)}
     for(const x of[10.45,11.35]){cy(g,black,.004,.85,x,2.0,3.0);cy(g,SM('#1e2226',.4,.4),.17,.2,x,1.82,3.0,.04);sp(g,bulbM.clone(),.05,.05,.05,x,1.83,3.0);lamp(0,x,1.75,3.0,.75,6)}
     /* kitchen bits: bread board, bowl of clementines, kettle */
     bx(g,oakL,9.6,9.95,h,h+.02,.2,.45);sp(g,L('#e8e6e1'),.14,.05,.14,11.0,h+.05,3.0);for(let i=0;i<6;i++)sp(g,L('#f08a1a'),.035,.035,.035,11.0+R(-.07,.07),h+.08,3.0+R(-.07,.07));
@@ -3801,9 +3803,9 @@ function* pfHouseGen(){const S=S3,H=HS,F=H.F,X=H.X,Z=H.Z,T=.12;
   const seat=(s,lab)=>{if(s.top!=null){if(s.nest!=null)s.fw=-s.nest;s.sh=s.top+.10-(s.fw||0)*.15}s.up=s.up||[s.x-Math.sin(s.yaw)*.75,s.z-Math.cos(s.yaw)*.75];ACTS.push({id:'hsSeat',hl:s.l,p:new THREE.Vector3(X+s.up[0],0,Z+s.up[1]),r:s.r||.6,lab,go:()=>hsSeat(s)})};
   for(const z of[4.2,5.0,5.8])seat({k:'sit',l:0,x:3.80,z,yaw:Math.PI/2,top:.51,sofa:1,/* cushion is still .56; this seat alone sits 5 cm lower so the hip joint is about 14 cm over it */up:[3.0,z],r:.7},'🛋️ Sit on the sofa');
   HS.sofaLie={k:'lie',l:0,hx:3.84,hz:6.05,dx:0,dz:-1,sh:.58,sofa:1,up:[3.0,5.0],msg:'🛋️ You stretch out on the sofa · walk to get up'};
-  for(const [x,z,ry] of[[1.85,2.55,-Math.PI*.78],[2.95,7.4,-Math.PI*.4]])seat({k:'sit',l:0,x,z,yaw:ry,top:.52,nest:.08,r:.55},'🪑 Sit in the armchair');
+  for(const [x,z,ry] of[[1.85,2.55,-Math.PI*.78],[2.95,7.4,-Math.PI*.4]])seat({k:'sit',l:0,x,z,yaw:ry,top:.48,nest:.08,chair:1,r:.55},'🪑 Sit in the armchair');
   for(const x of[10.2,10.8,11.4]){seat({k:'sit',l:0,x,z:6.5,yaw:Math.PI,top:.50,nest:.04,dine:1,up:[x,5.85],r:.45},'🪑 Sit at the table');seat({k:'sit',l:0,x,z:8.3,yaw:0,top:.50,nest:.04,dine:1,up:[x,8.95],r:.45},'🪑 Sit at the table')}
-  for(const x of[10.35,10.9,11.45])seat({k:'sit',l:0,x,z:3.88,yaw:0,top:.74,up:[x,4.5],r:.4},'🪑 Sit at the island');
+  for(const x of[10.35,10.9,11.45])seat({k:'sit',l:0,x,z:4.06,yaw:0,top:.74,up:[x,4.7],r:.4},'🪑 Sit at the island');
   seat({k:'sit',l:1,x:6.9,z:.36,yaw:Math.PI,top:.48,nest:.06,up:[6.9,1.05],r:.6,msg:'🪟 You curl up on the window seat · snow is falling outside'},'🪟 Sit on the window seat');
   seat({k:'sit',l:1,x:3.5,z:8.7,yaw:Math.PI,top:.45,nest:.02,up:[3.5,9.5],r:.6},'🪑 Sit in the armchair');
   seat({k:'sit',l:1,x:3.4,z:1.05,yaw:0,top:.50,nest:.04,up:[4.3,1.55],r:.55},'🪑 Sit at the desk');
@@ -5833,12 +5835,12 @@ const P2_LIE={sofa:[['legs',0,'x',-.42],['knees',0,'x',.85],['legs',1,'x',-.06],
   if(k!=='lie'||!po||ME.av!==a||po.tub||!po.s){a._lr=0;if(a.arms&&a.arms[1].rotation.y)a.arms[1].rotation.y*=Math.max(0,1-dt*8);return}
   const set=po.s.sofa?P2_LIE.sofa:po.s.bed?P2_LIE.bed:null;if(!set)return;a._lr=Math.min(1,(a._lr||0)+dt*2.5);const r=a._lr;
   for(const [n,i,ax,v] of set){const o=a[n]&&a[n][i];if(o)o.rotation[ax]+=(v-o.rotation[ax])*r}
-  if(a.torso){const t=po.s.sofa?.1:.04;a.torso.rotation.x+=(t-a.torso.rotation.x)*r}if(a.head){const t=po.s.sofa?.22:.05;a.head.rotation.x+=(t-a.head.rotation.x)*r;a.head.rotation.y+=((po.s.sofa?.25:.3)-a.head.rotation.y)*r}}}
+  if(a.torso){const t=po.s.sofa?0:.04;a.torso.rotation.x+=(t-a.torso.rotation.x)*r}if(a.head){const t=po.s.sofa?.05:.05;a.head.rotation.x+=(t-a.head.rotation.x)*r;a.head.rotation.y+=((po.s.sofa?.25:.3)-a.head.rotation.y)*r}}}
 /* walking resets the arm twist from lying */
 {const _p=animPerson;animPerson=function(p){const r=_p.apply(this,arguments);if(p&&p.arms&&p.arms[1]&&p.arms[1].rotation.y&&!V3.pose&&p===ME.av)p.arms[1].rotation.y=0;return r}}
-/* the sofa: further from the armrest so your head lies on the cushion, not on top of the arm */
+/* the sofa: head on the end pillow, back down on the cushion */
 {const _s=hsSeat;hsSeat=function(s){const r=_s.apply(this,arguments);const po=V3.pose;
-  if(po&&s&&s.sofa&&po.k==='lie'){po.ax-=(s.dx||0)*-.14;po.az-=(s.dz||0)*-.14;po.ay+=.04}
+  if(po&&s&&s.sofa&&po.k==='lie'){po.ax-=(s.dx||0)*-.14;po.az-=(s.dz||0)*.04;po.ay+=.01}
   if(po&&s&&s.dine){const f=[-Math.sin(po.yaw),-Math.cos(po.yaw)];po.ax+=f[0]*.1;po.az+=f[1]*.1}return r}}
 /* a fork in your hand while you eat breakfast */
 function p2Fork(on){const a=ME.av,po=V3.pose;if(!a)return;if(!on){if(a.fork){a.fork.parent&&a.fork.parent.remove(a.fork);a.fork=null}if(po&&po.bf&&po.bf.fk0)po.bf.fk0.visible=true;return}
@@ -6406,13 +6408,13 @@ function p4Cup(po,a){const b=po.bf;if(!b||b.cupG)return b&&b.cupG;const g=b.g,bo
   try{p4V();const st=po.s;
     /* palms down when your forearms rest on the table or the counter */
     const top=k==='sit'&&st&&!po.tub&&(st.dine||(st.sh>=.7&&st.up));for(let i=0;i<2;i++){const E=a.elbows[i],s=i?1:-1,want=top?-s*1.3*(a._pw||0):0;E.rotation.y+=(want-E.rotation.y)*Math.min(1,dt*6)}
-    if(po.sip&&po.bf){const u=(V3T-po.sip)/2.6;const G=p4Cup(po,a);if(!G||u>=1){po.sip=null;if(G&&po.bf.cup0){G.position.copy(po.bf.cup0);G.rotation.set(0,0,0)}if(a.fork)a.fork.visible=true;return r}
+    if(po.sip&&po.bf){const u=(V3T-po.sip)/2.6;const G=p4Cup(po,a);if(!G||u>=1){po.sip=null;po.sipE=0;if(G&&po.bf.cup0){G.position.copy(po.bf.cup0);G.rotation.set(0,0,0)}if(a.fork)a.fork.visible=true;return r}
       const bg=po.bf.g;bg.updateMatrixWorld(true);const home=bg.localToWorld(po.bf.cup0.clone()),i=1,A=a.arms[i],E=a.elbows[i];if(a.fork)a.fork.visible=false;
       const toMe=new THREE.Vector3().subVectors(a.g.getWorldPosition(new THREE.Vector3()),home);toMe.y=0;toMe.normalize();
       const off=toMe.clone().multiplyScalar(.06),mouth=p4Mouth(a,new THREE.Vector3());const lip=mouth.clone().addScaledVector(toMe,-.065).add(new THREE.Vector3(0,-.065,0));
       const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
       /* where the cup is: on the saucer, then on its way up, at your lips, and back down */
-      const lift=u<.25?0:u<.45?sm((u-.25)/.2):u<.66?1:u<.86?1-sm((u-.66)/.2):0,tilt=u<.42?0:u<.5?sm((u-.42)/.08):u<.62?1:u<.7?1-sm((u-.62)/.08):0;
+      const lift=u<.25?0:u<.45?sm((u-.25)/.2):u<.66?1:u<.86?1-sm((u-.66)/.2):0;po.sipE=lift;const tilt=u<.42?0:u<.5?sm((u-.42)/.08):u<.62?1:u<.7?1-sm((u-.62)/.08):0;
       const cupW=home.clone().lerp(lip,lift);G.position.copy(bg.worldToLocal(cupW.clone()));G.rotation.set(.95*tilt,0,0);
       /* your hand reaches for the handle, carries it and lets go */
       const w=u<.22?sm(u/.22):u<.88?1:1-sm((u-.88)/.12);const base=[A.rotation.x,A.rotation.z,E.rotation.x],warm=!!po.sipR;
@@ -17687,7 +17689,7 @@ function rbLie(m,P){const L=RBLIE.concat(P&&P.b||[]),B=RBALL.map(n=>m.getObjectB
 function rbBend(m,n,ax,a){const o=m.getObjectByName(n);if(!o)return;m.updateMatrixWorld(true);const pq=o.parent.getWorldQuaternion(new THREE.Quaternion()),r=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(ax==='x'?1:0,ax==='y'?1:0,ax==='z'?1:0).transformDirection(m.matrixWorld),a);o.quaternion.premultiply(pq.clone().invert().multiply(r).multiply(pq))}
 /* the sit clip holds the feet up. Once per seat, try a few thigh and foot bends and keep the one that puts the sole on the floor without dropping it through. The clip resets every frame, so that pair is applied again. */
 /* A thigh bend puts the sofa shoes down by kicking the feet back, so the shins slope. Aim the knees and hang the calves straight down instead. */
-function pfSofaLegs(g){
+function pfSofaLegs(g){const chair=!!(V3.pose&&V3.pose.s&&V3.pose.s.chair),kA=chair?'pfAheadC':'pfAhead',kP=chair?'pfPitchC':'pfPitch';
   const L=g.getObjectByName('Bip01_L_Thigh'),R=g.getObjectByName('Bip01_R_Thigh'),FL=g.getObjectByName('Bip01_L_Foot'),FR=g.getObjectByName('Bip01_R_Foot');
   const qFL=FL.quaternion.clone(),qFR=FR.quaternion.clone();
   const yaw=(V3.pose&&V3.pose.ry||0)-Math.PI,fwd=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
@@ -17696,15 +17698,15 @@ function pfSofaLegs(g){
     for(const sd of['L','R']){const th=g.getObjectByName('Bip01_'+sd+'_Thigh'),ca=g.getObjectByName('Bip01_'+sd+'_Calf');g.updateMatrixWorld(true);const h=th.getWorldPosition(new THREE.Vector3()),len=ca.getWorldPosition(new THREE.Vector3()).distanceTo(h),drop=Math.sqrt(Math.max(0,len*len-a*a));xrAim(th,ca,h.clone().addScaledVector(fwd,a).add(new THREE.Vector3(0,-drop,0)))}
     for(const sd of['L','R']){const ca=g.getObjectByName('Bip01_'+sd+'_Calf'),ft=g.getObjectByName('Bip01_'+sd+'_Foot');g.updateMatrixWorld(true);const k=ca.getWorldPosition(new THREE.Vector3()),len=ft.getWorldPosition(new THREE.Vector3()).distanceTo(k);xrAim(ca,ft,new THREE.Vector3(k.x,k.y-len,k.z))}
   };
-  if(g.userData.pfAhead==null){
+  if(g.userData[kA]==null){
     const shoe=()=>{g.updateMatrixWorld(true);const ys=[],v=new THREE.Vector3();g.traverse(o=>{if(!o.isSkinnedMesh||!o.geometry||!o.skeleton)return;const pos=o.geometry.attributes.position,si=o.geometry.attributes.skinIndex,sw=o.geometry.attributes.skinWeight;if(!pos||!si)return;const names=o.skeleton.bones.map(b=>b.name),step=Math.max(1,pos.count/600|0);for(let i=0;i<pos.count;i+=step){let bi=0,bw=-1;for(let n=0;n<si.itemSize;n++){const w=sw?sw.getComponent(i,n):1;if(w>bw){bw=w;bi=si.getComponent(i,n)}}if(!/Foot|Toe/.test(names[bi]||''))continue;v.fromBufferAttribute(pos,i);if(o.applyBoneTransform)o.applyBoneTransform(i,v);v.applyMatrix4(o.matrixWorld);ys.push(v.y)}});ys.sort((a,b)=>a-b);return ys.length?ys[Math.min(4,ys.length-1)]:9};
     let best=.336,bestD=9;
-    for(let a=.31;a<=.40;a+=.005){aim(a);const y=shoe();if(y<.002)continue;const d=Math.abs(y-.008);if(d<bestD){bestD=d;best=+a.toFixed(3)}}
-    g.userData.pfAhead=best;
+    for(let a=chair?.24:.31;a<=.40;a+=.005){aim(a);const y=shoe();if(y<.002)continue;const d=Math.abs(y-.008);if(d<bestD){bestD=d;best=+a.toFixed(3)}}
+    g.userData[kA]=best;
   }
   /* each boot's toe sits at a different angle, so level that foot's heel against its toe */
   const level=()=>{
-    if(!g.userData.pfPitch){
+    if(!g.userData[kP]){
       const pick=sd=>{
         const ft=g.getObjectByName('Bip01_'+sd+'_Foot'),q=ft.quaternion.clone();
         const sole=()=>{g.updateMatrixWorld(true);const ankle=ft.getWorldPosition(new THREE.Vector3()),v=new THREE.Vector3();let heel=9,toe=9;
@@ -17714,20 +17716,20 @@ function pfSofaLegs(g){
         let best=0,bestS=99;
         for(let a=0;a<=.28;a+=.04){ft.quaternion.copy(q);if(a)rbBend(g,'Bip01_'+sd+'_Foot','x',a);const m=sole();if(m.heel>8||m.toe>8)continue;const s=Math.abs(m.heel-m.toe)+(Math.min(m.heel,m.toe)<-.008?1:0);if(s<bestS){bestS=s;best=+a.toFixed(2)}}
         ft.quaternion.copy(q);return best};
-      g.userData.pfPitch={L:pick('L'),R:pick('R')};
+      g.userData[kP]={L:pick('L'),R:pick('R')};
     }
-    const p=g.userData.pfPitch;
+    const p=g.userData[kP];
     if(p.L)rbBend(g,'Bip01_L_Foot','x',p.L);
     if(p.R)rbBend(g,'Bip01_R_Foot','x',p.R);
   };
-  aim(g.userData.pfAhead);
+  aim(g.userData[kA]);
   level();
   g.updateMatrixWorld(true);
 }
 function pfPlant(g,po){if(window.__noPlant||!g||!po||po.k!=='sit')return;const L=g.getObjectByName('Bip01_L_Thigh'),R=g.getObjectByName('Bip01_R_Thigh'),F=g.getObjectByName('Bip01_L_Foot'),C=g.getObjectByName('Bip01_L_Calf');if(!L||!R||!F||!C)return;
   /* the mixer does not rewrite the thigh, so a bend left in place stacks every frame and pulls the knees up. Keep the sit-clip quaternion and add one bend. */
   if(!g.userData.pfQL){g.userData.pfQL=L.quaternion.clone();g.userData.pfQR=R.quaternion.clone()}
-  if(po.s&&po.s.sofa){pfSofaLegs(g);return}
+  if(po.s&&(po.s.sofa||po.s.chair)){pfSofaLegs(g);return}
   const s=po.s||{},ground=s.porch?0.36:s.l?s.l*HS.F:0,sig=(s.porch?1:0)+':'+(s.l||0)+':'+(s.sh||0);
   const apply=th=>{L.quaternion.copy(g.userData.pfQL);R.quaternion.copy(g.userData.pfQR);if(th){rbBend(g,'Bip01_L_Thigh','x',th);rbBend(g,'Bip01_R_Thigh','x',th)}};
   if(g.userData.pfSig!==sig){g.userData.pfSig=sig;
@@ -17760,7 +17762,7 @@ function pfLap(g){if(!g||window.__noLap)return;const V=THREE.Vector3,loc=o=>g.wo
 const RBK=[['Bip01_L_Thigh','x',-.6],['Bip01_R_Thigh','x',-.5],['Bip01_L_Calf','x',.9],['Bip01_R_Calf','x',.8],['Bip01_L_UpperArm','x',-.35],['Bip01_R_UpperArm','x',-.45],['Bip01_L_Forearm','x',-.7],['Bip01_R_Forearm','x',-.8],['Bip01_Head','x',.15],['Bip01_Spine2','x',.15]]
 const DU=.12,DC=.6,RBS=a=>[['Bip01_Spine1','x',-.35],['Bip01_Spine1','z',a],['Bip01_Neck','z',a]]/* on the side the head-up bend becomes a sideways bend onto the pillow */;
 const RBP={bed:[{b:[['Bip01_Head','y',.35],['Bip01_R_UpperArm','x',-.25],['Bip01_R_Forearm','z',1.6],['Bip01_R_Forearm','x',-.6]]},{r:1.45,dy:-.02,du:DU,dc:DC,b:RBK.concat(RBS(.35))},{r:-1.45,dy:-.02,du:DU,dc:DC,b:RBK.concat(RBS(-.35))}],
-  sofa:[{},{r:1.45,dy:.09,b:RBK.map(([n,x,a])=>[n,x,/Thigh/.test(n)?-1.2:/Calf/.test(n)?1.7:a])},{b:[['Bip01_Spine2','x',.6],['Bip01_Head','x',-.25],['Bip01_L_UpperArm','x',-.35],['Bip01_R_UpperArm','x',-.35],['Bip01_L_Forearm','x',-.9],['Bip01_R_Forearm','x',-.9]]}]}
+  sofa:[{b:[['Bip01_Spine1','x',-.35],['Bip01_L_UpperArm','z',-.5],['Bip01_R_UpperArm','z',.45],['Bip01_L_UpperArm','x',.25],['Bip01_R_UpperArm','x',.15],['Bip01_L_Forearm','x',-.7],['Bip01_R_Forearm','x',-.55]]},{r:1.45,dy:.13,b:RBK.map(([n,x,a])=>[n,x,/Thigh/.test(n)?-1.2:/Calf/.test(n)?1.7:a])},{b:[['Bip01_Spine2','x',.6],['Bip01_Head','x',-.25],['Bip01_L_UpperArm','x',-.35],['Bip01_R_UpperArm','x',-.35],['Bip01_L_Forearm','x',-.9],['Bip01_R_Forearm','x',-.9]]}]}
 const RBALL=[...new Set([...RBLIE,...Object.values(RBP).flat().flatMap(p=>p.b||[])].map(x=>x[0]))]
 /* v147: 4th bed pose 'Cuddle': on the side facing the middle of the bed, legs less bent, 5 cm toward the partner (spoon behind someone facing away, or face to face) */
 const CUD=[1,2].map(i=>Object.assign({},RBP.bed[i],{b:RBP.bed[i].b.map(([n,x,a])=>[n,x,/Thigh/.test(n)?-.35:/Calf/.test(n)?.5:/UpperArm/.test(n)?-.2:/Forearm/.test(n)?-1.3:a])/* hands tucked to the chest so arms don't cross into the partner */}));
@@ -17789,12 +17791,14 @@ function rgPlay(n,f){const a=RG.act[n];if(!a||RG.cur===a)return;const t=f==null?
 function pfCarry(g,sit){if(!g)return;g.traverse(o=>{if(!o.isMesh)return;if(/^attach-(back|hands|lefthand|righthand)-mesh$/.test(o.name))o.visible=!sit;if(o.name==='attach-neck-mesh'&&g.userData.pfWrist)o.visible=!sit})}
 /* coat over the current outfit is not hooked up yet: bone boxes read as boards, and the other coat mesh does not fit this skeleton */
 function pfOver(){}
+/* the visible body is the rig, so a sip raises this arm, not the hidden one */
+function pfSip(g,e){if(!g||!(e>.02))return;const ua=g.getObjectByName('Bip01_R_UpperArm'),fa=g.getObjectByName('Bip01_R_Forearm'),ha=g.getObjectByName('Bip01_R_Hand'),hd=g.getObjectByName('Bip01_Head');if(!ua||!fa||!ha||!hd)return;const qU=ua.quaternion.clone(),qF=fa.quaternion.clone();g.updateMatrixWorld(true);const V=THREE.Vector3,yaw=V3.yaw||0,fwd=new V(-Math.sin(yaw),0,-Math.cos(yaw)),right=new V(-Math.cos(yaw),0,Math.sin(yaw));const mouth=hd.getWorldPosition(new V()).addScaledVector(fwd,.07);mouth.y-=.07;const sh=ua.getWorldPosition(new V()),elb=fa.getWorldPosition(new V()).distanceTo(sh);xrAim(ua,fa,sh.clone().addScaledVector(fwd,elb*.5).addScaledVector(right,elb*.28).add(new V(0,elb*.12,0)));g.updateMatrixWorld(true);xrAim(fa,ha,mouth);ua.quaternion.slerp(qU,1-e);fa.quaternion.slerp(qF,1-e)}
 {const _f=meFrame;meFrame=function(dt,T,moving){const r=_f.apply(this,arguments);if(!RG.on)return r;rgLoad();if(RG.g)rbTex(RG.g,LOOK);const a=ME.av;if(a&&!RG.g){a.g.visible=false;return r}/* v134: no old body flash while the human loads */if(!RG.g||!a)return r;rgLook();
   const po=V3.pose,lie=po&&po.k!=='sit',show=a.g.visible;/* v134: always the human character; shortcut: the rig has one outfit (tinted to your outfit colours), real wardrobe meshes on the rig later */RG.g.visible=show;if(!show)return r;a.g.visible=false;
   RG.g.position.copy(a.g.position);RG.g.rotation.set(0,a.g.rotation.y,0);if(lie){RG.g.rotation.copy(a.g.rotation);RG.g.position.y-=DVK.sink;rbPose(RG.g,hsLp(po))}/* v145: lie down as yourself, laid flat like the old body (same feet origin); v146: sunk into the soft mattress */else if(po&&RG.pel){const s=po.s,k=a.k||1,fy=po.ay-s.sh+.9*k-.04,c=Math.cos(po.ry),n=Math.sin(po.ry),P=RG.pel.clone().multiplyScalar(RG.g.scale.x);/* hips on the seat centre, sit bones ~10 cm under the pelvis joint */const f=s.fw||0;/* v132: deep armchair, hips forward so the calves clear the cushion */const fb=f,dy=0/* Polyfork copy: the Rocketbox sofa and seat nudges floated the low-poly body in front of the cushion *//* sofa: hips toward the open side and up, so the calves hang in front of the cushion *//* v138: Rocketbox pelvis sits higher above the sit bones and the clip leans forward */;RG.g.position.set(po.ax+n*fb-(P.x*c+P.z*n),fy+s.sh-P.y+.1+f*.15+dy,po.az+c*fb-(-P.x*n+P.z*c))}
   rgPlay(po?(lie?'Idle_Loop':'Sitting_Idle_Loop'):(moving||MP.folMv)?(V3.keys.run?'Jog_Fwd_Loop':'Walk_Loop'):'Idle_Loop',po?0:undefined);if(RG.fu)for(const [o,q,v] of RG.fu){o.quaternion.copy(q);o.position.copy(v)}RG.fu=null;RG.mx.update(dt);if(!po)rbStair(RG.g);else if(po.k==='sit'){if(po.tub)pfTub(RG.g);else{pfPlant(RG.g,po);pfLap(RG.g)}}/* one thigh bend from the sit clip, restored each frame so it cannot stack into a crouch */if(lie){pfFlat(RG.g);rbLie(RG.g,hsLp(po));pfLift(RG.g,po,a.g.position.y-.17)}if(RG.ld==='f'&&!RG.rb)rgFem(po);
   pfCarry(RG.g,!!po);pfOver(RG.g,!!V3.over);
-  const hand=RG.hand||RG.g.getObjectByName('Bip01_R_Hand'),h=V3.held;if(h){if(po||!hand)h.g.visible=false;else{if(h.g.parent!==hand)hand.add(h.g);h.g.position.set(0,.09,.03);h.g.rotation.set(0,0,Math.PI/2);h.g.visible=true}}
+  const hand=RG.hand||RG.g.getObjectByName('Bip01_R_Hand'),h=V3.held;let eatE=0;if(po&&po.eat){const u=Math.min(1,(T-po.eat)/1.6),rr=u<.35?u/.35:u<.7?1:Math.max(0,1-(u-.7)/.3);eatE=rr*rr*(3-2*rr)}const sip=Math.max(h&&h.e||0,po&&po.sipE||0,eatE);if(h&&hand&&!(po&&po.k==='lie')){if(h.g.parent!==hand)hand.add(h.g);h.g.position.set(0,.09,.03);h.g.rotation.set(0,0,Math.PI/2);h.g.visible=true;h.g.traverse(c=>{if(c.userData&&c.userData.glove)c.visible=false})}else if(h)h.g.visible=false;if(sip>.02)pfSip(RG.g,Math.min(1,sip));
   return r}}
 
 </script><script type="module">/**
